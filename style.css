@@ -32,16 +32,7 @@ body {
     width: 240px;
     height: 360px;
     border-radius: 5%;
-}
-
-@keyframes glow {
-    from {
-        text-shadow: 0 0 10px #38bdf8;
-    }
-
-    to {
-        text-shadow: 0 0 25px #7dd3fc;
-    }
+    box-shadow: #a9a9a9 0px 0px 20px 5px;
 }
 
 /* CARD */
