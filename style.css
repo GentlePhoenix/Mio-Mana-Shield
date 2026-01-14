@@ -28,15 +28,10 @@ body {
 }
 
 /* LOADING */
-#loading h1 {
-    font-size: 3rem;
-    letter-spacing: 0.1em;
-    margin-bottom: 1rem;
-    animation: glow 2s infinite alternate;
-}
-
-#loading p {
-    opacity: 0.7;
+.logo {
+    width: 240px;
+    height: 360px;
+    border-radius: 5%;
 }
 
 @keyframes glow {
