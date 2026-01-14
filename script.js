@@ -1,16 +1,16 @@
 // Mostra la login page dopo 3 secondi
-window.addEventListener("load", () => {
+window.addEventListener('load', () => {
     setTimeout(() => {
-        document.getElementById("loading").classList.add("hidden");
-        document.getElementById("login").classList.remove("hidden");
+        document.getElementById('loading').classList.add('hidden');
+        document.getElementById('login').classList.remove('hidden');
     }, 3000);
 });
 
-// Placeholder login
-document.getElementById("google-login").addEventListener("click", () => {
-    console.log("Google login clicked");
+// Placeholder auth actions
+document.getElementById('googleBtn').addEventListener('click', () => {
+    alert('Google login – coming soon');
 });
 
-document.getElementById("apple-login").addEventListener("click", () => {
-    console.log("Apple login clicked");
+document.getElementById('appleBtn').addEventListener('click', () => {
+    alert('Apple login – coming soon');
 });
