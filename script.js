@@ -3,7 +3,7 @@ window.addEventListener('load', () => {
     setTimeout(() => {
         document.getElementById('loading').classList.add('hidden');
         document.getElementById('login').classList.remove('hidden');
-    }, 2000);
+    }, 3000);
 });
 
 // Placeholder auth actions

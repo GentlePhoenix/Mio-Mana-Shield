@@ -11,4 +11,17 @@ body {
 
 #roulette-wheel {
     height: 100vh;
+    border-radius: 100%;
+    box-shadow: fuchsia 0px 0px 20px 10px;
+    animation: slow-spin 30s linear infinite;
+}
+
+@keyframes slow-spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
 }

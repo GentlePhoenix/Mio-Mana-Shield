@@ -14,6 +14,7 @@ body {
     backdrop-filter: blur(3px) brightness(0.8);
 }
 
+/* HEADER */
 header {
     display: flex;
     justify-content: space-between;
@@ -46,26 +47,34 @@ hr {
     color: white;
 }
 
+#coin {
+    height: 75px;
+    border-radius: 100%;
+    filter: brightness(1.2);
+    box-shadow: gold 0px 0px 10px 1px;
+}
+
+#coin:hover {
+    cursor: pointer;
+    transform: scale(1.1);
+    filter: brightness(1.4);
+}
+
 #coin-num {
     display: flex;
     align-items: center;
-    font-size: 30px;
+    font-size: 40px;
     color: gold;
 }
 
 #donate-btn {
-    height: 50px;
-    padding: 10px;
-    border-radius: 20px;
-    background-color: lime;
-    border: black solid 4px;
-    box-shadow: white 0px 0px 10px 2px;
-    font-size: 20px;
-    font-weight: bold;
+    height: 100px;
+    border-radius: 100%;
+    box-shadow: lime 0px 0px 10px 8px;
 }
 
 #donate-btn:hover {
-    background-color: rgb(166, 255, 0);
+    transform: scale(1.1);
     cursor: pointer;
 }
 
@@ -78,17 +87,6 @@ hr {
     cursor: pointer;
     transform: scale(1.1);
     filter: brightness(1.2);
-}
-
-#coin {
-    height: 75px;
-    filter: brightness(1.2);
-}
-
-#coin:hover {
-    cursor: pointer;
-    transform: scale(1.1);
-    filter: brightness(1.4);
 }
 
 img {
@@ -105,6 +103,7 @@ button {
     cursor: pointer;
 }
 
+/* MAIN SECTION */
 #left-arrow {
     height: 100px;
     filter: invert();
@@ -114,7 +113,7 @@ button {
 #left-arrow:hover {
     cursor: pointer;
     border-radius: 20%;
-    box-shadow: orange 0px 0px 10px 8px;
+    transform: scale(1.1);
 }
 
 #card-back {
@@ -131,25 +130,36 @@ button {
 
 #right-arrow:hover {
     cursor: pointer;
-    box-shadow: orange 0px 0px 10px 8px;
     border-radius: 20%;
+    transform: scale(1.1);
 }
 
+/* ROULETTE WHEEL */
 #roulette {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    height: 100px;
+    height: 150px;
     border-radius: 100%;
-    box-shadow: fuchsia 0px 0px 10px 2px;
+    box-shadow: fuchsia 0px 0px 20px 8px;
+    filter: brightness(1.1);
+    animation: slow-spin 30s linear infinite;
+}
+
+@keyframes slow-spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
 }
 
 #roulette:hover {
     cursor: pointer;
     transform: scale(1.1);
-    filter: brightness(1.2);
+    filter: brightness(1.25);
 }
 
+/* PLAY BUTTON */
 #play-btn {
     height: 120px;
     width: 350px;
@@ -158,28 +168,66 @@ button {
 
 #play-btn:hover {
     cursor: pointer;
-    transform: scale(1.1);
+    transform: scale(1.05);
     filter: brightness(1.2);
 }
 
+/* EMBERS ANIMATION */
+.embers {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.embers::before,
+.embers::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    width: 18px;
+    height: 18px;
+    background: orange;
+    border-radius: 50%;
+    filter: blur(2px);
+    animation: ember 2s infinite ease-out;
+}
+
+.embers::after {
+    left: 70%;
+    animation-delay: 1s;
+}
+
+@keyframes ember {
+    from {
+        transform: translateY(0) scale(2);
+        opacity: 1;
+    }
+
+    to {
+        transform: translateY(-120px) scale(0);
+        opacity: 0;
+    }
+}
+
+/* SHOP BUTTON */
 #shop-btn {
-    height: 80px;
-    width: 150px;
+    height: 120px;
+    width: 200px;
     border-radius: 20px;
     border: black solid 4px;
-    box-shadow: fuchsia 0px 0px 10px 2px;
-    font-size: 25px;
-    font-weight: bold;
-    background-color: rgb(229, 149, 0);
+    box-shadow: gold 0px 0px 10px 8px;
+    filter: brightness(1.1);
 }
 
 #shop-btn:hover {
-    background-color: orange;
+    cursor: pointer;
+    transform: scale(1.05);
+    filter: brightness(1.25);
 }
 
 footer {
     display: flex;
     justify-content: space-around;
     align-items: center;
-    margin-bottom: 50px;
+    margin-bottom: 20px;
 }
