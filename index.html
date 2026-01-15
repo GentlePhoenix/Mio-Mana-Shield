@@ -18,7 +18,7 @@
 
     <!-- LOADING PAGE -->
     <div id="loading" class="center">
-        <img src="/assets/mana-shield-logo.png" alt="Mana Shield Logo" class="logo" />
+        <img src="assets/mana-shield-logo.png" alt="Mana Shield Logo" class="logo" />
     </div>
 
     <!-- LOGIN PAGE -->
@@ -26,12 +26,16 @@
         <div class="card">
             <h2>Mana Shield</h2>
             <p>Log yourself in to enter the game</p>
-
+            <p>Username</p>
+            <input id="username" placeholder="Username" type="text">
+            <p>Password</p>
+            <input id="password" placeholder="Password" type="password">
+            <button class="btn" id="enterBtn"> Enter</button>
             <button class="btn" id="googleBtn">Continue with Google</button>
             <button class="btn" id="appleBtn">Continue with Apple</button>
 
             <div class="terms">
-                By continuing you accept Terms of Service and Privacy Policy
+                By continuing you accept <a href="#">Terms of Service and Privacy Policy</a>
             </div>
         </div>
     </div>

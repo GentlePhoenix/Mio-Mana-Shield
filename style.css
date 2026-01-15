@@ -55,9 +55,12 @@ body {
 .card p {
     font-size: 0.9rem;
     opacity: 0.7;
-    margin-bottom: 1.5rem;
+    margin-bottom: 1rem;
 }
 
+.card input {
+    margin-bottom: 1rem;
+}
 /* BUTTONS */
 .btn {
     width: 100%;
@@ -82,4 +85,8 @@ body {
     font-size: 0.7rem;
     opacity: 0.5;
     margin-top: 1rem;
+}
+
+.terms a{
+    color:azure;
 }
