@@ -3,16 +3,19 @@ body {
     display: flex;
     justify-content: center;
     margin: 0px;
-    color: white;
     background-image: url("assets/mana-shield-main-page-wallpaper.png");
     background-size: cover;
     backdrop-filter: blur(3px) brightness(0.8);
 }
 
 #roulette-wheel {
-    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 80vh;
+    margin-top: 40px;
     border-radius: 100%;
-    box-shadow: fuchsia 0px 0px 20px 10px;
+    box-shadow: fuchsia 0px 0px 15px 10px;
     animation: slow-spin 30s linear infinite;
 }
 
