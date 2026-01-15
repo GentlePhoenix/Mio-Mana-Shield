@@ -4,15 +4,71 @@ html {
 
 body {
     height: 100%;
-    display:flex;
+    display: flex;
     justify-content: space-between;
     flex-direction: column;
     margin: 0px;
+    background-color: rgb(24, 24, 97);
+    color: white;
 }
 
 header {
-    display:flex;
+    display: flex;
     justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+}
+
+#profile {
+    display: flex;
+    align-items: center;
+}
+
+#avatar-slot {
+    height: 100px;
+    width: 100px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin-left: 10px;
+}
+
+#username {
+    font-size: 30px;
+    color: white;
+}
+
+#coin-num {
+    display: flex;
+    align-items: center;
+    font-size: 30px;
+    color: gold;
+}
+
+#donate-btn {
+    height: 50px;
+    padding: 10px;
+    border-radius: 20px;
+    background-color: lime;
+    border: black solid 4px;
+    box-shadow: white 0px 0px 10px 2px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+#donate-btn:hover {
+    background-color: rgb(166, 255, 0);
+    cursor: pointer;
+}
+
+#gear {
+    height: 80px;
+    padding-right: 20px;
+    cursor: pointer;
+}
+
+#coin {
+    height: 75px;
+    cursor: pointer;
 }
 
 img {
@@ -21,8 +77,12 @@ img {
 
 #main {
     display: flex;
-    justify-content: space-between;
+    justify-content: space-around;
     align-items: center;
+}
+
+button {
+    cursor: pointer;
 }
 
 footer {
