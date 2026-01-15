@@ -92,8 +92,13 @@ body {
     color: azure;
 }
 
+.terms a:hover {
+    color: rgb(0, 255, 255);
+}
+
 #username,
 #password {
     font-size: 30px;
     color: white;
+    border-radius: 10px;
 }
