@@ -10,6 +10,9 @@ body {
     margin: 0px;
     background-color: rgb(3, 17, 66);
     color: white;
+    background-image: url("assets/mana-shield-main-page-wallpaper.png");
+    background-size: cover;
+    backdrop-filter: blur(3px) brightness(0.8);
 }
 
 header {
@@ -63,12 +66,23 @@ header {
 #gear {
     height: 80px;
     padding-right: 20px;
+}
+
+#gear:hover {
     cursor: pointer;
+    transform: scale(1.1);
+    filter: brightness(1.2);
 }
 
 #coin {
     height: 75px;
+    filter: brightness(1.2);
+}
+
+#coin:hover {
     cursor: pointer;
+    transform: scale(1.1);
+    filter: brightness(1.4);
 }
 
 img {
@@ -85,32 +99,53 @@ button {
     cursor: pointer;
 }
 
+#arrow-sx {
+    border-radius: 10%;
+}
+
+#arrow-sx:hover {}
+
+#left-arrow {
+    height: 100px;
+}
+
+#card-back {
+    height: 250px;
+    border-radius: 10%;
+    box-shadow: white 0px 0px 10px 2px;
+}
+
+#arrow-dx {
+    border-radius: 10%;
+}
+
+#right-arrow {
+    height: 100px;
+}
+
 #roulette {
     display: flex;
     flex-direction: column;
     align-items: center;
+    height: 100px;
+    border-radius: 100%;
+    box-shadow: fuchsia 0px 0px 10px 2px;
 }
 
-#roulette-btn {
-    height: 80px;
-    width: 150px;
-    border-radius: 20px;
-    border: black solid 4px;
-    box-shadow: white 0px 0px 10px 2px;
-    font-size: 25px;
-    font-weight: bold;
-    background-color: brown;
+#roulette:hover {
+    cursor: pointer;
 }
 
 #play-btn {
-    height: 80px;
-    width: 150px;
-    border-radius: 20px;
-    border: black solid 4px;
-    box-shadow: white 0px 0px 10px 2px;
-    font-size: 25px;
-    font-weight: bold;
-    background-color: rgb(228, 0, 0);
+    height: 120px;
+    width: 350px;
+    padding-left: 50px;
+}
+
+#play-btn:hover {
+    cursor: pointer;
+    transform: scale(1.1);
+    filter: brightness(1.2);
 }
 
 #shop-btn {
@@ -118,14 +153,10 @@ button {
     width: 150px;
     border-radius: 20px;
     border: black solid 4px;
-    box-shadow: white 0px 0px 10px 2px;
+    box-shadow: fuchsia 0px 0px 10px 2px;
     font-size: 25px;
     font-weight: bold;
     background-color: rgb(229, 149, 0);
-}
-
-#play-btn:hover {
-    background-color: red;
 }
 
 #shop-btn:hover {
