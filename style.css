@@ -61,6 +61,7 @@ body {
 .card input {
     margin-bottom: 1rem;
 }
+
 /* BUTTONS */
 .btn {
     width: 100%;
@@ -87,6 +88,12 @@ body {
     margin-top: 1rem;
 }
 
-.terms a{
-    color:azure;
+.terms a {
+    color: azure;
+}
+
+#username,
+#password {
+    font-size: 30px;
+    color: white;
 }

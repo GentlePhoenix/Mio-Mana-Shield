@@ -8,7 +8,7 @@ body {
     justify-content: space-between;
     flex-direction: column;
     margin: 0px;
-    background-color: rgb(24, 24, 97);
+    background-color: rgb(3, 17, 66);
     color: white;
 }
 
@@ -85,8 +85,56 @@ button {
     cursor: pointer;
 }
 
+#roulette {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#roulette-btn {
+    height: 80px;
+    width: 150px;
+    border-radius: 20px;
+    border: black solid 4px;
+    box-shadow: white 0px 0px 10px 2px;
+    font-size: 25px;
+    font-weight: bold;
+    background-color: brown;
+}
+
+#play-btn {
+    height: 80px;
+    width: 150px;
+    border-radius: 20px;
+    border: black solid 4px;
+    box-shadow: white 0px 0px 10px 2px;
+    font-size: 25px;
+    font-weight: bold;
+    background-color: rgb(228, 0, 0);
+}
+
+#shop-btn {
+    height: 80px;
+    width: 150px;
+    border-radius: 20px;
+    border: black solid 4px;
+    box-shadow: white 0px 0px 10px 2px;
+    font-size: 25px;
+    font-weight: bold;
+    background-color: rgb(229, 149, 0);
+}
+
+#play-btn:hover {
+    background-color: red;
+}
+
+#shop-btn:hover {
+    background-color: orange;
+}
+
 footer {
     display: flex;
-    justify-content: space-between;
+    justify-content: space-around;
     align-items: center;
+    margin-bottom: 50px;
 }
