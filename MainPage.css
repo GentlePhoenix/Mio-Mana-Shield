@@ -99,28 +99,34 @@ button {
     cursor: pointer;
 }
 
-#arrow-sx {
-    border-radius: 10%;
-}
-
-#arrow-sx:hover {}
-
 #left-arrow {
     height: 100px;
+    filter: invert();
+    padding: 10px;
+}
+
+#left-arrow:hover {
+    cursor: pointer;
+    border-radius: 20%;
+    box-shadow: orange 0px 0px 10px 8px;
 }
 
 #card-back {
     height: 250px;
     border-radius: 10%;
-    box-shadow: white 0px 0px 10px 2px;
-}
-
-#arrow-dx {
-    border-radius: 10%;
+    box-shadow: lime 0px 0px 10px 8px;
 }
 
 #right-arrow {
     height: 100px;
+    filter: invert();
+    padding: 10px;
+}
+
+#right-arrow:hover {
+    cursor: pointer;
+    box-shadow: orange 0px 0px 10px 8px;
+    border-radius: 20%;
 }
 
 #roulette {
@@ -134,6 +140,8 @@ button {
 
 #roulette:hover {
     cursor: pointer;
+    transform: scale(1.1);
+    filter: brightness(1.2);
 }
 
 #play-btn {
