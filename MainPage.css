@@ -149,28 +149,19 @@ button {
     transform: scale(1.1);
 }
 
-/* ROULETTE WHEEL */
-#roulette {
-    height: 150px;
-    border-radius: 100%;
-    box-shadow: fuchsia 0px 0px 20px 8px;
+/* SHOP BUTTON */
+#shop-btn {
+    height: 120px;
+    width: 200px;
+    border-radius: 20px;
+    border: black solid 4px;
+    box-shadow: darkorange 0px 0px 15px 10px;
     filter: brightness(1.1);
-    animation: slow-spin 30s linear infinite;
 }
 
-@keyframes slow-spin {
-    from {
-        transform: rotate(0deg);
-    }
-
-    to {
-        transform: rotate(360deg);
-    }
-}
-
-#roulette:hover {
+#shop-btn:hover {
     cursor: pointer;
-    transform: scale(1.1);
+    transform: scale(1.05);
     filter: brightness(1.25);
 }
 
@@ -178,7 +169,7 @@ button {
 #play-btn {
     height: 120px;
     width: 350px;
-    padding-left: 50px;
+    margin-right: 30px;
 }
 
 #play-btn:hover {
@@ -224,19 +215,29 @@ button {
     }
 }
 
-/* SHOP BUTTON */
-#shop-btn {
-    height: 120px;
-    width: 200px;
-    border-radius: 20px;
-    border: black solid 4px;
-    box-shadow: darkorange 0px 0px 15px 10px;
+/* ROULETTE WHEEL */
+#roulette {
+    height: 150px;
+    border-radius: 100%;
+    margin-right: 20px;
+    box-shadow: fuchsia 0px 0px 20px 8px;
     filter: brightness(1.1);
+    animation: slow-spin 30s linear infinite;
 }
 
-#shop-btn:hover {
+@keyframes slow-spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+#roulette:hover {
     cursor: pointer;
-    transform: scale(1.05);
+    transform: scale(1.1);
     filter: brightness(1.25);
 }
 
