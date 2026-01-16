@@ -56,17 +56,22 @@ const card={};
 
     alert("Carta salvata!");
 });
-let cardPower=document.getElementById("power");
-let cardLife=document.getElementById("life");
+let valuePower=document.getElementById("power");
+let valueLife=document.getElementById("life");
+let namePower=document.getElementById("namepower");
+let nameLife=document.getElementById("namelife");
 let cardType= document.getElementById("typeselector");
 cardType.addEventListener("input", ()=> {
     if(cardType.value!=="creatures"){
-        cardPower.style.display="none";
-        cardLife.style.display="none"
-
+        valuePower.style.display="none";
+        valueLife.style.display="none";
+        namePower.style.display="none";
+        nameLife.style.display="none";
     }else{
-        cardPower.style.display="block";
-        cardLife.style.display="block"
+        valuePower.style.display="block";
+        valueLife.style.display="block";
+        namePower.style.display="block";
+        nameLife.style.display="block";
     }
 });
 

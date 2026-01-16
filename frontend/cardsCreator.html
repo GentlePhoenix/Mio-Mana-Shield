@@ -5,14 +5,20 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Card Creator</title>
+    <link rel="stylesheet" href="cardsCreator.css">
 </head>
 
 <body>
     <form id="cardForm">
-        <input name="id" placeholder="id" required />
-        <input name="name" placeholder="name" required />
-        <input name="image" placeholder="image path" required />
-        <input name="Effect" placeholder="Effect" required/>
+        <p>Id</p>
+        <input name="id" placeholder="Id" required />
+        <p>Name</p>
+        <input name="name" placeholder="Name" required />
+        <p>Image path</p>
+        <input name="image" placeholder="Image path" required />
+        <p>Effect</p>
+        <input name="effect" placeholder="Effect" required/>
+        <p>Type</p>
         <select name="type" id="typeselector">
             <option value="creatures">Creature</option>
             <option value="counters">Counter</option>
@@ -21,8 +27,10 @@
             <option value="cards-draw">Card-Draw</option>
             <option value="board-wipes">Board-Wipe</option>
         </select>
-        <input id="power"name="Attack" placeholder="Attack" required/>
-        <input id="life" name="Life" placeholder="Life" required/>
+        <p id="namepower">Power</p>
+        <input id="power"name="attack" placeholder="Attack" required/>
+        <p id="namelife">Life</p>
+        <input id="life" name="life" placeholder="Life" required/>
         <button>Save card</button>
     </form>
 
