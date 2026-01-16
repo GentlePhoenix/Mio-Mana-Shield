@@ -1,0 +1,39 @@
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    margin: 0px;
+    color: white;
+    background-image: url("assets/mana-shield-main-page-wallpaper.png");
+    background-size: cover;
+    background-repeat: no-repeat;
+    backdrop-filter: blur(3px) brightness(0.8);
+}
+
+#header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#shop-container {
+    height: 80vh;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    margin-top: 50px;
+}
+
+#shop-logo {
+    height: 200px;
+}
+
+#back-to-menu-btn {
+    height: 100px;
+}
+
+#back-to-menu-btn:hover {
+    cursor: pointer;
+    transform: scale(1.05);
+}
