@@ -4,37 +4,24 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mana Shield: Cards Creator</title>
-
-    <!-- Google Font -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="cardsCreator.css">
+    <title>Card Creator</title>
 </head>
 
 <body>
-    <header>
-        <h1>Mana Shield Cards Creator</h1>
-        <button id="back-btn">Back to Main Page</button>
-    </header>
-    <div id="card-creator">
-        <label for="card-name">Card Name:</label>
-        <input type="text" id="card-name" placeholder="Enter card name">
-        <br>
-        <label for="card-description">Card Description:</label>
-        <textarea id="card-description" placeholder="Enter card description"></textarea>
-        <br>
-        <label for="card-image">Card Image URL:</label>
-        <input type="text" id="card-image" placeholder="Enter image URL">
-        <br>
-        <button id="create-card-btn">Create Card</button>
-    </div>
-    <div id="created-cards">
-        <h2>Created Cards</h2>
-        <div id="cards-container"></div>
-    </div>
+    <form id="cardForm">
+        <input name="id" placeholder="id" required />
+        <input name="name" placeholder="name" required />
+        <select name="type">
+            <option value="creatures">Creature</option>
+            <option value="counters">Counter</option>
+            <option value="single-removals">Single-Removal</option>
+            <option value="double-removals">Double-Removal</option>
+            <option value="cards-draw">Card-Draw</option>
+            <option value="board-wipes">Board-Wipe</option>
+        </select>
+        <button>Save card</button>
+    </form>
+
     <script src="cardsCreator.js"></script>
 </body>
 

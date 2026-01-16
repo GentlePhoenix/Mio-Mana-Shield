@@ -36,9 +36,9 @@ export const doubleRemoval =
     image: "images/forest-bear.png"
 }
 
-export const drawCards =
+export const cardsDraw =
 {
-    id: "draw-cards",
+    id: "cards-draw",
     name: "Draw Cards",
     cost: 1,
     effect: "Roar: Gain +1 Power this turn.",
