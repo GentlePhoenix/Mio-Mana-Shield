@@ -11,6 +11,7 @@ body {
     color: white;
     background-image: url("assets/mana-shield-main-page-wallpaper.png");
     background-size: cover;
+    background-repeat: no-repeat;
     backdrop-filter: blur(3px) brightness(0.8);
 }
 
@@ -64,6 +65,7 @@ hr {
     border-radius: 100%;
     filter: brightness(1.2);
     box-shadow: gold 0px 0px 10px 1px;
+    margin-right: 15px;
 }
 
 #coin:hover {

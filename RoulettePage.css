@@ -1,10 +1,11 @@
 body {
-    height: 100%;
+    height: 100vh;
     display: flex;
     justify-content: center;
     margin: 0px;
     background-image: url("assets/mana-shield-main-page-wallpaper.png");
     background-size: cover;
+    background-repeat: no-repeat;
     backdrop-filter: blur(3px) brightness(0.8);
 }
 
@@ -13,7 +14,7 @@ body {
     justify-content: center;
     align-items: center;
     height: 80vh;
-    margin-top: 40px;
+    margin-top: 70px;
     border-radius: 100%;
     box-shadow: fuchsia 0px 0px 15px 10px;
     animation: slow-spin 30s linear infinite;
