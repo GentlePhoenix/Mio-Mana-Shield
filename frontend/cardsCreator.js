@@ -1,6 +1,6 @@
 document.getElementById("cardForm").addEventListener("submit", async e => {
     e.preventDefault();
-const card={};
+let card={};
     const form = e.target;
     if (form.type.value === "creatures") {
         card = {
@@ -8,44 +8,19 @@ const card={};
             name: form.name.value,
             power: form.power.value,
             life: form.life.value,
+            type: form.type.value,
             effect: form.effect.value,
             image: form.image.value
         };
-    }else if(form.type.value === "counters"){
+    }else {
         card = {
             id: form.id.value,
             name: form.name.value,
+            type: form.type.value,
             effect: form.effect.value,
             image: form.image.value
         }
-    }else if(form.type.value === "single-removals"){
-        card = {
-            id: form.id.value,
-            name: form.name.value,
-            effect: form.effect.value,
-            image: form.image.value
-        }
-    }else if(form.type.value === "double-removals"){
-        card = {
-            id: form.id.value,
-            name: form.name.value,
-            effect: form.effect.value,
-            image: form.image.value
-        }
-    }else if(form.type.value === "cards-draw"){
-        card = {
-            id: form.id.value,
-            name: form.name.value,
-            effect: form.effect.value,
-            image: form.image.value
-        }
-    }else if(form.type.value === "board-wipes"){
-        card = {
-            id: form.id.value,
-            name: form.name.value,
-            effect: form.effect.value,
-            image: form.image.value
-        }
+    
     }
 
     await fetch("http://localhost:3000/cards", {
@@ -63,13 +38,13 @@ let nameLife=document.getElementById("namelife");
 let cardType= document.getElementById("typeselector");
 cardType.addEventListener("input", ()=> {
     if(cardType.value!=="creatures"){
-        valuePower.style.display="none";
-        valueLife.style.display="none";
+        valuePower.disabled=true;
+        valueLife.disabled=true;
         namePower.style.display="none";
         nameLife.style.display="none";
     }else{
-        valuePower.style.display="block";
-        valueLife.style.display="block";
+        valuePower.disabled=false;
+        valueLife.disabled=false;
         namePower.style.display="block";
         nameLife.style.display="block";
     }
