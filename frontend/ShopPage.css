@@ -10,14 +10,97 @@ body {
 
 header {
     display: flex;
-    justify-content: center;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#profile {
+    display: flex;
+    align-items: center;
+    margin-left: 15px;
+}
+
+#avatar-slot {
+    height: 100px;
+    width: 100px;
+    overflow: hidden;
+    margin-left: 10px;
+}
+
+#avatar-slot:hover {
+    cursor: pointer;
+    box-shadow: cyan 0px 0px 15px 10px;
+}
+
+#username {
+    font-size: 30px;
+    color: white;
+    padding-left: 10px;
+}
+
+#league {
+    height: 50px;
+    padding-left: 10px;
 }
 
 #shop-logo {
-    height: 200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 20vh;
+    margin-top: 15px;
 }
 
-#shop-container {
+#coin-display {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-right: 40px;
+}
+
+#coin {
+    height: 75px;
+    border-radius: 100%;
+    filter: brightness(1.2);
+    box-shadow: gold 0px 0px 10px 1px;
+    margin-right: 15px;
+}
+
+#coin:hover {
+    cursor: pointer;
+    transform: scale(1.1);
+    filter: brightness(1.4);
+}
+
+#coin-num {
+    display: flex;
+    align-items: center;
+    font-size: 40px;
+    color: gold;
+}
+
+#shop-titles-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.gold-pack-title {
+    height: 100px;
+    margin-top: 75px;
+    border-radius: 15px;
+    filter: brightness(1.1);
+}
+
+.gold-pack:hover {
+    cursor: pointer;
+    transform: scale(1.05);
+    filter: brightness(1.3);
+}
+
+#shop-packs-container {
     display: flex;
     flex-direction: row;
     justify-content: space-evenly;
@@ -26,7 +109,8 @@ header {
 }
 
 .gold-pack {
-    margin-top: 20px;
+    height: 100px;
+    margin-top: 10px;
     border-radius: 15px;
     box-shadow: gold 0px 0px 15px 10px;
     filter: brightness(1.1);
@@ -38,37 +122,35 @@ header {
     filter: brightness(1.3);
 }
 
-#gold-pack-1 {
-    height: 100px;
+#gold-pack-title-1 {
+    margin-left: 95px;
 }
 
-#gold-pack-2 {
-    height: 100px;
+#gold-pack-title-2 {
+    margin-left: 80px;
 }
 
-#gold-pack-3 {
-    height: 100px;
+#gold-pack-title-3 {
+    margin-left: 75px;
 }
 
-#gold-pack-4 {
-    height: 100px;
+#gold-pack-title-4 {
+    margin-left: 70px;
 }
 
-#gold-pack-5 {
-    height: 100px;
+#gold-pack-title-5 {
+    margin-left: 70px;
 }
 
-#gold-pack-6 {
-    height: 100px;
+#gold-pack-title-6 {
+    margin-left: 75px;
 }
-
-
 
 footer {
     display: flex;
     justify-content: center;
     align-items: center;
-    margin-top: 20px;
+    margin-top: 150px;
 }
 
 #back-to-menu-btn {
