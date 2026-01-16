@@ -8,7 +8,7 @@ app.use(express.json());
 
 app.post("/cards", (req, res) => {
     const card = req.body;
-    const filePath = `./data/${card.type}.json`;
+    const filePath = `./data/cards/${card.type}.json`;
 
     const cards = JSON.parse(fs.readFileSync(filePath, "utf-8"));
     cards.push(card);
