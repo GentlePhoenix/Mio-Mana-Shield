@@ -11,7 +11,9 @@
     <form id="cardForm">
         <input name="id" placeholder="id" required />
         <input name="name" placeholder="name" required />
-        <select name="type">
+        <input name="image" placeholder="image path" required />
+        <input name="Effect" placeholder="Effect" required/>
+        <select name="type" id="typeselector">
             <option value="creatures">Creature</option>
             <option value="counters">Counter</option>
             <option value="single-removals">Single-Removal</option>
@@ -19,6 +21,8 @@
             <option value="cards-draw">Card-Draw</option>
             <option value="board-wipes">Board-Wipe</option>
         </select>
+        <input id="power"name="Attack" placeholder="Attack" required/>
+        <input id="life" name="Life" placeholder="Life" required/>
         <button>Save card</button>
     </form>
 
