@@ -56,6 +56,18 @@ body {
     cursor: not-allowed;
 }
 
+#back-to-menu-btn {
+    height: 100px;
+    position: absolute;
+    right: -350px;
+    top: 83%;
+}
+
+#back-to-menu-btn:hover {
+    cursor: pointer;
+    transform: scale(1.05);
+}
+
 #result {
     position: absolute;
     left: 50%;

@@ -1,4 +1,4 @@
-document.getElementById('shop-btn').addEventListener('click', () => {
+document.getElementById('play-btn').addEventListener('click', () => {
     window.location.href = "GamePage.html";
 });
 
