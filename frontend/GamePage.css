@@ -1,0 +1,92 @@
+html {
+    height: 100%;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column;
+    margin: 0px;
+    color: white;
+    background-image: url("assets/mana-shield-main-page-wallpaper.png");
+    background-size: cover;
+    background-repeat: no-repeat;
+    backdrop-filter: blur(3px) brightness(0.8);
+}
+
+/* HEADER */
+header {
+    display: flex;
+    margin-top: 0px;
+    padding-left: 20px;
+}
+
+#opponent-profile {
+    display: flex;
+    align-items: center;
+}
+
+#opponent-avatar-slot {
+    height: 100px;
+    width: 100px;
+    overflow: hidden;
+    margin-left: 10px;
+}
+
+#opponent-avatar-slot:hover {
+    cursor: pointer;
+    box-shadow: cyan 0px 0px 15px 10px;
+}
+
+#opponent-username {
+    font-size: 30px;
+    color: white;
+    padding-left: 10px;
+}
+
+#opponent-league {
+    height: 50px;
+    padding-left: 10px;
+}
+
+hr {
+    border: none;
+    height: 1px;
+    background-color: gold;
+}
+
+/* FOOTER */
+footer {
+    display: flex;
+    margin-bottom: 10px;
+    apdding-left: 20px;
+}
+
+#profile {
+    display: flex;
+    align-items: center;
+}
+
+#avatar-slot {
+    height: 100px;
+    width: 100px;
+    overflow: hidden;
+    margin-left: 10px;
+}
+
+#avatar-slot:hover {
+    cursor: pointer;
+    box-shadow: cyan 0px 0px 15px 10px;
+}
+
+#username {
+    font-size: 30px;
+    color: white;
+    padding-left: 10px;
+}
+
+#league {
+    height: 50px;
+    padding-left: 10px;
+}

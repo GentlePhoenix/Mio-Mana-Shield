@@ -1,3 +1,7 @@
+document.getElementById('shop-btn').addEventListener('click', () => {
+    window.location.href = "GamePage.html";
+});
+
 document.getElementById('roulette-btn').addEventListener('click', () => {
     window.location.href = "RoulettePage.html";
 });

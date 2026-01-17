@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mana-Shield: Game</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="GamePage.css">
+</head>
+
+<body>
+    <header>
+        <div id="opponent-profile">
+            <img id="opponent-avatar-slot" src="assets/avatar-slot.png">
+            <div id="opponent-league-info">
+                <h2 id="opponent-username">Username</h2>
+                <h3 id="opponent-league">League: Wood (#000,000)</h3>
+            </div>
+        </div>
+    </header>
+    <div id="game-container">
+        <img src="assets/mana-shield-game-table.png" id="game-table">
+        <div id="player-hand">
+            <!-- Player's cards will be displayed here -->
+        </div>
+        <div id="opponent-hand">
+            <!-- Opponent's cards will be displayed here -->
+        </div>
+        <div id="game-controls">
+            <button id="draw-card-btn">Draw Card</button>
+            <button id="end-turn-btn">End Turn</button>
+        </div>
+    </div>
+    <footer>
+        <div id="profile">
+            <img id="avatar-slot" src="assets/avatar-slot.png">
+            <div id="user-league-info">
+                <h2 id="username">Username</h2>
+                <h3 id="league">League: Wood (#000,000)</h3>
+            </div>
+        </div>
+    </footer>
+    <script src="GamePage.js"></script>
+</body>
+
+</html>
