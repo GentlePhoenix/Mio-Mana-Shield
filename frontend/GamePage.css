@@ -9,10 +9,9 @@ body {
     flex-direction: column;
     margin: 0px;
     color: white;
-    background-image: url("assets/mana-shield-main-page-wallpaper.png");
+    background-image: url("assets/mana-shield-battleground.png");
     background-size: cover;
     background-repeat: no-repeat;
-    backdrop-filter: blur(3px) brightness(0.6);
 }
 
 /* HEADER */
@@ -32,11 +31,6 @@ header {
     width: 100px;
     overflow: hidden;
     margin-left: 10px;
-}
-
-#opponent-avatar-slot:hover {
-    cursor: pointer;
-    box-shadow: cyan 0px 0px 15px 10px;
 }
 
 #opponent-username {
@@ -60,7 +54,7 @@ hr {
 footer {
     display: flex;
     margin-bottom: 10px;
-    apdding-left: 20px;
+    padding-left: 20px;
 }
 
 #profile {
@@ -73,11 +67,6 @@ footer {
     width: 100px;
     overflow: hidden;
     margin-left: 10px;
-}
-
-#avatar-slot:hover {
-    cursor: pointer;
-    box-shadow: cyan 0px 0px 15px 10px;
 }
 
 #username {
