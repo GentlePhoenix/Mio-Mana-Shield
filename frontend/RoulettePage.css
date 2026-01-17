@@ -41,7 +41,7 @@ body {
 /* bottone di spin */
 #spin-btn {
     position: absolute;
-    left: 37.5%;
+    left: 35%;
     bottom: 15px;
     height: 60px;
     cursor: pointer;
