@@ -15,35 +15,77 @@
 
 <body>
     <header>
-        <div id="opponent-profile-pic">
+        <div id="opponent-profile">
             <img id="opponent-avatar-slot" src="assets/avatar-slot.png">
         </div>
-        <div id="opponent-profile">
-            <h1 id="opponent-username">Opponent</h1>
-            <h3 id="opponent-league">League: Wood</h3>
-            <h3 id="opponent-ranking">Rank: #000,000</h3>
+        <div id="opponent-info">
+            <h2 id="opponent-username">Opponent</h2>
+            <h4 id="opponent-league">League: Wood</h4>
+            <h4 id="opponent-ranking">Rank: #000,000</h4>
+        </div>
+        <div id="opponent-game-container">
+            <div id="opponent-hand">
+                <img id="opponent-deck-back" src="assets/mana-shield-card-back.png">
+                <img id="opponent-deck-back" src="assets/mana-shield-card-back.png">
+                <img id="opponent-deck-back" src="assets/mana-shield-card-back.png">
+                <img id="opponent-deck-back" src="assets/mana-shield-card-back.png">
+                <img id="opponent-deck-back" src="assets/mana-shield-card-back.png">
+                <img id="opponent-deck-back" src="assets/mana-shield-card-back.png">
+                <img id="opponent-deck-back" src="assets/mana-shield-card-back.png">
+            </div>
+            <div id="opponent-deck">
+                <img id="opponent-deck-back" src="assets/mana-shield-card-back.png">
+            </div>
         </div>
     </header>
-    <div id="game-container">
-        <div id="player-hand">
-            <!-- Player's cards will be displayed here -->
+    <div id="main-area">
+        <div id="opponent-area">
+            <div id="opponent-shields-area">
+                <img id="opponent-deck-back" src="assets/mana-shield-card-back.png">
+                <img id="opponent-deck-back" src="assets/mana-shield-card-back.png">
+                <img id="opponent-deck-back" src="assets/mana-shield-card-back.png">
+                <img id="opponent-deck-back" src="assets/mana-shield-card-back.png">
+                <img id="opponent-deck-back" src="assets/mana-shield-card-back.png">
+            </div>
+            <div id="opponent-battlefield-area">
+                <!-- Opponent's battlefield cards will be displayed here -->
+            </div>
         </div>
-        <div id="opponent-hand">
-            <!-- Opponent's cards will be displayed here -->
-        </div>
-        <div id="game-controls">
-            <!-- <button id="draw-card-btn">Draw Card</button>
-            <button id="end-turn-btn">End Turn</button> -->
+        <div id="player-area">
+            <div id="player-battlefield-area">
+                <!-- Player's battlefield cards will be displayed here -->
+            </div>
+            <div id="player-shields-area">
+                <img id="opponent-deck-back" src="assets/mana-shield-card-back.png">
+                <img id="opponent-deck-back" src="assets/mana-shield-card-back.png">
+                <img id="opponent-deck-back" src="assets/mana-shield-card-back.png">
+                <img id="opponent-deck-back" src="assets/mana-shield-card-back.png">
+                <img id="opponent-deck-back" src="assets/mana-shield-card-back.png">
+            </div>
         </div>
     </div>
     <footer>
-        <div id="profile">
-            <img id="avatar-slot" src="assets/avatar-slot.png">
+        <div id="player-profile">
+            <img id="player-avatar-slot" src="assets/avatar-slot.png">
         </div>
-        <div id="user-league-info">
-            <h1 id="username">Username</h1>
-            <h3 id="league">League: Wood</h3>
-            <h3 id="ranking">Rank: #000,000</h3>
+        <div id="player-info">
+            <h2 id="player-username">Username</h2>
+            <h4 id="player-league">League: Wood</h4>
+            <h4 id="player-ranking">Rank: #000,000</h4>
+        </div>
+        <div id="player-game-container">
+            <div id="player-hand">
+                <img id="opponent-deck-back" src="assets/mana-shield-card-back.png">
+                <img id="opponent-deck-back" src="assets/mana-shield-card-back.png">
+                <img id="opponent-deck-back" src="assets/mana-shield-card-back.png">
+                <img id="opponent-deck-back" src="assets/mana-shield-card-back.png">
+                <img id="opponent-deck-back" src="assets/mana-shield-card-back.png">
+                <img id="opponent-deck-back" src="assets/mana-shield-card-back.png">
+                <img id="opponent-deck-back" src="assets/mana-shield-card-back.png">
+            </div>
+            <div id="player-deck">
+                <img id="player-deck-back" src="assets/mana-shield-card-back.png">
+            </div>
         </div>
     </footer>
     <script src="GamePage.js"></script>

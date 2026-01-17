@@ -17,18 +17,13 @@ body {
 /* HEADER */
 header {
     display: flex;
-    margin-left: 20px;
-    margin-top: 30px;
-}
-
-#opponent-profile {
-    display: flex;
-    flex-direction: column;
+    margin-left: 5px;
+    margin-top: 15px;
 }
 
 #opponent-avatar-slot {
-    height: 100px;
-    width: 100px;
+    height: 80px;
+    width: 80px;
     overflow: hidden;
     margin-left: 10px;
 }
@@ -55,38 +50,74 @@ header {
     margin: 0px;
 }
 
+#opponent-game-container {
+    display: flex;
+    flex-direction: row;
+    padding-left: 215px;
+    margin-top: -50px;
+    gap: 250px;
+}
+
+#opponent-deck-back {
+    height: 120px;
+}
+
+/* MAIN AREA */
+
+#opponent-area {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 350px;
+}
+
+#player-area {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
 /* FOOTER */
 footer {
     display: flex;
-    margin-bottom: 30px;
     padding-left: 20px;
 }
 
-#profile {
+#player-profile {
     display: flex;
     align-items: center;
 }
 
-#avatar-slot {
-    height: 100px;
-    width: 100px;
+#player-avatar-slot {
+    height: 80px;
+    width: 80px;
     overflow: hidden;
-    margin-left: 10px;
+    margin-bottom: 50px;
 }
 
-#username {
+#player-username {
     padding-left: 10px;
     padding-bottom: 5px;
     margin: 0px;
 }
 
-#league {
+#player-league {
     padding-left: 10px;
     padding-bottom: 5px;
     margin: 0px;
 }
 
-#ranking {
+#player-ranking {
     padding-left: 10px;
     margin: 0px;
+}
+
+#player-game-container {
+    display: flex;
+    flex-direction: row;
+    padding-left: 215px;
+    gap: 250px;
+}
+
+#player-deck-back {
+    height: 120px;
 }
