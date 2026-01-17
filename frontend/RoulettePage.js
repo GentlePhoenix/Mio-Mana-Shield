@@ -1,0 +1,61 @@
+const wheel = document.getElementById("roulette-wheel");
+const spinBtn = document.getElementById("spin-btn");
+const resultEl = document.getElementById("result");
+
+const SEGMENTS = 8;
+const prizes = Array.from({ length: SEGMENTS }, (_, i) => `Premio ${i + 1}`);
+
+// Spicchio 1 a ore 3 + puntatore a ore 3
+const POINTER_ANGLE = 0;
+const START_OFFSET_DEG = 0;
+
+let spinning = false;
+
+spinBtn.addEventListener("click", () => {
+    if (spinning) return;
+    spinning = true;
+    spinBtn.disabled = true;
+    resultEl.textContent = "";
+
+    // reset sempre alla posizione "1"
+    wheel.style.transform = "rotate(0deg)";
+
+    const winnerIndex = Math.floor(Math.random() * SEGMENTS);
+    const segmentAngle = 360 / SEGMENTS; // 45°
+    const winnerCenterAngle = winnerIndex * segmentAngle + segmentAngle / 2;
+
+    const extraSpins = 6;
+    const targetRotation =
+        extraSpins * 360 +
+        (POINTER_ANGLE - (winnerCenterAngle + START_OFFSET_DEG));
+
+    const duration = 4200 + Math.floor(Math.random() * 1200);
+
+    animateRotation(0, targetRotation, duration, () => {
+        resultEl.textContent = `Hai vinto: ${prizes[winnerIndex]} 🎉`;
+        spinning = false;
+        spinBtn.disabled = false;
+    });
+});
+
+function easeOutCubic(t) {
+    return 1 - Math.pow(1 - t, 3);
+}
+
+function animateRotation(fromDeg, toDeg, duration, onDone) {
+    const startTime = performance.now();
+
+    function frame(now) {
+        const elapsed = now - startTime;
+        const t = Math.min(1, elapsed / duration);
+        const eased = easeOutCubic(t);
+
+        const value = fromDeg + (toDeg - fromDeg) * eased;
+        wheel.style.transform = `rotate(${value}deg)`;
+
+        if (t < 1) requestAnimationFrame(frame);
+        else onDone?.();
+    }
+
+    requestAnimationFrame(frame);
+}

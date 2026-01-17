@@ -9,23 +9,59 @@ body {
     backdrop-filter: blur(3px) brightness(0.8);
 }
 
+.roulette-wrap {
+    position: relative;
+    display: inline-block;
+}
+
 #roulette-wheel {
     display: flex;
     justify-content: center;
-    align-items: center;
     height: 80vh;
-    margin-top: 70px;
+    margin-top: 25px;
     border-radius: 100%;
     box-shadow: fuchsia 0px 0px 15px 10px;
-    animation: slow-spin 30s linear infinite;
+    transform: rotate(0deg);
 }
 
-@keyframes slow-spin {
-    from {
-        transform: rotate(0deg);
-    }
+/* puntatore luminoso */
+#pointer {
+    position: absolute;
+    top: 42.5%;
+    right: -10px;
+    width: 30px;
+    height: 30px;
+    transform: translateY(-50%) rotate(45deg);
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 0 18px 10px rgba(255, 0, 255, 0.6);
+    border-radius: 4px;
+}
 
-    to {
-        transform: rotate(360deg);
-    }
+/* bottone di spin */
+#spin-btn {
+    position: absolute;
+    left: 37.5%;
+    bottom: 15px;
+    height: 60px;
+    cursor: pointer;
+}
+
+#spin-btn:hover {
+    transform: scale(1.05);
+    filter: brightness(1.25);
+}
+
+#spin-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+#result {
+    position: absolute;
+    left: 50%;
+    bottom: 85px;
+    transform: translateX(-50%);
+    color: white;
+    font-family: 'Cinzel', serif;
+    text-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
 }
