@@ -12,7 +12,7 @@ body {
     background-image: url("assets/mana-shield-main-page-wallpaper.png");
     background-size: cover;
     background-repeat: no-repeat;
-    backdrop-filter: blur(3px) brightness(0.8);
+    backdrop-filter: blur(3px) brightness(0.6);
 }
 
 /* HEADER */
@@ -170,8 +170,8 @@ button {
 
 /* PLAY BUTTON */
 #play-btn {
-    height: 120px;
-    width: 350px;
+    height: 150px;
+    width: 500px;
     margin-right: 30px;
     filter: brightness(1.1);
 }
