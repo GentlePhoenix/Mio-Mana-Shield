@@ -17,13 +17,13 @@ body {
 /* HEADER */
 header {
     display: flex;
-    margin-top: 0px;
-    padding-left: 20px;
+    margin-left: 20px;
+    margin-top: 30px;
 }
 
 #opponent-profile {
     display: flex;
-    align-items: center;
+    flex-direction: column;
 }
 
 #opponent-avatar-slot {
@@ -33,27 +33,32 @@ header {
     margin-left: 10px;
 }
 
+#opponent-league-info {
+    display: flex;
+    flex-direction: column;
+}
+
 #opponent-username {
-    font-size: 30px;
-    color: white;
     padding-left: 10px;
+    padding-bottom: 5px;
+    margin: 0px;
 }
 
 #opponent-league {
-    height: 50px;
     padding-left: 10px;
+    padding-bottom: 5px;
+    margin: 0px;
 }
 
-hr {
-    border: none;
-    height: 1px;
-    background-color: gold;
+#opponent-ranking {
+    padding-left: 10px;
+    margin: 0px;
 }
 
 /* FOOTER */
 footer {
     display: flex;
-    margin-bottom: 10px;
+    margin-bottom: 30px;
     padding-left: 20px;
 }
 
@@ -70,12 +75,18 @@ footer {
 }
 
 #username {
-    font-size: 30px;
-    color: white;
     padding-left: 10px;
+    padding-bottom: 5px;
+    margin: 0px;
 }
 
 #league {
-    height: 50px;
     padding-left: 10px;
+    padding-bottom: 5px;
+    margin: 0px;
+}
+
+#ranking {
+    padding-left: 10px;
+    margin: 0px;
 }
