@@ -9,6 +9,7 @@ body {
     backdrop-filter: blur(3px) brightness(0.8);
 }
 
+/* roulette-wheel */
 .roulette-wrap {
     position: relative;
     display: inline-block;
@@ -59,13 +60,14 @@ body {
 #back-to-menu-btn {
     height: 100px;
     position: absolute;
-    right: -350px;
+    right: -385px;
     top: 83%;
 }
 
 #back-to-menu-btn:hover {
     cursor: pointer;
     transform: scale(1.05);
+    filter: brightness(1.25);
 }
 
 #result {

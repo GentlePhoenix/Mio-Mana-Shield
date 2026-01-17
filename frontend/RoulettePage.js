@@ -3,7 +3,7 @@ const spinBtn = document.getElementById("spin-btn");
 const resultEl = document.getElementById("result");
 
 const SEGMENTS = 8;
-const prizes = Array.from({ length: SEGMENTS }, (_, i) => `Premio ${i + 1}`);
+const prizes = Array.from({ length: SEGMENTS }, (_, i) => `PRIZE ${i + 1}`);
 
 // Spicchio 1 a ore 3 + puntatore a ore 3
 const POINTER_ANGLE = 0;
@@ -32,7 +32,7 @@ spinBtn.addEventListener("click", () => {
     const duration = 4200 + Math.floor(Math.random() * 1200);
 
     animateRotation(0, targetRotation, duration, () => {
-        resultEl.textContent = `Hai vinto: ${prizes[winnerIndex]} 🎉`;
+        resultEl.textContent = `CONGRATZ ! YOU WON ${prizes[winnerIndex]} !`;
         spinning = false;
         spinBtn.disabled = false;
     });
@@ -59,3 +59,7 @@ function animateRotation(fromDeg, toDeg, duration, onDone) {
 
     requestAnimationFrame(frame);
 }
+
+document.getElementById('back-to-menu-btn').addEventListener('click', () => {
+    window.location.href = "MainPage.html";
+});
