@@ -6,7 +6,7 @@ body {
     background-image: url("assets/mana-shield-main-page-wallpaper.png");
     background-size: cover;
     background-repeat: no-repeat;
-    backdrop-filter: blur(3px) brightness(0.8);
+    backdrop-filter: blur(3px) brightness(0.6);
 }
 
 /* roulette-wheel */
