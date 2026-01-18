@@ -1,7 +1,7 @@
 body {
     height: 100vh;
     margin: 0px;
-    color: white;
+    color: gold;
     background-image: url("assets/mana-shield-main-page-wallpaper.png");
     background-size: cover;
     background-repeat: no-repeat;
@@ -10,38 +10,42 @@ body {
 
 header {
     display: flex;
-    flex-direction: row;
     justify-content: space-between;
     align-items: center;
+    margin-left: 25px;
 }
 
-#profile {
+#player-profile {
     display: flex;
     align-items: center;
-    margin-left: 15px;
 }
 
-#avatar-slot {
+#player-avatar-slot {
     height: 100px;
     width: 100px;
     overflow: hidden;
-    margin-left: 10px;
 }
 
-#avatar-slot:hover {
+#player-avatar-slot:hover {
     cursor: pointer;
-    box-shadow: cyan 0px 0px 15px 10px;
+    box-shadow: cyan 0px 0px 10px 8px;
 }
 
-#username {
-    font-size: 30px;
-    color: white;
+#player-username {
     padding-left: 10px;
+    padding-bottom: 5px;
+    margin: 0px;
 }
 
-#league {
-    height: 50px;
+#player-league {
     padding-left: 10px;
+    padding-bottom: 5px;
+    margin: 0px;
+}
+
+#player-ranking {
+    padding-left: 10px;
+    margin: 0px;
 }
 
 #shop-logo {
@@ -50,6 +54,7 @@ header {
     align-items: center;
     height: 20vh;
     margin-top: 15px;
+    margin-left: 75px;
 }
 
 #coin-display {
