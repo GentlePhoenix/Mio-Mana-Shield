@@ -12,6 +12,7 @@ body {
     background-image: url("assets/mana-shield-battleground.png");
     background-size: cover;
     background-repeat: no-repeat;
+    backdrop-filter: brightness(0.7);
 }
 
 /* HEADER */
