@@ -14,12 +14,39 @@
 </head>
 
 <body>
-    <div class="roulette-wrap">
+    <header>
+        <div id="player-profile">
+            <img id="player-avatar-slot" src="assets/avatar-slot.png">
+            <div id="player-info">
+                <h2 id="player-username">Username</h2>
+                <h3 id="player-league">League: Wood</h3>
+                <h3 id="player-ranking">Rank: #000,000</h3>
+            </div>
+        </div>
+        <div id="roulette-logo-container">
+            <img src="assets/mana-shield-roulette-logo.png" id="roulette-logo">
+        </div>
+        <div id="coin-display">
+            <label id="coin-num"><img id="coin" src="assets/mana-shield-coin.png">000,000,000</label>
+        </div>
+    </header>
+    <div id="main-area">
         <img src="assets/mana-shield-roulette.png" id="roulette-wheel" alt="roulette" />
         <div id="pointer"></div>
-        <img id="spin-btn" src="assets/mana-shield-spin-button.png" alt="spin button" />
-        <img src="assets/mana-shield-roulette-back-to-menu-button.png" id="back-to-menu-btn">
+    </div>
+    <footer>
+        <div id="empty-footer-space">
+        </div>
+        <div id="spin-button-container">
+            <img id="spin-btn" src="assets/mana-shield-spin-button.png" alt="spin button" />
+        </div>
+        <div id="footer-gap-container">
+            <div id="back-to-menu-btn-container">
+                <img src="assets/mana-shield-roulette-back-to-menu-button.png" id="back-to-menu-btn">
+            </div>
+        </div>
         <div id="result"></div>
+    </footer>
     </div>
     <script src="RoulettePage.js"></script>
 </body>

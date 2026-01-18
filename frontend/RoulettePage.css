@@ -1,25 +1,106 @@
 body {
     height: 100vh;
     display: flex;
-    justify-content: center;
+    flex-direction: column;
     margin: 0px;
+    color: gold;
     background-image: url("assets/mana-shield-main-page-wallpaper.png");
     background-size: cover;
     background-repeat: no-repeat;
     backdrop-filter: blur(3px) brightness(0.6);
 }
 
-/* roulette-wheel */
-.roulette-wrap {
+/* HEADER */
+header {
+    display: flex;
+    justify-content: space-between;
+    margin-left: 25px;
+    margin-top: 25px;
+}
+
+#player-profile {
+    display: flex;
+    align-items: center;
+}
+
+#player-avatar-slot {
+    height: 100px;
+    width: 100px;
+    overflow: hidden;
+}
+
+#player-avatar-slot:hover {
+    cursor: pointer;
+    box-shadow: cyan 0px 0px 10px 8px;
+}
+
+#player-username {
+    padding-left: 10px;
+    padding-bottom: 5px;
+    margin: 0px;
+}
+
+#player-league {
+    padding-left: 10px;
+    padding-bottom: 5px;
+    margin: 0px;
+}
+
+#player-ranking {
+    padding-left: 10px;
+    margin: 0px;
+}
+
+#shop-logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 20vh;
+    margin-top: 15px;
+    margin-left: 75px;
+}
+
+#roulette-logo {
+    height: 100px;
+    margin-left: 80px;
+}
+
+#coin-display {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-right: 40px;
+}
+
+#coin {
+    height: 75px;
+    border-radius: 100%;
+    filter: brightness(1.2);
+    box-shadow: gold 0px 0px 10px 1px;
+    margin-right: 15px;
+}
+
+#coin-num {
+    display: flex;
+    align-items: center;
+    font-size: 40px;
+    color: gold;
+}
+
+/* MAIN AREA */
+#main-area {
     position: relative;
-    display: inline-block;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin-top: 15px;
 }
 
 #roulette-wheel {
     display: flex;
     justify-content: center;
-    height: 80vh;
-    margin-top: 25px;
+    height: 470px;
     border-radius: 100%;
     box-shadow: fuchsia 0px 0px 15px 10px;
     transform: rotate(0deg);
@@ -28,8 +109,8 @@ body {
 /* puntatore luminoso */
 #pointer {
     position: absolute;
-    top: 42.5%;
-    right: -10px;
+    top: 230px;
+    left: 940px;
     width: 30px;
     height: 30px;
     transform: translateY(-50%) rotate(45deg);
@@ -38,13 +119,22 @@ body {
     border-radius: 4px;
 }
 
-/* bottone di spin */
+/* FOOTER */
+
+footer {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: flex-end;
+}
+
+#empty-footer-space {
+    height: 100px;
+    width: 150px;
+}
+
 #spin-btn {
-    position: absolute;
-    left: 35%;
-    bottom: 15px;
-    height: 60px;
     cursor: pointer;
+    height: 60px;
 }
 
 #spin-btn:hover {
@@ -57,11 +147,12 @@ body {
     cursor: not-allowed;
 }
 
+#footer-gap-container {
+    width: 150px;
+}
+
 #back-to-menu-btn {
     height: 100px;
-    position: absolute;
-    right: -385px;
-    top: 83%;
 }
 
 #back-to-menu-btn:hover {
@@ -73,9 +164,9 @@ body {
 #result {
     position: absolute;
     left: 50%;
-    bottom: 85px;
+    bottom: 75px;
     transform: translateX(-50%);
-    color: white;
+    color: gold;
     font-family: 'Cinzel', serif;
     text-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
 }
