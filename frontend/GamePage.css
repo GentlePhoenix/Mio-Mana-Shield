@@ -133,8 +133,7 @@ footer {
 }
 
 .shield {
-    max-height: 90% !important;
-    /* Gli scudi sono più piccoli */
+    max-height: 100% !important;
     filter: sepia(0.5);
 }
 
