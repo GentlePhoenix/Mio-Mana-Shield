@@ -82,13 +82,14 @@ footer {
 .card-hand {
     display: flex;
     gap: -2vw;
+    margin-right: 36.5%;
     /* Sovrapposizione dinamica */
 }
 
 /* REGOLA D'ORO PER LE CARTE: MAI PIÙ ALTE DEL CONTENITORE */
 .card-hand img,
 .card-back {
-    height: 10vh;
+    height: 11vh;
     /* Si adatta all'altezza della cornice */
     width: auto;
     border-radius: 5px;
@@ -117,7 +118,7 @@ footer {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 10px;
+    gap: 1%;
     width: 100%;
 }
 
@@ -132,7 +133,7 @@ footer {
 }
 
 .shield {
-    max-height: 70% !important;
+    max-height: 90% !important;
     /* Gli scudi sono più piccoli */
     filter: sepia(0.5);
 }
