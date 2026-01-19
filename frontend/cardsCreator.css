@@ -1,5 +1,5 @@
-#cardForm{
-    display:flex;
+#cardForm {
+    display: flex;
     justify-content: center;
     align-items: center;
     flex-direction: column;
