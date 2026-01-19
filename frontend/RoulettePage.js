@@ -7,7 +7,7 @@ const prizes = Array.from({ length: SEGMENTS }, (_, i) => `PRIZE ${i + 1}`);
 
 // Spicchio 1 a ore 3 + puntatore a ore 3
 const POINTER_ANGLE = 0;
-const START_OFFSET_DEG = 0;
+const START_OFFSET_DEG = -15;
 
 let spinning = false;
 
