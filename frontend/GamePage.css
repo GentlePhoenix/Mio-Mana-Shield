@@ -12,7 +12,7 @@ body {
     background-image: url("assets/mana-shield-battleground.png");
     background-size: cover;
     background-repeat: no-repeat;
-    backdrop-filter: brightness(0.7);
+    backdrop-filter: brightness(0.8);
 }
 
 /* HEADER */
@@ -121,4 +121,44 @@ footer {
 
 #player-deck-back {
     height: 120px;
+}
+
+/* Per schermi medi (Tablet) */
+@media (max-width: 1024px) {
+
+    #opponent-game-container,
+    #player-game-container {
+        padding-left: 5vw;
+        gap: 5vw;
+    }
+
+    #player-deck-back,
+    #opponent-deck-back {
+        height: 100px;
+        /* Rimpicciolisci le carte */
+    }
+}
+
+/* Per schermi piccoli (Smartphone) */
+@media (max-width: 600px) {
+
+    header,
+    footer {
+        flex-direction: column;
+        /* Impila le info del profilo */
+        align-items: flex-start;
+    }
+
+    #opponent-game-container,
+    #player-game-container {
+        padding-left: 0;
+        justify-content: center;
+        width: 100%;
+    }
+
+    #player-avatar-slot,
+    #opponent-avatar-slot {
+        height: 50px;
+        width: 50px;
+    }
 }
