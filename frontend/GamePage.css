@@ -1,164 +1,161 @@
-html {
-    height: 100%;
+/* 1. RESET E SETTAGGI BASE */
+* {
+    box-sizing: border-box;
 }
 
 body {
+    margin: 0;
+    padding: 0;
     height: 100vh;
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Cinzel', serif;
+    color: gold;
+    overflow: hidden;
+
+    /* SFONDO RESPONSIVO */
+    background-image: url("assets/mana-shield-battleground.png");
+    background-size: 100% 100%;
+    /* Forza l'immagine a stare nei bordi dello schermo */
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* 2. HEADER E FOOTER (Cornici adattabili) */
+header,
+footer {
+    height: 15vh;
+    /* Ridotto leggermente per dare spazio al campo */
     display: flex;
     justify-content: space-between;
-    flex-direction: column;
-    margin: 0px;
-    color: gold;
-    background-image: url("assets/mana-shield-battleground.png");
-    background-size: cover;
-    background-repeat: no-repeat;
-    backdrop-filter: brightness(0.8);
+    align-items: center;
+    padding: 0 20px;
+    background: rgba(0, 7, 36, 0.7);
+    backdrop-filter: blur(3px);
+    border-bottom: 2px solid rgba(255, 215, 0, 0.3);
 }
 
-/* HEADER */
-header {
-    display: flex;
-    margin-left: 5px;
-    margin-top: 15px;
-}
-
-#opponent-avatar-slot {
-    height: 80px;
-    width: 80px;
-    overflow: hidden;
-    margin-left: 10px;
-}
-
-#opponent-league-info {
-    display: flex;
-    flex-direction: column;
-}
-
-#opponent-username {
-    padding-left: 10px;
-    padding-bottom: 5px;
-    margin: 0px;
-}
-
-#opponent-league {
-    padding-left: 10px;
-    padding-bottom: 5px;
-    margin: 0px;
-}
-
-#opponent-ranking {
-    padding-left: 10px;
-    margin: 0px;
-}
-
-#opponent-game-container {
-    display: flex;
-    flex-direction: row;
-    padding-left: 215px;
-    margin-top: -50px;
-    gap: 250px;
-}
-
-#opponent-deck-back {
-    height: 120px;
-}
-
-/* MAIN AREA */
-
-#opponent-area {
-    display: flex;
-    justify-content: center;
-    margin-bottom: 350px;
-}
-
-#player-area {
-    display: flex;
-    justify-content: center;
-    margin-bottom: 15px;
-}
-
-/* FOOTER */
 footer {
-    display: flex;
-    margin-left: 15px;
+    border-bottom: none;
+    border-top: 2px solid rgba(255, 215, 0, 0.3);
 }
 
-#player-profile {
+/* PROFILI RESPONSIVI */
+.profile-container {
     display: flex;
     align-items: center;
+    gap: 10px;
+    flex: 0 1 250px;
+    /* Non collassa ma non occupa troppo spazio */
 }
 
-#player-avatar-slot {
-    height: 80px;
-    width: 80px;
-    overflow: hidden;
-    margin-bottom: 50px;
+.avatar-slot {
+    height: 6vh;
+    /* Altezza basata sullo schermo */
+    width: auto;
+    border: 2px solid gold;
+    border-radius: 8px;
 }
 
-#player-username {
-    padding-left: 10px;
-    padding-bottom: 5px;
-    margin: 0px;
+.user-info h2 {
+    font-size: clamp(0.9rem, 1.5vw, 1.2rem);
+    margin: 0;
 }
 
-#player-league {
-    padding-left: 10px;
-    padding-bottom: 5px;
-    margin: 0px;
+.user-info h4 {
+    font-size: 0.7rem;
+    margin: 0;
+    color: #ccc;
 }
 
-#player-ranking {
-    padding-left: 10px;
-    margin: 0px;
-}
-
+/* MANO E DECK */
+#opponent-game-container,
 #player-game-container {
     display: flex;
-    flex-direction: row;
-    padding-left: 220px;
-    gap: 250px;
+    align-items: center;
+    gap: 1.5vw;
+    flex: 1;
+    justify-content: flex-end;
 }
 
-#player-deck-back {
-    height: 120px;
+.card-hand {
+    display: flex;
+    gap: -2vw;
+    /* Sovrapposizione dinamica */
 }
 
-/* Per schermi medi (Tablet) */
-@media (max-width: 1024px) {
-
-    #opponent-game-container,
-    #player-game-container {
-        padding-left: 5vw;
-        gap: 5vw;
-    }
-
-    #player-deck-back,
-    #opponent-deck-back {
-        height: 100px;
-        /* Rimpicciolisci le carte */
-    }
+/* REGOLA D'ORO PER LE CARTE: MAI PIÙ ALTE DEL CONTENITORE */
+.card-hand img,
+.card-back {
+    height: 10vh;
+    /* Si adatta all'altezza della cornice */
+    width: auto;
+    border-radius: 5px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+    transition: transform 0.2s;
 }
 
-/* Per schermi piccoli (Smartphone) */
-@media (max-width: 600px) {
+.clickable:hover {
+    transform: translateY(-2vh) scale(1.1);
+    z-index: 10;
+    cursor: pointer;
+}
+
+/* 3. MAIN AREA (LA GRIGLIA DI GIOCO) */
+#main-area {
+    flex: 1;
+    display: grid;
+    /* Righe proporzionali all'altezza disponibile */
+    grid-template-rows: 1fr 1.5fr 1.5fr 1fr;
+    padding: 1vh;
+    gap: 5px;
+}
+
+.shield-zone,
+.battlefield-zone {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+}
+
+/* CARTE NEL CAMPO: DINAMICHE */
+.battlefield-zone img,
+.shield-zone img {
+    max-height: 90%;
+    /* Occupa il 90% dell'altezza della sua riga di griglia */
+    width: auto;
+    border-radius: 6px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
+}
+
+.shield {
+    max-height: 70% !important;
+    /* Gli scudi sono più piccoli */
+    filter: sepia(0.5);
+}
+
+/* MEDIA QUERY PER SMARTPHONE */
+@media (max-width: 768px) {
 
     header,
     footer {
-        flex-direction: column;
-        /* Impila le info del profilo */
-        align-items: flex-start;
+        height: 10vh;
+        padding: 0 10px;
     }
 
-    #opponent-game-container,
-    #player-game-container {
-        padding-left: 0;
-        justify-content: center;
-        width: 100%;
+    .profile-container {
+        width: auto;
     }
 
-    #player-avatar-slot,
-    #opponent-avatar-slot {
-        height: 50px;
-        width: 50px;
+    .user-info {
+        display: none;
+    }
+
+    /* Nascondi testi per far spazio alle carte */
+    .card-hand img {
+        height: 7vh;
     }
 }
