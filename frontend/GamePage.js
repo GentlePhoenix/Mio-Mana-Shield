@@ -49,3 +49,8 @@ playerDeck.addEventListener('click', drawCard);
 for (let i = 0; i < 7; i++) {
     drawCard();
 }
+
+// Background music
+const music = document.getElementById("bg-music");
+
+music.play();
