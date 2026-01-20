@@ -1,0 +1,18 @@
+#cardsContainer{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+}
+
+.card{
+    background-image: url('../assets/front-card-backgrounds/mana-shield-front.card-background-red.png');
+    background-size: cover;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    width: 200px;
+    overflow: hidden;
+    transition: transform 0.2s;
+}
