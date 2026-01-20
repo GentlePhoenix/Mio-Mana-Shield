@@ -29,8 +29,8 @@ body {
 
 /* LOADING */
 .logo {
-    width: 240px;
-    height: 360px;
+    height: 60vh;
+    width: 20vw;
     border-radius: 5%;
     box-shadow: #a9a9a9 0px 0px 20px 5px;
 }
@@ -98,8 +98,8 @@ body {
 
 #username,
 #password {
-    font-size: 30px;
+    font-size: 5vh;
     color: white;
     border-radius: 10px;
-    width:100%
+    width: 100%
 }
