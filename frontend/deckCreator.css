@@ -1,0 +1,17 @@
+.cardlist{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.decllist{
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    max-height: 400px;
+    overflow-y: auto;
+}
+main {
+    display:flex;
+    gap :20px;
+}
