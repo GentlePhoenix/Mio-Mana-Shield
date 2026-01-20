@@ -73,7 +73,7 @@ header {
 }
 
 #coin {
-    height: 75px;
+    height: 10vh;
     border-radius: 100%;
     filter: brightness(1.2);
     box-shadow: gold 0px 0px 10px 1px;
@@ -83,7 +83,7 @@ header {
 #coin-num {
     display: flex;
     align-items: center;
-    font-size: 40px;
+    font-size: 6vh;
     color: gold;
 }
 
@@ -93,6 +93,7 @@ header {
     display: flex;
     justify-content: center;
     align-items: center;
+    flex: 1;
     width: 100%;
     margin-top: 15px;
 }
@@ -100,19 +101,17 @@ header {
 #roulette-wheel {
     display: flex;
     justify-content: center;
-    height: 470px;
-    border-radius: 100%;
+    height: 65vh;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
     box-shadow: fuchsia 0px 0px 15px 10px;
-    transform: rotate(0deg);
+    object-fit: contain;
 }
 
 /* puntatore luminoso */
 #pointer {
-    position: absolute;
-    top: 230px;
-    left: 940px;
-    width: 30px;
-    height: 30px;
+    height: 4vh;
+    width: 2vw;
     transform: translateY(-50%) rotate(45deg);
     background: rgba(255, 255, 255, 0.9);
     box-shadow: 0 0 18px 10px rgba(255, 0, 255, 0.6);
@@ -128,17 +127,16 @@ footer {
 }
 
 #empty-footer-space {
-    height: 100px;
-    width: 150px;
+    height: 12vh;
+    width: 8vw;
 }
 
 #spin-btn {
     cursor: pointer;
-    height: 60px;
+    height: 9vh;
 }
 
 #spin-btn:hover {
-    transform: scale(1.05);
     filter: brightness(1.25);
 }
 
@@ -148,22 +146,19 @@ footer {
 }
 
 #footer-gap-container {
-    width: 150px;
+    width: 14vh;
 }
 
 #back-to-menu-btn {
-    height: 100px;
+    height: 14vh;
 }
 
 #back-to-menu-btn:hover {
     cursor: pointer;
-    transform: scale(1.05);
     filter: brightness(1.25);
 }
 
 #result {
-    position: absolute;
-    left: 50%;
     bottom: 75px;
     transform: translateX(-50%);
     color: gold;
