@@ -38,8 +38,8 @@ hr {
 }
 
 #player-avatar-slot {
-    height: 100px;
-    width: 100px;
+    height: 14vh;
+    width: 14vh;
     overflow: hidden;
 }
 
@@ -49,25 +49,28 @@ hr {
 }
 
 #player-username {
+    font-size: 4vh;
     padding-left: 10px;
     padding-bottom: 5px;
     margin: 0px;
 }
 
 #player-league {
+    font-size: 2.5vh;
     padding-left: 10px;
     padding-bottom: 5px;
     margin: 0px;
 }
 
 #player-ranking {
+    font-size: 2.5vh;
     padding-left: 10px;
     margin: 0px;
 }
 
 /* COINS BUTTON */
 #coin {
-    height: 75px;
+    height: 10vh;
     border-radius: 100%;
     filter: brightness(1.1);
     box-shadow: gold 0px 0px 10px 8px;
@@ -88,7 +91,7 @@ hr {
 
 /* DONATE BUTTON */
 #donate-btn {
-    height: 100px;
+    height: 14vh;
     border-radius: 100%;
     box-shadow: lime 0px 0px 10px 8px;
     filter: brightness(1.1);
@@ -100,15 +103,16 @@ hr {
 }
 
 /* SETTINGS BUTTON */
-#gear {
-    height: 80px;
+#settings-btn {
+    height: 15vh;
     margin-right: 30px;
+    filter: brightness(1.2);
 }
 
-#gear:hover {
+#settings-btn:hover {
     cursor: pointer;
     border-radius: 100%;
-    filter: brightness(1.3);
+    filter: brightness(1.5);
 }
 
 /* MAIN SECTION */
