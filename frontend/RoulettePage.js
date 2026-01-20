@@ -1,6 +1,6 @@
 const wheel = document.getElementById("roulette-wheel");
 const spinBtn = document.getElementById("spin-btn");
-const resultEl = document.getElementById("result");
+const resultEl = document.getElementById("result-message");
 
 const SEGMENTS = 8;
 const prizes = Array.from({ length: SEGMENTS }, (_, i) => `PRIZE ${i + 1}`);
