@@ -27,13 +27,6 @@ document.getElementById('logout-btn').addEventListener('click', () => {
 });
 */
 
-// flame animation on page load
-const img = document.querySelector(".flame-wrap");
-img.classList.add("active");
-img.addEventListener("animationend", () => {
-    img.classList.remove("active");
-});
-
 const music = document.getElementById("bg-music");
 
 music.play();
