@@ -35,13 +35,20 @@
         <img src="assets/mana-shield-roulette-pointer.png" id="pointer">
     </div>
     <footer>
-        <div id="result-message">
+        <div id="custom-alert" class="alert hidden">
+            <p id="alert-text"></p>
+            <button id="close-alert-btn" type="button">OK</button>
+        </div>
+        <div id="results">
+            <p id="result-message"></p>
         </div>
         <div id="big-footer-box">
             <div id="empty-footer-space">
             </div>
             <div id="spin-button-container">
-                <img id="spin-btn" src="assets/mana-shield-spin-button.png" alt="spin button" />
+                <button id="spin-btn" type="button" aria-label="Spin">
+                    <img src="assets/mana-shield-spin-button.png" alt="spin button" />
+                </button>
             </div>
             <div id="footer-gap-container">
                 <div id="back-to-menu-btn-container">
@@ -50,7 +57,6 @@
             </div>
         </div>
     </footer>
-    </div>
     <script src="RoulettePage.js"></script>
 </body>
 

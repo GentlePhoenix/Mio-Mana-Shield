@@ -11,6 +11,25 @@ const START_OFFSET_DEG = -15;
 
 let spinning = false;
 
+function closeAlert() {
+    const box = document.getElementById("custom-alert");
+    if (box) box.classList.add("hidden");
+}
+
+function showAlert(message) {
+    const text = document.getElementById("alert-text");
+    const box = document.getElementById("custom-alert");
+    if (!text || !box) {
+        alert(message);
+        return;
+    }
+    text.textContent = message;
+    box.classList.remove("hidden");
+}
+
+const closeBtn = document.getElementById("close-alert-btn");
+if (closeBtn) closeBtn.addEventListener("click", closeAlert);
+
 spinBtn.addEventListener("click", () => {
     if (spinning) return;
     spinning = true;
@@ -32,10 +51,12 @@ spinBtn.addEventListener("click", () => {
     const duration = 4200 + Math.floor(Math.random() * 1200);
 
     animateRotation(0, targetRotation, duration, () => {
-        resultEl.textContent = `CONGRATZ ! YOU WON ${prizes[winnerIndex]} !`;
+        showAlert(`CONGRATZ ! YOU WON ${prizes[winnerIndex]} !`);
+
         spinning = false;
         spinBtn.disabled = false;
     });
+
 });
 
 function easeOutCubic(t) {
