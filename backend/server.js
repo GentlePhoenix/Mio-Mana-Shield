@@ -16,10 +16,10 @@ app.post("/cards", (req, res) => {
 
     res.json({ success: true });
 });
-app.get("/cards/creatures", (req, res) => {
-    //const type = req.params.type;
-    //const filePath = `./data/cards/${type}.json`;
-    const filePath = "./data/cards/creatures";
+app.get("/cards/:type", (req, res) => {
+    const type = req.params.type;
+    const filePath = `./data/cards/${type}.json`;
+    console.log(filePath);
     const cards = JSON.parse(fs.readFileSync(filePath, "utf-8"));
     res.json(cards);
 });
