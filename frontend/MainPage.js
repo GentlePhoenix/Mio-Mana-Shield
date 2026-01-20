@@ -33,3 +33,8 @@ img.classList.add("active");
 img.addEventListener("animationend", () => {
     img.classList.remove("active");
 });
+
+const music = document.getElementById("bg-music");
+
+music.play();
+
