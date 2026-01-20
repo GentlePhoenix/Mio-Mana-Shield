@@ -1,17 +1,32 @@
-.cardlist{
+main {
+    display: flex;
+    gap : 20px;
+    justify-content: space-between;
+    margin-top: 20px;   
+
+}
+#card-selection{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 49vh;
+}
+#card-list{
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
 }
 
-.decllist{
+#deck-preview{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 49vh;
+}
+#deck-list{
     display: flex;
     flex-direction: column;
     gap: 5px;
     max-height: 400px;
     overflow-y: auto;
-}
-main {
-    display:flex;
-    gap :20px;
 }
