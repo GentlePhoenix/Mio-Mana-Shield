@@ -3,6 +3,7 @@ body {
     display: flex;
     flex-direction: column;
     margin: 0px;
+    font-family: 'Cinzel', serif;
     color: gold;
     background-image: url("assets/mana-shield-main-page-wallpaper.png");
     background-size: cover;
@@ -86,7 +87,7 @@ header {
 #coin-num {
     display: flex;
     align-items: center;
-    font-size: 6vh;
+    font-size: 4vh;
     color: gold;
 }
 

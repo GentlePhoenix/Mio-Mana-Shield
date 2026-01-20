@@ -8,6 +8,7 @@ body {
     justify-content: space-between;
     flex-direction: column;
     margin: 0px;
+    font-family: 'Cinzel', serif;
     color: gold;
     background-image: url("assets/mana-shield-main-page-wallpaper.png");
     background-size: cover;
@@ -74,7 +75,7 @@ hr {
     border-radius: 100%;
     filter: brightness(1.1);
     box-shadow: gold 0px 0px 10px 8px;
-    margin-right: 15px;
+    margin-right: 3.5vh;
 }
 
 #coin:hover {
@@ -85,7 +86,7 @@ hr {
 #coin-num {
     display: flex;
     align-items: center;
-    font-size: 40px;
+    font-size: 6vh;
     color: gold;
 }
 
