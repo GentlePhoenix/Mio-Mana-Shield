@@ -17,10 +17,14 @@ const showCreatures = async () => {
             const cardElement = document.createElement('div');
             cardElement.className = 'card';
             cardElement.innerHTML = `
-                <h3>${card.name}</h3>
-                <p>Type: ${card.type}</p>
-                <p>Power: ${card.power}</p>
-                <p>Life: ${card.life}</p>
+            <div class='cardContent'>
+                <h3 class='cardTitle'>${card.name}</h3>
+                <p class='cardDescription'>Type: ${card.type}</p>
+                <div class='cardAttributes'>
+                <p >${card.power}</p>
+                <p >${card.life}</p>
+                </div>
+            </div>
             `;
             cardsContainer.appendChild(cardElement);
         });
