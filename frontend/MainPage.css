@@ -124,23 +124,35 @@ hr {
     display: flex;
     justify-content: space-around;
     align-items: center;
-    margin-top: 30px;
 }
 
-#left-arrow {
-    height: 12vh;
-    filter: invert();
-    padding: 10px;
+.blog-scroll-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    width: 38vw;
+    height: 40vh;
+    border: 2vh transparent black;
+    padding: 5vh 0 5vh 5vh;
+    border-radius: 5vh;
+    background: rgba(0, 0, 0, 0.7);
+    scrollbar-width: thin;
+    scrollbar-color: gray gray;
+    gap: 5vh;
 }
 
-#left-arrow:hover {
-    cursor: pointer;
-    border-radius: 20%;
-    transform: scale(1.1);
+.blog-scroll-content {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
 }
 
 #card-back {
-    height: 35vh;
+    height: 30vh;
     border-radius: 10%;
     box-shadow: rgb(0, 60, 255) 0px 0px 15px 10px;
     filter: brightness(1.1);
@@ -149,18 +161,6 @@ hr {
 #card-back:hover {
     cursor: pointer;
     filter: brightness(1.4);
-}
-
-#right-arrow {
-    height: 12vh;
-    filter: invert();
-    padding: 10px;
-}
-
-#right-arrow:hover {
-    cursor: pointer;
-    border-radius: 20%;
-    transform: scale(1.1);
 }
 
 /* SHOP BUTTON */
