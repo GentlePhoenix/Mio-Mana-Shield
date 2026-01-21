@@ -21,8 +21,11 @@ header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-top: 20px;
-    margin-left: 20px;
+    padding: 20px 0px 20px 20px;
+    /* Sfuma dal trasparente in alto al nero 25% in basso */
+    background: linear-gradient(to bottom,
+            rgba(0, 0, 0, 1) 25%,
+            rgba(0, 0, 0, 0) 100%);
 }
 
 /*
@@ -161,17 +164,55 @@ hr {
 }
 
 /* SHOP BUTTON */
+#shop-btn-container {
+    position: relative;
+    overflow: hidden;
+    /* Importante: taglia la luce fuori dai bordi */
+    display: inline-block;
+    border-radius: 2vh;
+    box-shadow: darkorange 0px 0px 15px 10px;
+}
+
 #shop-btn {
     height: 18vh;
     width: 14vw;
     border-radius: 20px;
     border: black solid 4px;
-    box-shadow: darkorange 0px 0px 15px 10px;
 }
 
 #shop-btn:hover {
     cursor: pointer;
     filter: brightness(1.25);
+}
+
+#shop-btn-container::after {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -60%;
+    width: 20%;
+    height: 200%;
+    background: rgba(255, 255, 255, 0.4);
+    transform: rotate(30deg);
+    transition: none;
+    animation: shiny 3s infinite;
+}
+
+@keyframes shiny {
+    0% {
+        left: -60%;
+    }
+
+    20% {
+        left: 120%;
+    }
+
+    /* La luce passa velocemente */
+    100% {
+        left: 120%;
+    }
+
+    /* Pausa prima del prossimo ciclo */
 }
 
 /* PLAY BUTTON */
@@ -421,7 +462,11 @@ footer {
     display: flex;
     justify-content: space-around;
     align-items: center;
-    margin-bottom: 20px;
+    padding-bottom: 3vh;
+    /* Sfuma dal trasparente in basso al nero 40% in alto */
+    background: linear-gradient(to top,
+            rgba(0, 0, 0, 1) 40%,
+            rgba(0, 0, 0, 0) 100%);
 }
 
 @media (max-width: 768px) {
