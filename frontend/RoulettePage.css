@@ -15,8 +15,12 @@ body {
 header {
     display: flex;
     justify-content: space-between;
-    margin-left: 25px;
-    margin-top: 25px;
+    padding-left: 3vh;
+    padding-top: 3vh;
+    /* Sfuma dal trasparente in alto al nero 25% in basso */
+    background: linear-gradient(to bottom,
+            rgba(0, 0, 0, 1) 25%,
+            rgba(0, 0, 0, 0) 100%);
 }
 
 #player-profile {
@@ -123,6 +127,10 @@ footer {
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    /* Sfuma dal trasparente in basso al nero 25% in alto */
+    background: linear-gradient(to top,
+            rgba(0, 0, 0, 1) 25%,
+            rgba(0, 0, 0, 0) 100%);
 }
 
 .alert {
