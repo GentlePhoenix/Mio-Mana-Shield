@@ -9,6 +9,10 @@ document.getElementById('leaderboard-btn').addEventListener('click', () => {
 }); 
 */
 
+document.getElementById('player-avatar-slot').addEventListener('click', () => {
+    window.location.href = "UserPage.html";
+});
+
 document.getElementById('shop-btn').addEventListener('click', () => {
     window.location.href = "ShopPage.html";
 });
