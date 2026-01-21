@@ -138,7 +138,7 @@ hr {
     border: 2vh transparent black;
     padding: 5vh 5vh 5vh 5vh;
     border-radius: 5vh;
-    background: rgba(0, 0, 0, 0.7);
+    background: rgba(0, 0, 0, 0.65);
     scrollbar-width: thin;
     scrollbar-color: gray gray;
     gap: 5vh;
