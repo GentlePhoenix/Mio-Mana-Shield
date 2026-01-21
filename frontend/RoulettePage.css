@@ -138,24 +138,33 @@ footer {
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    background: linear-gradient(135deg, #ff00cc, #ffd700);
-    color: black;
+    background: url("assets/mana-shield-roulette-banner.jpg");
+    background-size: cover;
+    background-repeat: no-repeat;
+    height: 55vh;
+    width: 30vw;
+    color: gold;
+    box-shadow: 0 0 28px rgba(0, 0, 0, 0.45);
+    text-align: center;
     padding: 20px 30px;
     border-radius: 12px;
     box-shadow: 0 0 25px rgba(255, 0, 200, 0.6);
     z-index: 9999;
-    text-align: center;
-    font-family: serif;
 }
 
 .alert button {
-    margin-top: 15px;
     padding: 8px 20px;
     border: none;
-    border-radius: 8px;
+    border-radius: 10vh;
     background: black;
     color: gold;
     cursor: pointer;
+}
+
+#alert-text {
+    margin-top: 26vh;
+    font-size: 2.4vh;
+    font-weight: bold;
 }
 
 .hidden {
