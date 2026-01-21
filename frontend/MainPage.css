@@ -164,17 +164,55 @@ hr {
 }
 
 /* SHOP BUTTON */
+#shop-btn-container {
+    position: relative;
+    overflow: hidden;
+    /* Importante: taglia la luce fuori dai bordi */
+    display: inline-block;
+    border-radius: 2vh;
+    box-shadow: darkorange 0px 0px 15px 10px;
+}
+
 #shop-btn {
     height: 18vh;
     width: 14vw;
     border-radius: 20px;
     border: black solid 4px;
-    box-shadow: darkorange 0px 0px 15px 10px;
 }
 
 #shop-btn:hover {
     cursor: pointer;
     filter: brightness(1.25);
+}
+
+#shop-btn-container::after {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -60%;
+    width: 20%;
+    height: 200%;
+    background: rgba(255, 255, 255, 0.4);
+    transform: rotate(30deg);
+    transition: none;
+    animation: shiny 3s infinite;
+}
+
+@keyframes shiny {
+    0% {
+        left: -60%;
+    }
+
+    20% {
+        left: 120%;
+    }
+
+    /* La luce passa velocemente */
+    100% {
+        left: 120%;
+    }
+
+    /* Pausa prima del prossimo ciclo */
 }
 
 /* PLAY BUTTON */
