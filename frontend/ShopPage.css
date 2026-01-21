@@ -165,11 +165,7 @@ header {
 /* stato "selezionato" per la sezione attiva (es. gold-packs sulla ShopPage) */
 .shop-nav-bar.selected {
     filter: brightness(1.7);
-    transform: translateY(-2px) scale(1.1);
-}
-
-.shop-nav-bar.selected:hover {
-    filter: brightness(1.7);
+    transform: scale(1.1);
 }
 
 #shop-titles-container {

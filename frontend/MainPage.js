@@ -31,3 +31,14 @@ const music = document.getElementById("bg-music");
 
 music.play();
 
+const cards = document.querySelectorAll('.selectable-deck-image');
+
+cards.forEach(card => {
+    card.addEventListener('click', () => {
+        // 1. Rimuovi la classe 'selected' da TUTTE le carte
+        cards.forEach(c => c.classList.remove('selected'));
+
+        // 2. Aggiungila solo a quella cliccata
+        card.classList.add('selected');
+    });
+});
