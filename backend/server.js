@@ -16,11 +16,19 @@ app.post("/cards", (req, res) => {
 
     res.json({ success: true });
 });
-app.get("/cards/:type", (req, res) => {
-    const type = req.params.type;
-    const filePath = `./data/cards/${type}.json`;
-    const cards = JSON.parse(fs.readFileSync(filePath, "utf-8"));
-    res.json(cards);
+app.get("/cards", (req, res) => {
+    const type = ["creatures", "counters", "cards-draw", "single-removals", "double-removals", "board-wipes"];
+    for (let i = 0; i < type.length; i++) {
+        const filePath = `./data/cards/${type[i]}.json`;
+        const cards = JSON.parse(fs.readFileSync(filePath, "utf-8"));
+        if (i === 0) {
+            var allCards = cards;
+        }
+        else {
+            allCards = allCards.concat(cards);
+        }
+    }
+    res.json(allCards);
 });
 
 app.listen(3000, () => console.log("Server running"));
