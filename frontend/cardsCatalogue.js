@@ -1,25 +1,23 @@
 
-const showCreatures = async () => {
+const showCards = async () => {
     const cardsContainer = document.getElementById('cardsContainer');
 
     try {
-        const response = await fetch('http://localhost:3000/cards/creatures');
-        const creatures = await response.json();
-        displayCards(creatures);
+        const response = await fetch('http://localhost:3000/cards');
+        const cards = await response.json();
+        displayCards(cards);
     } catch (error) {
         console.error('Error fetching cards:', error);
     }
 
-    function displayCards(creatures) {
-        console.log(creatures);
-
-        creatures.forEach(card => {
+    function displayCards(cards) {
+        cards.forEach(card => {
             const cardElement = document.createElement('div');
             cardElement.className = 'card';
             cardElement.innerHTML = `
             <div class='cardContent'>
                 <h3 class='cardTitle'>${card.name}</h3>
-                <p class='cardDescription'>Type: ${card.type}</p>
+                <p class='cardDescription'>Description: ${card.type}</p>
                 <div class='cardAttributes'>
                 <p >${card.power}</p>
                 <p >${card.life}</p>
@@ -31,4 +29,4 @@ const showCreatures = async () => {
     }
 };
 
-showCreatures();
+showCards();
