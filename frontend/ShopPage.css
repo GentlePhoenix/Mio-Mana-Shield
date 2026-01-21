@@ -169,7 +169,7 @@ header {
 }
 
 .shop-nav-bar.selected:hover {
-    filter: brightness(1.8);
+    filter: brightness(1.7);
 }
 
 #shop-titles-container {
