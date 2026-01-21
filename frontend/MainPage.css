@@ -21,8 +21,11 @@ header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-top: 20px;
-    margin-left: 20px;
+    padding: 20px 0px 20px 20px;
+    /* Sfuma dal trasparente in alto al nero 25% in basso */
+    background: linear-gradient(to bottom,
+            rgba(0, 0, 0, 1) 25%,
+            rgba(0, 0, 0, 0) 100%);
 }
 
 /*
@@ -421,7 +424,11 @@ footer {
     display: flex;
     justify-content: space-around;
     align-items: center;
-    margin-bottom: 20px;
+    padding-bottom: 3vh;
+    /* Sfuma dal trasparente in basso al nero 40% in alto */
+    background: linear-gradient(to top,
+            rgba(0, 0, 0, 1) 40%,
+            rgba(0, 0, 0, 0) 100%);
 }
 
 @media (max-width: 768px) {
