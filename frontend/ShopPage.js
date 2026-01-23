@@ -1,4 +1,4 @@
-document.getElementById('back-to-menu-btn').addEventListener('click', () => {
+document.getElementById('shop-back-to-menu-btn').addEventListener('click', () => {
     window.location.href = "MainPage.html";
 });
 

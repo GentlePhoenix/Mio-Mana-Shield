@@ -179,6 +179,8 @@ header {
     filter: brightness(1.2);
 }
 
+/* FOOTER */
+
 /* SHOP BUTTON */
 #shop-btn-container {
     position: relative;
@@ -378,7 +380,7 @@ header {
     }
 }
 
-/* SECOND CORONA: particelle più piccole e più rapide, più vicine al tasto */
+/* SECONDA CORONA: particelle più piccole e più rapide, più vicine al tasto */
 .embers.embers-2 {
     inset: 18% 18% 0 18%;
     filter: drop-shadow(0 0 6px rgba(255, 170, 60, 0.55));

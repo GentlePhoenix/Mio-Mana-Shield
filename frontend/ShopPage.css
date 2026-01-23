@@ -261,13 +261,14 @@ footer {
             rgba(0, 0, 0, 0) 100%);
 }
 
-#back-to-menu-btn {
+#shop-back-to-menu-btn {
     height: 14vh;
+    filter: brightness(1.2);
 }
 
-#back-to-menu-btn:hover {
+#shop-back-to-menu-btn:hover {
     cursor: pointer;
-    transform: scale(1.05);
+    filter: brightness(1.6);
 }
 
 /* MOBILE/TABLET RESPONSIVENESS */
