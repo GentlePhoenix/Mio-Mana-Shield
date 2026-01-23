@@ -169,7 +169,7 @@ footer {
     background-size: cover;
     background-repeat: no-repeat;
     height: 55vh;
-    width: 30vw;
+    width: 40vw;
     color: gold;
     box-shadow: 0 0 28px rgba(0, 0, 0, 0.45);
     text-align: center;
@@ -180,17 +180,22 @@ footer {
 }
 
 .alert button {
-    padding: 8px 20px;
+    padding: 1vh 4vh;
     border: none;
     border-radius: 10vh;
-    background: black;
-    color: gold;
+    background: cyan;
+    color: black;
+    font-weight: 700;
     cursor: pointer;
 }
 
+.alert button:hover {
+    filter: brightness(1.6);
+}
+
 #alert-text {
-    margin-top: 26vh;
-    font-size: 2.4vh;
+    margin-top: 18vh;
+    font-size: 3vh;
     font-weight: bold;
 }
 
