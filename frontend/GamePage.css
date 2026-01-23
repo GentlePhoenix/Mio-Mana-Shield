@@ -50,11 +50,14 @@ footer {
     /* Non collassa ma non occupa troppo spazio */
 }
 
-.avatar-slot {
+#player-avatar-slot {
     height: 9vh;
-    /* Altezza basata sullo schermo */
     width: auto;
-    border-radius: 8px;
+}
+
+#opponent-avatar-slot {
+    height: 9vh;
+    width: auto;
 }
 
 .user-info h2 {

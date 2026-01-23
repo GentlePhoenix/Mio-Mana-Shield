@@ -180,6 +180,11 @@ header {
     filter: brightness(1.1);
 }
 
+.frame {
+    height: 20vh;
+    filter: brightness(1.1);
+}
+
 /* Stile base dell'immagine */
 .selectable-deck-image {
     width: 200px;
@@ -210,12 +215,13 @@ footer {
             rgba(0, 0, 0, 0) 100%);
 }
 
-#back-to-menu-btn {
-    height: 14vh;
-    filter: brightness(1.2);
+#user-back-to-menu-btn {
+    height: 15vh;
+    width: 22vh;
+    border-radius: 15%;
 }
 
-#back-to-menu-btn:hover {
+#user-back-to-menu-btn:hover {
     cursor: pointer;
-    filter: brightness(1.6);
+    filter: brightness(1.4);
 }
