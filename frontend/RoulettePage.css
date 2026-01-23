@@ -15,54 +15,6 @@ body {
 header {
     display: flex;
     justify-content: space-between;
-    padding-left: 3vh;
-    padding-top: 3vh;
-    /* Sfuma dal trasparente in alto al nero 25% in basso */
-    background: linear-gradient(to bottom,
-            rgba(0, 0, 0, 1) 25%,
-            rgba(0, 0, 0, 0) 100%);
-}
-
-#player-profile {
-    display: flex;
-    align-items: center;
-}
-
-#player-avatar-slot {
-    height: 14vh;
-    width: 7vw;
-    overflow: hidden;
-}
-
-#player-avatar-slot:hover {
-    cursor: pointer;
-    box-shadow: cyan 0px 0px 10px 8px;
-}
-
-#player-username {
-    font-size: 4vh;
-    padding-left: 1.2vh;
-    padding-bottom: 1vh;
-    margin: 0px;
-}
-
-#player-league {
-    font-size: 2.5vh;
-    padding-left: 1.2vh;
-    padding-bottom: 1vh;
-    margin: 0px;
-}
-
-#player-ranking {
-    font-size: 2.5vh;
-    padding-left: 1.2vh;
-    margin: 0px;
-}
-
-/* HEADER */
-header {
-    display: flex;
-    justify-content: space-between;
     align-items: center;
     padding: 20px 0px 20px 20px;
     /* Sfuma dal trasparente in alto al nero 25% in basso */
