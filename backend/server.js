@@ -31,4 +31,16 @@ app.get("/cards", (req, res) => {
     res.json(allCards);
 });
 
+app.post("/decks/:faction", (req, res) => {
+    const card = req.body;
+    const faction = req.params.faction;
+    const filePath = `./data/decks/${faction}.json`;
+
+    const cards = JSON.parse(fs.readFileSync(filePath, "utf-8"));
+    cards.push(card);
+    fs.writeFileSync(filePath, JSON.stringify(cards, null, 2));
+
+    res.json({ success: true });
+});
+
 app.listen(3000, () => console.log("Server running"));
