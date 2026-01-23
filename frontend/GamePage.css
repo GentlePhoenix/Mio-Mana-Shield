@@ -51,22 +51,21 @@ footer {
 }
 
 .avatar-slot {
-    height: 6vh;
+    height: 9vh;
     /* Altezza basata sullo schermo */
     width: auto;
-    border: 2px solid gold;
     border-radius: 8px;
 }
 
 .user-info h2 {
-    font-size: clamp(0.9rem, 1.5vw, 1.2rem);
+    font-size: 3vh;
     margin: 0;
 }
 
 .user-info h4 {
-    font-size: 0.7rem;
+    font-size: 2vh;
     margin: 0;
-    color: #ccc;
+    color: gold;
 }
 
 /* MANO E DECK */
