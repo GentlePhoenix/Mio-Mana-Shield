@@ -54,9 +54,10 @@ app.post("/decks", (req, res) => {
     }
 });
 
-app.get("/decks", (req, res) => {
+app.get("/decks/:faction", (req, res) => {
+    console.log("Received request for decks, with query:", req.query);
     try {
-        const faction = req.query.faction;
+        const faction = req.params.faction;
         if (!faction) {
             return res.status(400).json({ error: "Faction parameter is required" });
         }
