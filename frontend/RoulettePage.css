@@ -80,12 +80,11 @@ header {
     flex-direction: column;
     justify-content: center;
     align-items: center;
-
 }
 
 #roulette-logo {
     height: 20vh;
-    width: 45vh;
+    width: 24vh;
 }
 
 /* COINS BUTTON */
