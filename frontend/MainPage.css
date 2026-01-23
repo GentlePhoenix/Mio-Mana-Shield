@@ -99,7 +99,7 @@ header {
     border-radius: 20px;
     box-shadow: 0 0 20vh lime;
     z-index: 9999;
-    padding: 20vh;
+    padding: 15vh;
     color: #111;
     text-align: center;
 }
@@ -107,15 +107,21 @@ header {
 .donate-content {
     display: flex;
     flex-direction: column;
-    gap: 20px;
     align-items: center;
+    gap: 10px;
 }
 
 #donate-text {
     margin: 0;
-    font-size: clamp(16px, 2.2vh, 20px);
+    font-size: 3vh;
+    color: gold;
+    border: 3px solid gold;
+    background-color: black;
+    opacity: 0.8;
+    border-radius: 12px;
+    padding: 4vh 4vh;
     line-height: 1.6;
-    font-weight: 800;
+    font-weight: 400;
 }
 
 .donate-buttons {
@@ -141,8 +147,9 @@ header {
 }
 
 .donate-btn-primary {
-    background: #000;
+    background: rgba(0, 0, 0, 0.8);
     color: gold;
+    border: 2px solid gold;
 }
 
 .donate-btn-primary:hover {
@@ -151,7 +158,7 @@ header {
 }
 
 .donate-btn-secondary {
-    background: rgba(0, 0, 0, 0.7);
+    background: rgba(0, 0, 0, 0.8);
     color: gold;
     border: 2px solid gold;
 }
@@ -168,6 +175,7 @@ header {
     border-radius: 8px;
     background: rgba(0, 0, 0, 0.8);
     color: gold;
+    border: 1px solid gold;
     font-family: 'Cinzel', serif;
     font-size: clamp(14px, 1.6vh, 16px);
     font-weight: 600;
