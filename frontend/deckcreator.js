@@ -40,13 +40,12 @@ const showCards = async () => {
         });
     }
 };
-
+showCards();
 const showDecks = async (faction) => {
     try {
-        const response = await fetch(`http://localhost:3000/decks`, {
+        const response = await fetch(`http://localhost:3000/decks/${faction}`, {
             method: "GET",
             headers: { "Content-Type": "application/json" },
-            params: { faction }
         });
         const cards = await response.json();
         displayDeckCards(cards);
@@ -75,4 +74,4 @@ function displayDeckCards(deckCards) {
     };
 
 
-    showCards();
+    
