@@ -13,18 +13,22 @@ let spinning = false;
 
 function closeAlert() {
     const box = document.getElementById("custom-alert");
+    const overlay = document.getElementById("alert-overlay");
     if (box) box.classList.add("hidden");
+    if (overlay) overlay.classList.add("hidden");
 }
 
 function showAlert(message) {
     const text = document.getElementById("alert-text");
     const box = document.getElementById("custom-alert");
+    const overlay = document.getElementById("alert-overlay");
     if (!text || !box) {
         alert(message);
         return;
     }
     text.textContent = message;
     box.classList.remove("hidden");
+    if (overlay) overlay.classList.remove("hidden");
 }
 
 const closeBtn = document.getElementById("close-alert-btn");
