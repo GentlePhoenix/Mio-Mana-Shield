@@ -31,16 +31,47 @@ app.get("/cards", (req, res) => {
     res.json(allCards);
 });
 
-app.post("/decks/:faction", (req, res) => {
-    const card = req.body;
-    const faction = req.params.faction;
-    const filePath = `./data/decks/${faction}.json`;
+app.post("/decks", (req, res) => {
+    try {
+        const { card, faction } = req.body;
+        if (!faction) {
+            return res.status(400).json({ error: "Faction is required" });
+        }
+        const filePath = `./data/decks/${faction}.json`;
 
-    const cards = JSON.parse(fs.readFileSync(filePath, "utf-8"));
-    cards.push(card);
-    fs.writeFileSync(filePath, JSON.stringify(cards, null, 2));
+        if (!fs.existsSync(filePath)) {
+            return res.status(404).json({ error: "Deck not found" });
+        }
 
-    res.json({ success: true });
+        const cards = JSON.parse(fs.readFileSync(filePath, "utf-8"));
+        cards.push(card);
+        fs.writeFileSync(filePath, JSON.stringify(cards, null, 2));
+
+        res.json({ success: true });
+    } catch (error) {
+        console.error("Error adding card to deck:", error);
+        res.status(500).json({ error: "Internal server error" });
+    }
+});
+
+app.get("/decks", (req, res) => {
+    try {
+        const faction = req.query.faction;
+        if (!faction) {
+            return res.status(400).json({ error: "Faction parameter is required" });
+        }
+        const filePath = `./data/decks/${faction}.json`;
+        
+        if (!fs.existsSync(filePath)) {
+            return res.status(404).json({ error: "Deck not found" });
+        }
+        
+        const cards = JSON.parse(fs.readFileSync(filePath, "utf-8"));
+        res.json(cards);
+    } catch (error) {
+        console.error("Error reading deck:", error);
+        res.status(500).json({ error: "Internal server error" });
+    }
 });
 
 app.listen(3000, () => console.log("Server running"));

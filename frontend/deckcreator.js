@@ -1,16 +1,14 @@
-
 const faction = document.getElementById('factionselector');
 const deckList = document.getElementById('deck-list');
 
 
 async function addCardToDeck(card, faction) {
-    await fetch(`http://localhost:3000/decks/${faction}`, {
+    await fetch(`http://localhost:3000/decks`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(card),
-        params: { faction: faction }
+        body: JSON.stringify({ card, faction })
     });
-    
+    showDecks(faction);
 };
 
 const showCards = async () => {
@@ -43,9 +41,13 @@ const showCards = async () => {
     }
 };
 
-const showDecks = async () => {
+const showDecks = async (faction) => {
     try {
-        const response = await fetch('http://localhost:3000/decks/' + faction.value);
+        const response = await fetch(`http://localhost:3000/decks`, {
+            method: "GET",
+            headers: { "Content-Type": "application/json" },
+            params: { faction }
+        });
         const cards = await response.json();
         displayDeckCards(cards);
     } catch (error) {
