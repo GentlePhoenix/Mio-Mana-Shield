@@ -189,6 +189,125 @@ header {
     transform: scale(1.02);
 }
 
+/* COIN BANNER */
+.coin-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(4px) brightness(0.4);
+    z-index: 9998;
+    pointer-events: auto;
+}
+
+.coin-banner {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(90vw, 800px);
+    max-height: 85vh;
+    background: url("assets/mana-shield-coin.png") no-repeat center/cover;
+    border-radius: 20px;
+    box-shadow: 0 0 20vh gold;
+    z-index: 9999;
+    padding: 20px;
+    color: #111;
+    text-align: center;
+    overflow-y: auto;
+}
+
+.coin-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+#coin-banner-text {
+    margin: 0;
+    font-size: 2.5vh;
+    color: gold;
+    border: 3px solid gold;
+    background-color: black;
+    opacity: 0.85;
+    border-radius: 12px;
+    padding: 2vh 3vh;
+    line-height: 1.6;
+    font-weight: 500;
+}
+
+.coin-packs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    width: 100%;
+    max-width: 700px;
+}
+
+.coin-pack-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 10px;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.6);
+    border: 2px solid gold;
+    transition: transform 0.2s ease, filter 0.2s ease;
+    cursor: pointer;
+}
+
+.coin-pack-item:hover {
+    transform: scale(1.05);
+    filter: brightness(1.2);
+    border-color: #ffd700;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+}
+
+.coin-pack-title {
+    height: clamp(40px, 6vh, 60px);
+    width: auto;
+    object-fit: contain;
+}
+
+.coin-pack-image {
+    width: 100%;
+    max-width: 120px;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: gold 0px 0px 10px 3px;
+    filter: brightness(1.1);
+}
+
+.coin-pack-item:hover .coin-pack-image {
+    filter: brightness(1.3);
+    box-shadow: gold 0px 0px 15px 5px;
+}
+
+.coin-btn-close {
+    width: 100%;
+    max-width: 200px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.8);
+    color: gold;
+    border: 1px solid gold;
+    font-family: 'Cinzel', serif;
+    font-size: clamp(14px, 1.6vh, 16px);
+    font-weight: 600;
+    cursor: pointer;
+    transition: filter 0.2s ease, transform 0.1s ease;
+    margin-top: 8px;
+}
+
+.coin-btn-close:hover {
+    filter: brightness(1.4);
+    transform: scale(1.02);
+}
+
 .hidden {
     display: none;
 }

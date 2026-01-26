@@ -151,6 +151,60 @@ document.getElementById('email-us-btn').addEventListener('click', () => {
     window.location.href = "mailto:support@manashield.com?subject=Contact from Mana Shield";
 });
 
+// COIN BANNER
+function openCoinBanner() {
+    const overlay = document.getElementById("coin-overlay");
+    const banner = document.getElementById("coin-banner");
+    if (overlay) overlay.classList.remove("hidden");
+    if (banner) banner.classList.remove("hidden");
+}
+
+function closeCoinBanner() {
+    const overlay = document.getElementById("coin-overlay");
+    const banner = document.getElementById("coin-banner");
+    if (overlay) overlay.classList.add("hidden");
+    if (banner) banner.classList.add("hidden");
+}
+
+// Apri il banner quando si clicca sulla coin
+document.getElementById('coin').addEventListener('click', () => {
+    openCoinBanner();
+});
+
+// Chiudi il banner
+document.getElementById('close-coin-btn').addEventListener('click', () => {
+    closeCoinBanner();
+});
+
+// Chiudi anche cliccando sull'overlay
+document.getElementById('coin-overlay').addEventListener('click', (e) => {
+    if (e.target.id === 'coin-overlay') {
+        closeCoinBanner();
+    }
+});
+
+// Azioni dei gold packs nel coin banner
+const coinPackMessages = {
+    'coin-pack-1': "You've bought a Pile of Gold Coins!",
+    'coin-pack-2': "You've bought a Pouch Full of Gold Coins!",
+    'coin-pack-3': "You've bought a Small Chest Full of Gold Coins!",
+    'coin-pack-4': "You've bought a Medium Chest Full of Gold Coins!",
+    'coin-pack-5': "You've bought a Large Chest Full of Gold Coins!",
+    'coin-pack-6': "You've bought a Supreme Chest Full of Gold Coins!"
+};
+
+for (let i = 1; i <= 6; i++) {
+    const packId = `coin-pack-${i}`;
+    const packElement = document.getElementById(packId);
+    if (packElement) {
+        packElement.addEventListener('click', () => {
+            // Qui puoi aggiungere la logica per l'acquisto
+            alert(coinPackMessages[packId]);
+            // closeCoinBanner(); // Opzionale: chiudi il banner dopo l'acquisto
+        });
+    }
+}
+
 // SETTINGS BANNER
 function openSettingsBanner() {
     const overlay = document.getElementById("settings-overlay");
