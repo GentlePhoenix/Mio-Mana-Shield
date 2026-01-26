@@ -299,12 +299,22 @@ function unlockAvatar(avatarElement) {
         return;
     }
     
+    // Trova il wrapper e il lucchetto overlay
+    const wrapper = avatarElement.parentElement;
+    const lockOverlay = wrapper ? wrapper.querySelector('.lock-overlay') : null;
+    
     // Aggiungi la classe per l'animazione
     avatarElement.classList.add('unlocking');
     avatarElement.classList.add('unlocked-glow');
     
-    // Dopo l'animazione, rimuovi le classi di blocco
+    // Dopo l'animazione, rimuovi le classi di blocco e il lucchetto
     setTimeout(() => {
+        if (lockOverlay) {
+            lockOverlay.classList.add('unlocking');
+            setTimeout(() => {
+                lockOverlay.remove();
+            }, 800);
+        }
         avatarElement.classList.remove('locked');
         avatarElement.classList.remove('unlocking');
         avatarElement.setAttribute('data-unlocked', 'true');
@@ -314,7 +324,7 @@ function unlockAvatar(avatarElement) {
         setTimeout(() => {
             avatarElement.classList.remove('unlocked-glow');
         }, 1200);
-    }, 800);
+    }, 100);
 }
 
 // Funzione per sbloccare una frame
@@ -323,12 +333,22 @@ function unlockFrame(frameElement) {
         return;
     }
     
+    // Trova il wrapper e il lucchetto overlay
+    const wrapper = frameElement.parentElement;
+    const lockOverlay = wrapper ? wrapper.querySelector('.lock-overlay') : null;
+    
     // Aggiungi la classe per l'animazione
     frameElement.classList.add('unlocking');
     frameElement.classList.add('unlocked-glow');
     
-    // Dopo l'animazione, rimuovi le classi di blocco
+    // Dopo l'animazione, rimuovi le classi di blocco e il lucchetto
     setTimeout(() => {
+        if (lockOverlay) {
+            lockOverlay.classList.add('unlocking');
+            setTimeout(() => {
+                lockOverlay.remove();
+            }, 800);
+        }
         frameElement.classList.remove('locked');
         frameElement.classList.remove('unlocking');
         frameElement.setAttribute('data-unlocked', 'true');
@@ -338,84 +358,160 @@ function unlockFrame(frameElement) {
         setTimeout(() => {
             frameElement.classList.remove('unlocked-glow');
         }, 1200);
-    }, 800);
+    }, 100);
+}
+
+// Aggiungi lucchetti agli elementi bloccati
+function addLockOverlays() {
+    // Seleziona tutti gli avatar e frame prima di wrapparli
+    const allAvatars = document.querySelectorAll('.avatar');
+    const allFrames = document.querySelectorAll('.frame:not(#player-avatar-slot)');
+    
+    // Aggiungi lucchetti agli avatar bloccati
+    allAvatars.forEach(avatar => {
+        if (avatar.classList.contains('locked')) {
+            // Crea un wrapper div per l'avatar
+            const wrapper = document.createElement('div');
+            wrapper.className = 'avatar-wrapper';
+            wrapper.style.position = 'relative';
+            wrapper.style.display = 'inline-block';
+            
+            // Inserisci il wrapper prima dell'avatar
+            avatar.parentNode.insertBefore(wrapper, avatar);
+            
+            // Sposta l'avatar dentro il wrapper
+            wrapper.appendChild(avatar);
+            
+            // Aggiungi il lucchetto al wrapper
+            const lockOverlay = document.createElement('span');
+            lockOverlay.className = 'lock-overlay';
+            lockOverlay.textContent = '🔒';
+            lockOverlay.style.display = 'block';
+            lockOverlay.style.visibility = 'visible';
+            wrapper.appendChild(lockOverlay);
+            
+            console.log('Lock overlay aggiunto a avatar:', avatar);
+        }
+    });
+    
+    // Aggiungi lucchetti alle frame bloccate
+    allFrames.forEach(frame => {
+        if (frame.classList.contains('locked')) {
+            // Crea un wrapper div per la frame
+            const wrapper = document.createElement('div');
+            wrapper.className = 'frame-wrapper';
+            wrapper.style.position = 'relative';
+            wrapper.style.display = 'inline-block';
+            
+            // Inserisci il wrapper prima della frame
+            frame.parentNode.insertBefore(wrapper, frame);
+            
+            // Sposta la frame dentro il wrapper
+            wrapper.appendChild(frame);
+            
+            // Aggiungi il lucchetto al wrapper
+            const lockOverlay = document.createElement('span');
+            lockOverlay.className = 'lock-overlay';
+            lockOverlay.textContent = '🔒';
+            lockOverlay.style.display = 'block';
+            lockOverlay.style.visibility = 'visible';
+            wrapper.appendChild(lockOverlay);
+            
+            console.log('Lock overlay aggiunto a frame:', frame);
+        }
+    });
 }
 
 // AVATAR SELECTION
-const avatars = document.querySelectorAll('.avatar');
 let selectedAvatar = null;
 
-avatars.forEach(avatar => {
-    avatar.addEventListener('click', () => {
-        const isUnlocked = avatar.getAttribute('data-unlocked') === 'true';
-        
-        if (!isUnlocked) {
-            // Mostra un messaggio che l'avatar è bloccato
-            // In futuro, qui si può aprire un dialog per l'acquisto
-            alert('This avatar is locked! Unlock it with gold coins.');
-            return;
-        }
-        
-        // Rimuovi la selezione precedente
-        if (selectedAvatar) {
-            selectedAvatar.classList.remove('selected');
-        }
-        
-        // Aggiungi la selezione al nuovo avatar
-        avatar.classList.add('selected');
-        selectedAvatar = avatar;
-        
-        // Qui puoi aggiungere la logica per salvare l'avatar selezionato
-        // localStorage.setItem('selectedAvatar', avatar.getAttribute('data-avatar-id'));
+function setupAvatarSelection() {
+    const avatars = document.querySelectorAll('.avatar');
+    
+    avatars.forEach(avatar => {
+        avatar.addEventListener('click', () => {
+            const isUnlocked = avatar.getAttribute('data-unlocked') === 'true';
+            
+            if (!isUnlocked) {
+                // Mostra un messaggio che l'avatar è bloccato
+                // In futuro, qui si può aprire un dialog per l'acquisto
+                alert('This avatar is locked! Unlock it with gold coins.');
+                return;
+            }
+            
+            // Rimuovi la selezione precedente
+            if (selectedAvatar) {
+                selectedAvatar.classList.remove('selected');
+            }
+            
+            // Aggiungi la selezione al nuovo avatar
+            avatar.classList.add('selected');
+            selectedAvatar = avatar;
+            
+            // Qui puoi aggiungere la logica per salvare l'avatar selezionato
+            // localStorage.setItem('selectedAvatar', avatar.getAttribute('data-avatar-id'));
+        });
     });
-});
-
-// Seleziona il primo avatar di default
-if (avatars.length > 0 && avatars[0].getAttribute('data-unlocked') === 'true') {
-    avatars[0].classList.add('selected');
-    selectedAvatar = avatars[0];
+    
+    // Seleziona il primo avatar di default
+    if (avatars.length > 0 && avatars[0].getAttribute('data-unlocked') === 'true') {
+        avatars[0].classList.add('selected');
+        selectedAvatar = avatars[0];
+    }
 }
 
 // FRAME SELECTION
-const frames = document.querySelectorAll('.frame:not(#player-avatar-slot)');
 let selectedFrame = null;
 
-frames.forEach(frame => {
-    frame.addEventListener('click', () => {
-        const isUnlocked = frame.getAttribute('data-unlocked') === 'true';
-        
-        if (!isUnlocked) {
-            // Mostra un messaggio che la frame è bloccata
-            // In futuro, qui si può aprire un dialog per l'acquisto
-            alert('This frame is locked! Unlock it with gold coins.');
-            return;
-        }
-        
-        // Rimuovi la selezione precedente
-        if (selectedFrame) {
-            selectedFrame.classList.remove('selected');
-        }
-        
-        // Aggiungi la selezione alla nuova frame
-        frame.classList.add('selected');
-        selectedFrame = frame;
-        
-        // Aggiorna anche l'immagine nel player profile
-        const playerAvatarSlot = document.getElementById('player-avatar-slot');
-        if (playerAvatarSlot) {
-            playerAvatarSlot.src = frame.src;
-        }
-        
-        // Qui puoi aggiungere la logica per salvare la frame selezionata
-        // localStorage.setItem('selectedFrame', frame.getAttribute('data-frame-id'));
+function setupFrameSelection() {
+    const frames = document.querySelectorAll('.frame:not(#player-avatar-slot)');
+    
+    frames.forEach(frame => {
+        frame.addEventListener('click', () => {
+            const isUnlocked = frame.getAttribute('data-unlocked') === 'true';
+            
+            if (!isUnlocked) {
+                // Mostra un messaggio che la frame è bloccata
+                // In futuro, qui si può aprire un dialog per l'acquisto
+                alert('This frame is locked! Unlock it with gold coins.');
+                return;
+            }
+            
+            // Rimuovi la selezione precedente
+            if (selectedFrame) {
+                selectedFrame.classList.remove('selected');
+            }
+            
+            // Aggiungi la selezione alla nuova frame
+            frame.classList.add('selected');
+            selectedFrame = frame;
+            
+            // Aggiorna anche l'immagine nel player profile
+            const playerAvatarSlot = document.getElementById('player-avatar-slot');
+            if (playerAvatarSlot) {
+                playerAvatarSlot.src = frame.src;
+            }
+            
+            // Qui puoi aggiungere la logica per salvare la frame selezionata
+            // localStorage.setItem('selectedFrame', frame.getAttribute('data-frame-id'));
+        });
     });
-});
-
-// Seleziona la prima frame di default
-if (frames.length > 0 && frames[0].getAttribute('data-unlocked') === 'true') {
-    frames[0].classList.add('selected');
-    selectedFrame = frames[0];
+    
+    // Seleziona la prima frame di default
+    if (frames.length > 0 && frames[0].getAttribute('data-unlocked') === 'true') {
+        frames[0].classList.add('selected');
+        selectedFrame = frames[0];
+    }
 }
+
+// Inizializza tutto al caricamento della pagina
+document.addEventListener('DOMContentLoaded', () => {
+    // Prima aggiungi i lucchetti
+    addLockOverlays();
+    // Poi configura la selezione
+    setupAvatarSelection();
+    setupFrameSelection();
+});
 
 // Esporta le funzioni di sblocco per uso futuro (quando si implementa l'acquisto con coins)
 window.unlockAvatar = unlockAvatar;
