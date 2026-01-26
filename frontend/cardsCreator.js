@@ -52,3 +52,6 @@ cardType.addEventListener("input", () => {
     }
 });
 
+document.getElementById('player-avatar-slot').addEventListener('click', () => {
+    window.location.href = "UserPage.html";
+});
