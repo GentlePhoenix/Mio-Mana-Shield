@@ -52,6 +52,10 @@ cardType.addEventListener("input", () => {
     }
 });
 
-document.getElementById('player-avatar-slot').addEventListener('click', () => {
-    window.location.href = "UserPage.html";
+document.getElementById('goCatalogue').addEventListener('click', () => {
+    window.location.href = "cardsCatalogue.html";
+});
+
+document.getElementById('goDeckCreator').addEventListener('click', () => {
+    window.location.href = "deckCreator.html";
 });

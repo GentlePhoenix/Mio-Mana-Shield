@@ -10,14 +10,24 @@
 
 <body>
     <form id="cardForm">
+        <h1>Create a New Card</h1>
+        <div class="input">
         <p>Id</p>
         <input name="id" placeholder="Id" required />
+        </div>
+        <div class="input">
         <p>Name</p>
         <input name="name" placeholder="Name" required />
+        </div>
+        <div class="input">
         <p>Image path</p>
         <input name="image" placeholder="Image path" required />
+        </div>
+        <div class="input">
         <p>Effect</p>
         <input name="effect" placeholder="Effect" required/>
+        </div>
+        <div class="input">
         <p>Type</p>
         <select name="type" id="typeselector">
             <option value="creatures">Creature</option>
@@ -27,13 +37,19 @@
             <option value="cards-draw">Card-Draw</option>
             <option value="board-wipes">Board-Wipe</option>
         </select>
+        </div>
+        <div class="input">
         <p id="namepower">Power</p>
         <input id="power"name="attack" placeholder="Attack" required/>
+        </div>
+        <div class="input">
         <p id="namelife">Life</p>
         <input id="life" name="life" placeholder="Life" required/>
+        </div>
         <button>Save card</button>
     </form>
-
+    <button id="goCatalogue">Go to Cards Catalogue</button>
+    <button id="goDeckCreator">Go to Deck Creator</button>
     <script src="cardsCreator.js"></script>
 </body>
 

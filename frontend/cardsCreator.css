@@ -1,7 +1,13 @@
 #cardForm {
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-items: baseline;
     flex-direction: column;
     gap: 2px;
+}
+.input {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
 }

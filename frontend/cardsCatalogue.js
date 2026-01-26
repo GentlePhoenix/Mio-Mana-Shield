@@ -30,3 +30,11 @@ const showCards = async () => {
 };
 
 showCards();
+
+document.getElementById('goCardsCreator').addEventListener('click', () => {
+    window.location.href = "cardsCreator.html";
+});
+
+document.getElementById('goDeckCreator').addEventListener('click', () => {
+    window.location.href = "deckCreator.html";
+});
