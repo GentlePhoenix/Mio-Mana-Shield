@@ -33,7 +33,39 @@ document.getElementById('logout-btn').addEventListener('click', () => {
 
 const music = document.getElementById("bg-music");
 
-music.play();
+function restartMusic() {
+    if (!music) return;
+    // Reset sempre all'inizio
+    music.currentTime = 0;
+    music.volume = 0.35;
+    
+    const playPromise = music.play();
+    // Gestione autoplay bloccato
+    if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(() => {
+            // Autoplay bloccato, riproveremo al primo input utente
+        });
+    }
+}
+
+// Riparti la musica quando la pagina viene caricata
+restartMusic();
+
+// Riparti anche quando la pagina diventa visibile (se l'utente torna alla tab)
+document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && music) {
+        restartMusic();
+    }
+});
+
+// Riprova al primo input utente se l'autoplay è bloccato
+["pointerdown", "keydown", "touchstart"].forEach((evt) => {
+    window.addEventListener(evt, () => {
+        if (music && music.paused) {
+            restartMusic();
+        }
+    }, { once: true });
+});
 
 const cards = document.querySelectorAll('.selectable-deck-image');
 
