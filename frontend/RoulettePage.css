@@ -325,6 +325,8 @@ header {
     -webkit-appearance: none;
     appearance: none;
     cursor: pointer;
+    margin: 0;
+    padding: 0;
 }
 
 .volume-slider::-webkit-slider-thumb {
@@ -338,6 +340,7 @@ header {
     cursor: pointer;
     box-shadow: 0 0 8px rgba(255, 215, 0, 0.6);
     transition: transform 0.1s ease;
+    margin-top: -5px;
 }
 
 .volume-slider::-webkit-slider-thumb:hover {
@@ -354,6 +357,7 @@ header {
     cursor: pointer;
     box-shadow: 0 0 8px rgba(255, 215, 0, 0.6);
     transition: transform 0.1s ease;
+    margin-top: -5px;
 }
 
 .volume-slider::-moz-range-thumb:hover {
@@ -371,6 +375,12 @@ header {
     height: 8px;
     border-radius: 4px;
     background: rgba(0, 0, 0, 0.6);
+}
+
+.volume-slider::-moz-range-progress {
+    height: 8px;
+    border-radius: 4px;
+    background: gold;
 }
 
 .volume-value {
