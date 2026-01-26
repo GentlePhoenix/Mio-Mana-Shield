@@ -280,6 +280,220 @@ header {
     filter: brightness(1.5);
 }
 
+/* SETTINGS BANNER */
+.settings-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(4px) brightness(0.4);
+    z-index: 9998;
+    pointer-events: auto;
+}
+
+.settings-banner {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    height: 50vh;
+    width: 40vw;
+    background: url("assets/mana-shield-settings-logo.png") no-repeat center/cover;
+    border-radius: 20px;
+    box-shadow: 0 0 20vh cyan;
+    z-index: 9999;
+    padding: 15vh;
+    color: #111;
+    text-align: center;
+}
+
+.settings-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+#settings-text {
+    margin: 0;
+    font-size: 3vh;
+    color: gold;
+    border: 3px solid gold;
+    background-color: black;
+    opacity: 0.8;
+    border-radius: 12px;
+    padding: 4vh 4vh;
+    line-height: 1.6;
+    font-weight: 400;
+}
+
+/* VOLUME CONTROLS */
+.volume-controls {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin: 8px 0;
+}
+
+.volume-control-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+.volume-label {
+    font-size: 2.5vh;
+    color: gold;
+    font-weight: 600;
+    font-family: 'Cinzel', serif;
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px solid gold;
+    text-align: center;
+    border-radius: 8px;
+}
+
+.volume-slider-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+}
+
+.volume-slider {
+    flex: 1;
+    height: 8px;
+    border-radius: 4px;
+    background: rgba(0, 0, 0, 0.6);
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+    cursor: pointer;
+}
+
+.volume-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: gold;
+    border: 2px solid #000;
+    cursor: pointer;
+    box-shadow: 0 0 8px rgba(255, 215, 0, 0.6);
+    transition: transform 0.1s ease;
+}
+
+.volume-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+    box-shadow: 0 0 12px rgba(255, 215, 0, 0.9);
+}
+
+.volume-slider::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: gold;
+    border: 2px solid #000;
+    cursor: pointer;
+    box-shadow: 0 0 8px rgba(255, 215, 0, 0.6);
+    transition: transform 0.1s ease;
+}
+
+.volume-slider::-moz-range-thumb:hover {
+    transform: scale(1.2);
+    box-shadow: 0 0 12px rgba(255, 215, 0, 0.9);
+}
+
+.volume-slider::-webkit-slider-runnable-track {
+    height: 8px;
+    border-radius: 4px;
+    background: linear-gradient(to right, gold 0%, gold var(--volume-percent, 35%), rgba(0, 0, 0, 0.6) var(--volume-percent, 35%), rgba(0, 0, 0, 0.6) 100%);
+}
+
+.volume-slider::-moz-range-track {
+    height: 8px;
+    border-radius: 4px;
+    background: rgba(0, 0, 0, 0.6);
+}
+
+.volume-value {
+    min-width: 45px;
+    font-size: 2vh;
+    color: gold;
+    font-weight: 600;
+    font-family: 'Cinzel', serif;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px solid gold;
+    border-radius: 8px;
+}
+
+.settings-buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+.settings-btn-primary,
+.settings-btn-secondary {
+    flex: 1;
+    min-width: 140px;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 10px;
+    font-family: 'Cinzel', serif;
+    font-size: clamp(14px, 1.8vh, 18px);
+    font-weight: 700;
+    cursor: pointer;
+    transition: filter 0.2s ease, transform 0.1s ease;
+}
+
+.settings-btn-primary {
+    background: rgba(0, 0, 0, 0.8);
+    color: gold;
+    border: 2px solid gold;
+}
+
+.settings-btn-primary:hover {
+    filter: brightness(1.3);
+    transform: scale(1.05);
+}
+
+.settings-btn-secondary {
+    background: rgba(0, 0, 0, 0.8);
+    color: gold;
+    border: 2px solid gold;
+}
+
+.settings-btn-secondary:hover {
+    filter: brightness(1.2);
+    transform: scale(1.05);
+}
+
+.settings-btn-close {
+    width: 100%;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.8);
+    color: gold;
+    border: 1px solid gold;
+    font-family: 'Cinzel', serif;
+    font-size: clamp(14px, 1.6vh, 16px);
+    font-weight: 600;
+    cursor: pointer;
+    transition: filter 0.2s ease, transform 0.1s ease;
+    margin-top: 8px;
+}
+
+.settings-btn-close:hover {
+    filter: brightness(1.4);
+    transform: scale(1.02);
+}
+
 /* SHOP NAV-BAR */
 #shop-nav-bar-container {
     display: flex;

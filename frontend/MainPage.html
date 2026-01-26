@@ -28,7 +28,7 @@
         <img id="donate-btn" src="assets/mana-shield-donation-button.png">
         <img src="assets/mana-shield-menu-logo.png" id="menu-logo">
         <label id="coin-num"><img id="coin" src="assets/mana-shield-coin.png">000,000,000</label>
-        <img src="assets/mana-shield-settings-logo.png" id="settings-btn" href="#settings">
+        <img src="assets/mana-shield-settings-logo.png" id="settings-btn">
     </header>
     <div id="main">
         <div class="box-scroll-container">
@@ -49,6 +49,33 @@
                 <button id="email-us-btn" type="button" class="donate-btn-secondary">EMAIL-US</button>
             </div>
             <button id="close-donate-btn" type="button" class="donate-btn-close">CLOSE</button>
+        </div>
+    </div>
+    <div id="settings-overlay" class="settings-overlay hidden"></div>
+    <div id="settings-banner" class="settings-banner hidden">
+        <div class="settings-content">
+            <p id="settings-text">Game Settings<br></p>
+            <div class="volume-controls">
+                <div class="volume-control-item">
+                    <label for="music-volume" class="volume-label">Music Volume</label>
+                    <div class="volume-slider-container">
+                        <input type="range" id="music-volume" min="0" max="100" value="35" class="volume-slider">
+                        <span id="music-volume-value" class="volume-value">35%</span>
+                    </div>
+                </div>
+                <div class="volume-control-item">
+                    <label for="sfx-volume" class="volume-label">Sound Effects</label>
+                    <div class="volume-slider-container">
+                        <input type="range" id="sfx-volume" min="0" max="100" value="50" class="volume-slider">
+                        <span id="sfx-volume-value" class="volume-value">50%</span>
+                    </div>
+                </div>
+            </div>
+            <div class="settings-buttons">
+                <button id="settings-action-btn" type="button" class="settings-btn-primary">SAVE</button>
+                <button id="reset-settings-btn" type="button" class="settings-btn-secondary">RESET</button>
+            </div>
+            <button id="close-settings-btn" type="button" class="settings-btn-close">CLOSE</button>
         </div>
     </div>
     <footer>
