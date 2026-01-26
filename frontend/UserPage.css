@@ -593,58 +593,140 @@ header {
 
 .box-scroll-container-1 {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     justify-content: flex-start;
-    align-items: flex-start;
+    align-items: center;
     overflow-x: auto;
     overflow-y: hidden;
-    white-space: nowrap;
     width: 40vw;
     height: 44vh;
     border: 2vh transparent black;
-    padding: 5vh 5vh 5vh 5vh;
+    padding: 2vh;
     border-radius: 5vh;
     background: rgba(0, 0, 0, 0.5);
     scrollbar-width: thin;
-    scrollbar-color: gray gray;
-    gap: 3vh;
+    scrollbar-color: gold rgba(0, 0, 0, 0.3);
+    gap: 2vh;
+}
+
+.box-scroll-container-1::-webkit-scrollbar {
+    height: 12px;
+}
+
+.box-scroll-container-1::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+}
+
+.box-scroll-container-1::-webkit-scrollbar-thumb {
+    background: gold;
+    border-radius: 10px;
+    border: 2px solid rgba(0, 0, 0, 0.3);
+}
+
+.box-scroll-container-1::-webkit-scrollbar-thumb:hover {
+    background: #ffd700;
 }
 
 .box-scroll-container-2 {
     display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    align-items: flex-start;
-    overflow-x: auto;
-    overflow-y: hidden;
-    white-space: nowrap;
-    width: 40vw;
-    height: 44vh;
-    border: 2vh transparent black;
-    padding: 5vh 5vh 5vh 5vh;
-    border-radius: 5vh;
-    background: rgba(0, 0, 0, 0.5);
-    scrollbar-width: thin;
-    scrollbar-color: gray gray;
-    gap: 3vh;
-}
-
-.box-scroll-content {
-    display: flex;
     flex-direction: row;
     justify-content: flex-start;
     align-items: center;
+    overflow-x: auto;
+    overflow-y: hidden;
+    width: 40vw;
+    height: 44vh;
+    border: 2vh transparent black;
+    padding: 2vh;
+    border-radius: 5vh;
+    background: rgba(0, 0, 0, 0.5);
+    scrollbar-width: thin;
+    scrollbar-color: gold rgba(0, 0, 0, 0.3);
+    gap: 2vh;
+}
+
+.box-scroll-container-2::-webkit-scrollbar {
+    height: 12px;
+}
+
+.box-scroll-container-2::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+}
+
+.box-scroll-container-2::-webkit-scrollbar-thumb {
+    background: gold;
+    border-radius: 10px;
+    border: 2px solid rgba(0, 0, 0, 0.3);
+}
+
+.box-scroll-container-2::-webkit-scrollbar-thumb:hover {
+    background: #ffd700;
+}
+
+.box-scroll-content {
+    flex-shrink: 0;
+    position: relative;
 }
 
 .avatar {
     height: 20vh;
+    width: auto;
     border-radius: 10%;
     filter: brightness(1.1);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 3px solid transparent;
+    flex-shrink: 0;
+}
+
+.avatar:hover:not(.locked) {
+    transform: scale(1.05);
+    filter: brightness(1.2);
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.6);
 }
 
 .frame {
     height: 20vh;
+    width: auto;
     filter: brightness(1.1);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 3px solid transparent;
+    flex-shrink: 0;
+}
+
+.frame:hover:not(.locked) {
+    transform: scale(1.05);
+    filter: brightness(1.2);
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.6);
+}
+
+/* Stili per elementi bloccati */
+.locked {
+    opacity: 0.5;
+    filter: brightness(0.5) grayscale(0.7);
+    cursor: not-allowed;
+    position: relative;
+}
+
+.locked::after {
+    content: '🔒';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 4vh;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+    pointer-events: none;
+}
+
+.avatar.locked:hover,
+.frame.locked:hover {
+    transform: none;
+    filter: brightness(0.5) grayscale(0.7);
+    box-shadow: none;
 }
 
 /* Stile base dell'immagine */
@@ -663,6 +745,11 @@ header {
     box-shadow: 0 0 20px cyan;
     transform: scale(1.05);
     filter: brightness(1.2);
+}
+
+.avatar.selected,
+.frame.selected {
+    border-width: 4px;
 }
 
 /* FOOTER */

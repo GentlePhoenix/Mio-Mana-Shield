@@ -292,3 +292,77 @@ for (let i = 1; i <= 6; i++) {
         });
     }
 }
+
+// AVATAR SELECTION
+const avatars = document.querySelectorAll('.avatar');
+let selectedAvatar = null;
+
+avatars.forEach(avatar => {
+    avatar.addEventListener('click', () => {
+        const isUnlocked = avatar.getAttribute('data-unlocked') === 'true';
+        
+        if (!isUnlocked) {
+            // Mostra un messaggio che l'avatar è bloccato
+            alert('This avatar is locked! Unlock it with gold coins.');
+            return;
+        }
+        
+        // Rimuovi la selezione precedente
+        if (selectedAvatar) {
+            selectedAvatar.classList.remove('selected');
+        }
+        
+        // Aggiungi la selezione al nuovo avatar
+        avatar.classList.add('selected');
+        selectedAvatar = avatar;
+        
+        // Qui puoi aggiungere la logica per salvare l'avatar selezionato
+        // localStorage.setItem('selectedAvatar', avatar.getAttribute('data-avatar-id'));
+    });
+});
+
+// Seleziona il primo avatar di default
+if (avatars.length > 0 && avatars[0].getAttribute('data-unlocked') === 'true') {
+    avatars[0].classList.add('selected');
+    selectedAvatar = avatars[0];
+}
+
+// FRAME SELECTION
+const frames = document.querySelectorAll('.frame:not(#player-avatar-slot)');
+let selectedFrame = null;
+
+frames.forEach(frame => {
+    frame.addEventListener('click', () => {
+        const isUnlocked = frame.getAttribute('data-unlocked') === 'true';
+        
+        if (!isUnlocked) {
+            // Mostra un messaggio che la frame è bloccata
+            alert('This frame is locked! Unlock it with gold coins.');
+            return;
+        }
+        
+        // Rimuovi la selezione precedente
+        if (selectedFrame) {
+            selectedFrame.classList.remove('selected');
+        }
+        
+        // Aggiungi la selezione alla nuova frame
+        frame.classList.add('selected');
+        selectedFrame = frame;
+        
+        // Aggiorna anche l'immagine nel player profile
+        const playerAvatarSlot = document.getElementById('player-avatar-slot');
+        if (playerAvatarSlot) {
+            playerAvatarSlot.src = frame.src;
+        }
+        
+        // Qui puoi aggiungere la logica per salvare la frame selezionata
+        // localStorage.setItem('selectedFrame', frame.getAttribute('data-frame-id'));
+    });
+});
+
+// Seleziona la prima frame di default
+if (frames.length > 0 && frames[0].getAttribute('data-unlocked') === 'true') {
+    frames[0].classList.add('selected');
+    selectedFrame = frames[0];
+}
