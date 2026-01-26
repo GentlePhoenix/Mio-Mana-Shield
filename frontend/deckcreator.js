@@ -41,6 +41,7 @@ const showCards = async () => {
     }
 };
 showCards();
+
 const showDecks = async (faction) => {
     try {
         const response = await fetch(`http://localhost:3000/decks/${faction}`, {
@@ -72,6 +73,11 @@ function displayDeckCards(deckCards) {
             deckList.appendChild(cardElement);
         });
     };
+showDecks(faction.value);
+
+faction.addEventListener('change', () => {
+    showDecks(faction.value);
+});
 
 
     
