@@ -79,5 +79,11 @@ faction.addEventListener('change', () => {
     showDecks(faction.value);
 });
 
+document.getElementById('goCatalogue').addEventListener('click', () => {
+    window.location.href = "cardsCatalogue.html";
+});
 
+document.getElementById('goCardsCreator').addEventListener('click', () => {
+    window.location.href = "cardsCreator.html";
+});
     
