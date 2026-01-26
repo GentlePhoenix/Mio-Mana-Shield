@@ -37,7 +37,9 @@ function restartMusic() {
     if (!music) return;
     // Reset sempre all'inizio
     music.currentTime = 0;
-    music.volume = 0.35;
+    // Usa il volume salvato o il default
+    const savedVolume = localStorage.getItem('musicVolume');
+    music.volume = savedVolume !== null ? savedVolume / 100 : 0.35;
     
     const playPromise = music.play();
     // Gestione autoplay bloccato
@@ -121,4 +123,126 @@ document.getElementById('donate-action-btn').addEventListener('click', () => {
 document.getElementById('email-us-btn').addEventListener('click', () => {
     // Qui puoi aggiungere la logica per l'email
     window.location.href = "mailto:support@manashield.com?subject=Contact from Mana Shield";
+});
+
+// SETTINGS BANNER
+function openSettingsBanner() {
+    const overlay = document.getElementById("settings-overlay");
+    const banner = document.getElementById("settings-banner");
+    if (overlay) overlay.classList.remove("hidden");
+    if (banner) banner.classList.remove("hidden");
+    
+    // Sincronizza i valori dei controlli con lo stato attuale
+    const currentMusicVolume = Math.round(music.volume * 100);
+    musicVolumeSlider.value = currentMusicVolume;
+    musicVolumeValue.textContent = currentMusicVolume + '%';
+    musicVolumeSlider.style.setProperty('--volume-percent', currentMusicVolume + '%');
+    
+    const savedSfxVolume = localStorage.getItem('sfxVolume') || 50;
+    sfxVolumeSlider.value = savedSfxVolume;
+    sfxVolumeValue.textContent = savedSfxVolume + '%';
+    sfxVolumeSlider.style.setProperty('--volume-percent', savedSfxVolume + '%');
+}
+
+function closeSettingsBanner() {
+    const overlay = document.getElementById("settings-overlay");
+    const banner = document.getElementById("settings-banner");
+    if (overlay) overlay.classList.add("hidden");
+    if (banner) banner.classList.add("hidden");
+}
+
+// Apri il banner quando si clicca sul pulsante settings
+document.getElementById('settings-btn').addEventListener('click', () => {
+    openSettingsBanner();
+});
+
+// Chiudi il banner
+document.getElementById('close-settings-btn').addEventListener('click', () => {
+    closeSettingsBanner();
+});
+
+// Chiudi anche cliccando sull'overlay
+document.getElementById('settings-overlay').addEventListener('click', (e) => {
+    if (e.target.id === 'settings-overlay') {
+        closeSettingsBanner();
+    }
+});
+
+// VOLUME CONTROLS
+const musicVolumeSlider = document.getElementById('music-volume');
+const musicVolumeValue = document.getElementById('music-volume-value');
+const sfxVolumeSlider = document.getElementById('sfx-volume');
+const sfxVolumeValue = document.getElementById('sfx-volume-value');
+
+// Carica le impostazioni salvate o usa i default
+function loadSettings() {
+    const savedMusicVolume = localStorage.getItem('musicVolume');
+    const savedSfxVolume = localStorage.getItem('sfxVolume');
+    
+    if (savedMusicVolume !== null) {
+        musicVolumeSlider.value = savedMusicVolume;
+        updateMusicVolume(savedMusicVolume);
+    } else {
+        updateMusicVolume(35); // Default 35%
+    }
+    
+    if (savedSfxVolume !== null) {
+        sfxVolumeSlider.value = savedSfxVolume;
+        updateSfxVolume(savedSfxVolume);
+    } else {
+        updateSfxVolume(50); // Default 50%
+    }
+}
+
+// Aggiorna il volume della musica
+function updateMusicVolume(value) {
+    const volume = value / 100;
+    music.volume = volume;
+    musicVolumeValue.textContent = value + '%';
+    musicVolumeSlider.style.setProperty('--volume-percent', value + '%');
+}
+
+// Aggiorna il volume degli effetti sonori
+function updateSfxVolume(value) {
+    // Qui puoi aggiungere la logica per controllare il volume degli effetti sonori
+    // Per ora salviamo solo il valore
+    sfxVolumeValue.textContent = value + '%';
+    sfxVolumeSlider.style.setProperty('--volume-percent', value + '%');
+}
+
+// Event listeners per i controlli di volume
+musicVolumeSlider.addEventListener('input', (e) => {
+    const value = parseInt(e.target.value);
+    updateMusicVolume(value);
+});
+
+sfxVolumeSlider.addEventListener('input', (e) => {
+    const value = parseInt(e.target.value);
+    updateSfxVolume(value);
+});
+
+// Carica le impostazioni all'avvio
+loadSettings();
+
+// Azioni dei bottoni SETTINGS
+document.getElementById('settings-action-btn').addEventListener('click', () => {
+    // Salva le impostazioni nel localStorage
+    localStorage.setItem('musicVolume', musicVolumeSlider.value);
+    localStorage.setItem('sfxVolume', sfxVolumeSlider.value);
+    alert("Settings saved!");
+    // closeSettingsBanner();
+});
+
+document.getElementById('reset-settings-btn').addEventListener('click', () => {
+    if (confirm("Are you sure you want to reset all settings?")) {
+        // Reset ai valori di default
+        musicVolumeSlider.value = 35;
+        sfxVolumeSlider.value = 50;
+        updateMusicVolume(35);
+        updateSfxVolume(50);
+        localStorage.removeItem('musicVolume');
+        localStorage.removeItem('sfxVolume');
+        alert("Settings reset to default!");
+        // closeSettingsBanner();
+    }
 });
