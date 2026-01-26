@@ -668,8 +668,8 @@ header {
 
 /* GOLD PACKS */
 .gold-pack-title {
-    height: 18vh;
-    margin-top: 0;
+    height: 4vh;
+    margin-top: 6vh;
     border-radius: 15px;
     filter: brightness(1.1);
     justify-self: center;
@@ -714,7 +714,7 @@ footer {
     display: flex;
     justify-content: center;
     align-items: center;
-    margin-top: 5vh;
+    margin-top: 12vh;
     padding: 20px 0;
     margin-left: 1.5vh;
     /* Sfuma dal trasparente in basso al nero 40% in alto */
