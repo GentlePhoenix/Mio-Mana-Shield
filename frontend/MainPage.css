@@ -193,6 +193,50 @@ header {
     display: none;
 }
 
+/* LOGO */
+#menu-logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 20vh;
+    width: 12vw;
+}
+
+/* COINS BUTTON */
+#coin {
+    height: 10vh;
+    border-radius: 100%;
+    filter: brightness(1.1);
+    box-shadow: gold 0px 0px 10px 8px;
+    margin-right: 2vh;
+}
+
+#coin:hover {
+    cursor: pointer;
+    filter: brightness(1.4);
+}
+
+#coin-num {
+    display: flex;
+    align-items: center;
+    font-size: 4vh;
+    color: gold;
+    margin-left: 1vh;
+}
+
+/* SETTINGS BUTTON */
+#settings-btn {
+    height: 14vh;
+    margin-right: 4vh;
+    filter: brightness(1.2);
+}
+
+#settings-btn:hover {
+    cursor: pointer;
+    border-radius: 100%;
+    filter: brightness(1.5);
+}
+
 /* SETTINGS BANNER */
 .settings-overlay {
     position: fixed;
@@ -405,50 +449,6 @@ header {
 .settings-btn-close:hover {
     filter: brightness(1.4);
     transform: scale(1.02);
-}
-
-/* LOGO */
-#menu-logo {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 20vh;
-    width: 12vw;
-}
-
-/* COINS BUTTON */
-#coin {
-    height: 10vh;
-    border-radius: 100%;
-    filter: brightness(1.1);
-    box-shadow: gold 0px 0px 10px 8px;
-    margin-right: 2vh;
-}
-
-#coin:hover {
-    cursor: pointer;
-    filter: brightness(1.4);
-}
-
-#coin-num {
-    display: flex;
-    align-items: center;
-    font-size: 4vh;
-    color: gold;
-    margin-left: 1vh;
-}
-
-/* SETTINGS BUTTON */
-#settings-btn {
-    height: 14vh;
-    margin-right: 4vh;
-    filter: brightness(1.2);
-}
-
-#settings-btn:hover {
-    cursor: pointer;
-    border-radius: 100%;
-    filter: brightness(1.5);
 }
 
 /* MAIN SECTION */
