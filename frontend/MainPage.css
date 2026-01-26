@@ -265,7 +265,7 @@ header {
 }
 
 .coin-pack-title {
-    height: clamp(40px, 6vh, 60px);
+    height: 8vh;
     width: auto;
     object-fit: contain;
 }
