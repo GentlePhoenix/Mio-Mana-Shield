@@ -373,8 +373,6 @@ function addLockOverlays() {
             // Crea un wrapper div per l'avatar
             const wrapper = document.createElement('div');
             wrapper.className = 'avatar-wrapper';
-            wrapper.style.position = 'relative';
-            wrapper.style.display = 'inline-block';
             
             // Inserisci il wrapper prima dell'avatar
             avatar.parentNode.insertBefore(wrapper, avatar);
@@ -400,8 +398,6 @@ function addLockOverlays() {
             // Crea un wrapper div per la frame
             const wrapper = document.createElement('div');
             wrapper.className = 'frame-wrapper';
-            wrapper.style.position = 'relative';
-            wrapper.style.display = 'inline-block';
             
             // Inserisci il wrapper prima della frame
             frame.parentNode.insertBefore(wrapper, frame);
