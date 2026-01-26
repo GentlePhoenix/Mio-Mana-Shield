@@ -293,6 +293,54 @@ for (let i = 1; i <= 6; i++) {
     }
 }
 
+// Funzione per sbloccare un avatar
+function unlockAvatar(avatarElement) {
+    if (!avatarElement || avatarElement.getAttribute('data-unlocked') === 'true') {
+        return;
+    }
+    
+    // Aggiungi la classe per l'animazione
+    avatarElement.classList.add('unlocking');
+    avatarElement.classList.add('unlocked-glow');
+    
+    // Dopo l'animazione, rimuovi le classi di blocco
+    setTimeout(() => {
+        avatarElement.classList.remove('locked');
+        avatarElement.classList.remove('unlocking');
+        avatarElement.setAttribute('data-unlocked', 'true');
+        avatarElement.style.cursor = 'pointer';
+        
+        // Rimuovi l'effetto glow dopo un po'
+        setTimeout(() => {
+            avatarElement.classList.remove('unlocked-glow');
+        }, 1200);
+    }, 800);
+}
+
+// Funzione per sbloccare una frame
+function unlockFrame(frameElement) {
+    if (!frameElement || frameElement.getAttribute('data-unlocked') === 'true') {
+        return;
+    }
+    
+    // Aggiungi la classe per l'animazione
+    frameElement.classList.add('unlocking');
+    frameElement.classList.add('unlocked-glow');
+    
+    // Dopo l'animazione, rimuovi le classi di blocco
+    setTimeout(() => {
+        frameElement.classList.remove('locked');
+        frameElement.classList.remove('unlocking');
+        frameElement.setAttribute('data-unlocked', 'true');
+        frameElement.style.cursor = 'pointer';
+        
+        // Rimuovi l'effetto glow dopo un po'
+        setTimeout(() => {
+            frameElement.classList.remove('unlocked-glow');
+        }, 1200);
+    }, 800);
+}
+
 // AVATAR SELECTION
 const avatars = document.querySelectorAll('.avatar');
 let selectedAvatar = null;
@@ -303,6 +351,7 @@ avatars.forEach(avatar => {
         
         if (!isUnlocked) {
             // Mostra un messaggio che l'avatar è bloccato
+            // In futuro, qui si può aprire un dialog per l'acquisto
             alert('This avatar is locked! Unlock it with gold coins.');
             return;
         }
@@ -337,6 +386,7 @@ frames.forEach(frame => {
         
         if (!isUnlocked) {
             // Mostra un messaggio che la frame è bloccata
+            // In futuro, qui si può aprire un dialog per l'acquisto
             alert('This frame is locked! Unlock it with gold coins.');
             return;
         }
@@ -366,3 +416,7 @@ if (frames.length > 0 && frames[0].getAttribute('data-unlocked') === 'true') {
     frames[0].classList.add('selected');
     selectedFrame = frames[0];
 }
+
+// Esporta le funzioni di sblocco per uso futuro (quando si implementa l'acquisto con coins)
+window.unlockAvatar = unlockAvatar;
+window.unlockFrame = unlockFrame;
