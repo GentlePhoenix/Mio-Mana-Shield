@@ -89,6 +89,71 @@ document.getElementById('settings-overlay').addEventListener('click', (e) => {
     }
 });
 
+// MUSIC CONTINUITY
+const music = document.getElementById("bg-music");
+
+function startOrContinueMusic() {
+    if (!music) return;
+    
+    // Usa il volume salvato o il default
+    const savedVolume = localStorage.getItem('musicVolume');
+    music.volume = savedVolume !== null ? savedVolume / 100 : 0.35;
+    
+    // Riprendi dal tempo salvato se esiste, altrimenti inizia da capo
+    const savedTime = sessionStorage.getItem('musicCurrentTime');
+    if (savedTime !== null) {
+        music.currentTime = parseFloat(savedTime);
+    } else {
+        music.currentTime = 0;
+    }
+    
+    const playPromise = music.play();
+    // Gestione autoplay bloccato
+    if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(() => {
+            // Autoplay bloccato, riproveremo al primo input utente
+        });
+    }
+}
+
+// Salva il tempo corrente della musica prima di navigare
+window.addEventListener('beforeunload', () => {
+    if (music && !music.paused) {
+        sessionStorage.setItem('musicCurrentTime', music.currentTime.toString());
+        sessionStorage.setItem('musicWasPlaying', 'true');
+    }
+});
+
+// Avvia o continua la musica quando la pagina viene caricata
+startOrContinueMusic();
+
+// Riprendi anche quando la pagina diventa visibile (se l'utente torna alla tab)
+document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && music && music.paused) {
+        const savedTime = sessionStorage.getItem('musicCurrentTime');
+        if (savedTime !== null) {
+            music.currentTime = parseFloat(savedTime);
+        }
+        music.play().catch(() => {});
+    }
+});
+
+// Salva il tempo corrente periodicamente mentre la musica suona
+setInterval(() => {
+    if (music && !music.paused && !music.ended) {
+        sessionStorage.setItem('musicCurrentTime', music.currentTime.toString());
+    }
+}, 500); // Salva ogni 500ms
+
+// Riprova al primo input utente se l'autoplay è bloccato
+["pointerdown", "keydown", "touchstart"].forEach((evt) => {
+    window.addEventListener(evt, () => {
+        if (music && music.paused) {
+            startOrContinueMusic();
+        }
+    }, { once: true });
+});
+
 // VOLUME CONTROLS
 const musicVolumeSlider = document.getElementById('music-volume');
 const musicVolumeValue = document.getElementById('music-volume-value');
@@ -102,33 +167,39 @@ function loadSettings() {
 
     if (savedMusicVolume !== null) {
         musicVolumeSlider.value = savedMusicVolume;
-        updateMusicVolume(savedMusicVolume);
+        updateMusicVolume(parseInt(savedMusicVolume));
     } else {
+        musicVolumeSlider.value = 35;
         updateMusicVolume(35); // Default 35%
     }
 
     if (savedSfxVolume !== null) {
         sfxVolumeSlider.value = savedSfxVolume;
-        updateSfxVolume(savedSfxVolume);
+        updateSfxVolume(parseInt(savedSfxVolume));
     } else {
+        sfxVolumeSlider.value = 50;
         updateSfxVolume(50); // Default 50%
     }
 }
 
 // Aggiorna il volume della musica
 function updateMusicVolume(value) {
-    const volume = value / 100;
-    music.volume = volume;
-    musicVolumeValue.textContent = value + '%';
-    musicVolumeSlider.style.setProperty('--volume-percent', value + '%');
+    const numValue = parseInt(value);
+    if (music) {
+        const volume = numValue / 100;
+        music.volume = volume;
+    }
+    musicVolumeValue.textContent = numValue + '%';
+    musicVolumeSlider.style.setProperty('--volume-percent', numValue + '%');
 }
 
 // Aggiorna il volume degli effetti sonori
 function updateSfxVolume(value) {
+    const numValue = parseInt(value);
     // Qui puoi aggiungere la logica per controllare il volume degli effetti sonori
     // Per ora salviamo solo il valore
-    sfxVolumeValue.textContent = value + '%';
-    sfxVolumeSlider.style.setProperty('--volume-percent', value + '%');
+    sfxVolumeValue.textContent = numValue + '%';
+    sfxVolumeSlider.style.setProperty('--volume-percent', numValue + '%');
 }
 
 // Event listeners per i controlli di volume

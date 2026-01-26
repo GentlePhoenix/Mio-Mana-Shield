@@ -33,13 +33,20 @@ document.getElementById('logout-btn').addEventListener('click', () => {
 
 const music = document.getElementById("bg-music");
 
-function restartMusic() {
+function startOrContinueMusic() {
     if (!music) return;
-    // Reset sempre all'inizio
-    music.currentTime = 0;
+    
     // Usa il volume salvato o il default
     const savedVolume = localStorage.getItem('musicVolume');
     music.volume = savedVolume !== null ? savedVolume / 100 : 0.35;
+    
+    // Riprendi dal tempo salvato se esiste, altrimenti inizia da capo
+    const savedTime = sessionStorage.getItem('musicCurrentTime');
+    if (savedTime !== null) {
+        music.currentTime = parseFloat(savedTime);
+    } else {
+        music.currentTime = 0;
+    }
     
     const playPromise = music.play();
     // Gestione autoplay bloccato
@@ -50,21 +57,40 @@ function restartMusic() {
     }
 }
 
-// Riparti la musica quando la pagina viene caricata
-restartMusic();
-
-// Riparti anche quando la pagina diventa visibile (se l'utente torna alla tab)
-document.addEventListener("visibilitychange", () => {
-    if (!document.hidden && music) {
-        restartMusic();
+// Salva il tempo corrente della musica prima di navigare
+window.addEventListener('beforeunload', () => {
+    if (music && !music.paused) {
+        sessionStorage.setItem('musicCurrentTime', music.currentTime.toString());
+        sessionStorage.setItem('musicWasPlaying', 'true');
     }
 });
+
+// Avvia o continua la musica quando la pagina viene caricata
+startOrContinueMusic();
+
+// Riprendi anche quando la pagina diventa visibile (se l'utente torna alla tab)
+document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && music && music.paused) {
+        const savedTime = sessionStorage.getItem('musicCurrentTime');
+        if (savedTime !== null) {
+            music.currentTime = parseFloat(savedTime);
+        }
+        music.play().catch(() => {});
+    }
+});
+
+// Salva il tempo corrente periodicamente mentre la musica suona
+setInterval(() => {
+    if (music && !music.paused && !music.ended) {
+        sessionStorage.setItem('musicCurrentTime', music.currentTime.toString());
+    }
+}, 500); // Salva ogni 500ms
 
 // Riprova al primo input utente se l'autoplay è bloccato
 ["pointerdown", "keydown", "touchstart"].forEach((evt) => {
     window.addEventListener(evt, () => {
         if (music && music.paused) {
-            restartMusic();
+            startOrContinueMusic();
         }
     }, { once: true });
 });
@@ -181,15 +207,17 @@ function loadSettings() {
     
     if (savedMusicVolume !== null) {
         musicVolumeSlider.value = savedMusicVolume;
-        updateMusicVolume(savedMusicVolume);
+        updateMusicVolume(parseInt(savedMusicVolume));
     } else {
+        musicVolumeSlider.value = 35;
         updateMusicVolume(35); // Default 35%
     }
     
     if (savedSfxVolume !== null) {
         sfxVolumeSlider.value = savedSfxVolume;
-        updateSfxVolume(savedSfxVolume);
+        updateSfxVolume(parseInt(savedSfxVolume));
     } else {
+        sfxVolumeSlider.value = 50;
         updateSfxVolume(50); // Default 50%
     }
 }
