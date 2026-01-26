@@ -688,8 +688,9 @@ header {
 }
 
 .frame {
-    height: 20vh;
+    height: 35vh;
     width: auto;
+    margin-left: 3vh;
     filter: brightness(1.1);
     cursor: pointer;
     transition: all 0.3s ease;
