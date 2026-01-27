@@ -31,9 +31,16 @@
       "type": "creatures",
       "effect": "Nessuno",
       "image": "/pincopallo"
+    },
+    {
+      "id": "001",
+      "name": "Artic Fox",
+      "power": "5",
+      "life": "2",
+      "type": "creatures",
+      "effect": " ",
+      "image": "card-images/animals/artic-animals/artic-fox.png"
     }
   ],
-  "deckCards": [
-    
-  ]
+  "deckCards": []
 }

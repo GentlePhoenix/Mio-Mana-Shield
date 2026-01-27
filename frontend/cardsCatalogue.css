@@ -1,4 +1,4 @@
-#cardsContainer{
+#cardsContainer {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
@@ -6,52 +6,59 @@
     padding: 20px;
 }
 
-.card{
+.card {
     background-image: url("./assets/card-images/front-card-backgrounds/mana-shield-front-card-background-red.png");
     background-size: cover;
     border: 1px solid #ddd;
     border-radius: 8px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
     width: 200px;
-    height:300px;
+    height: 300px;
     overflow: hidden;
     transition: transform 0.2s;
     color: white;
 }
 
-.card:hover{
+.card:hover {
     transform: scale(1.05);
     cursor: pointer;
 }
-.cardTitle{
-    font-size: 1.2em;
+
+.cardTitle {
+    font-size: 1.3em;
     font-weight: bold;
-    margin: 10px;
+    margin: 22px 10px 0px 10px;
     text-align: center;
 }
-.cardImage{
-    width: 100%;
-    height: 150px;
+
+.cardImage {
+    height: 15vh;
+    width: auto;
     object-fit: cover;
 }
-.cardDescription{
+
+.cardDescription {
     font-size: 0.9em;
     margin: 10px;
     text-align: center;
 }
-.cardAttributes{
+
+.cardAttributes {
     display: flex;
-    justify-content: space-around;
-    align-items: baseline;
-    margin: 10px;
+    justify-content: space-between;
+    align-items: flex-end;
+    font-size: 30px;
+    margin: 25px 20px 0px 20px;
 }
-.cardAttribute{
+
+.cardAttribute {
     font-size: 0.8em;
     background-color: rgba(0, 0, 0, 0.6);
     padding: 5px 10px;
     border-radius: 5px;
 }
-.cardContent{
+
+.cardContent {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
