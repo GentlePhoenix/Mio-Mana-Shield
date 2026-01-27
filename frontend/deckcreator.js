@@ -54,19 +54,38 @@ const showCards = async () => {
             cardContent.className = 'cardContent';
             cardContent.id = card.id;
             
-            // Usa event listener invece di onclick per leggere il valore corrente
-            cardContent.addEventListener('click', () => {
+            // Crea gli elementi del contenuto
+            const cardTitle = document.createElement('h3');
+            cardTitle.className = 'cardTitle';
+            cardTitle.textContent = card.name;
+            
+            const cardDescription = document.createElement('p');
+            cardDescription.className = 'cardDescription';
+            cardDescription.textContent = `Description: ${card.type}`;
+            
+            const cardAttributes = document.createElement('div');
+            cardAttributes.className = 'cardAttributes';
+            
+            const power = document.createElement('p');
+            power.textContent = card.power;
+            
+            const life = document.createElement('p');
+            life.textContent = card.life;
+            
+            cardAttributes.appendChild(power);
+            cardAttributes.appendChild(life);
+            
+            cardContent.appendChild(cardTitle);
+            cardContent.appendChild(cardDescription);
+            cardContent.appendChild(cardAttributes);
+            
+            // Aggiungi event listener dopo aver costruito il DOM
+            cardContent.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
                 addCardToDeck(card);
             });
             
-            cardContent.innerHTML = `
-                <h3 class='cardTitle'>${card.name}</h3>
-                <p class='cardDescription'>Description: ${card.type}</p>
-                <div class='cardAttributes'>
-                <p >${card.power}</p>
-                <p >${card.life}</p>
-                </div>
-            `;
             cardElement.appendChild(cardContent);
             cardsContainer.appendChild(cardElement);
         });
@@ -109,20 +128,42 @@ function displayDeckCards(deckCards, factionValue) {
         cardContent.className = 'cardContent';
         cardContent.id = card.id;
         
-        // Usa event listener invece di onclick per leggere il valore corrente
-        cardContent.addEventListener('click', () => {
+        // Crea gli elementi del contenuto
+        const cardTitle = document.createElement('h3');
+        cardTitle.className = 'cardTitle';
+        cardTitle.textContent = card.name;
+        
+        const cardDescription = document.createElement('p');
+        cardDescription.className = 'cardDescription';
+        cardDescription.textContent = `Description: ${card.type}`;
+        
+        const cardAttributes = document.createElement('div');
+        cardAttributes.className = 'cardAttributes';
+        
+        const power = document.createElement('p');
+        power.textContent = card.power;
+        
+        const life = document.createElement('p');
+        life.textContent = card.life;
+        
+        const quantity = document.createElement('p');
+        quantity.textContent = `Quantity: ${card.quantity}`;
+        
+        cardAttributes.appendChild(power);
+        cardAttributes.appendChild(life);
+        cardAttributes.appendChild(quantity);
+        
+        cardContent.appendChild(cardTitle);
+        cardContent.appendChild(cardDescription);
+        cardContent.appendChild(cardAttributes);
+        
+        // Aggiungi event listener dopo aver costruito il DOM
+        cardContent.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
             addCardToDeck(card);
         });
         
-        cardContent.innerHTML = `
-            <h3 class='cardTitle'>${card.name}</h3>
-            <p class='cardDescription'>Description: ${card.type}</p>
-            <div class='cardAttributes'>
-            <p >${card.power}</p>
-            <p >${card.life}</p>
-            <p>Quantity: ${card.quantity}</p>
-            </div>
-        `;
         cardElement.appendChild(cardContent);
         deckList.appendChild(cardElement);
     });
