@@ -877,8 +877,6 @@ header {
 
 /* Effetto quando l'immagine ha la classe .selected */
 .selected {
-    border-color: cyan;
-    box-shadow: 0 0 20px cyan;
     transform: scale(1.05);
     filter: brightness(1.2);
 }
