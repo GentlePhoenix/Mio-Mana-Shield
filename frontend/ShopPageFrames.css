@@ -742,6 +742,7 @@ header {
     transform: scale(1.05);
     filter: brightness(1.2);
     box-shadow: 0 0 15px rgba(0, 255, 255, 0.6);
+    border: 3px solid cyan;
 }
 
 /* Stili per elementi bloccati */
@@ -769,10 +770,9 @@ header {
 
 /* Assicura che le immagini dentro i wrapper siano allineate */
 .frame-wrapper .frame {
-    margin: 0;
-    vertical-align: middle;
-    position: static;
     display: block;
+    margin: 0;
+    position: static;
     height: 25vh;
     width: auto;
 }
@@ -890,7 +890,6 @@ header {
 
 /* Effetto quando l'immagine ha la classe .selected */
 .selected {
-    transform: scale(1.05);
     filter: brightness(1.2);
 }
 
