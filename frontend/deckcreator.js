@@ -6,17 +6,22 @@ if (!faction || !deckList) {
     console.error('Elementi DOM mancanti: factionselector o deck-list');
 }
 
-async function addCardToDeck(card, faction) {
+async function addCardToDeck(card) {
+    const factionElement = document.getElementById('factionselector');
+    if (!factionElement) {
+        console.error('Elemento factionselector non trovato');
+        return;
+    }
+    
+    const currentFaction = factionElement.value;
+    
     try {
         await fetch(`http://localhost:3000/decks`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ card, faction })
+            body: JSON.stringify({ card, faction: currentFaction })
         });
-        const factionElement = document.getElementById('factionselector');
-        if (factionElement) {
-            showDecks(factionElement.value);
-        }
+        showDecks(currentFaction);
     } catch (error) {
         console.error('Error adding card to deck:', error);
     }
@@ -42,25 +47,27 @@ const showCards = async () => {
     }
 
     function displayCards(cards) {
-        const factionElement = document.getElementById('factionselector');
-        if (!factionElement) {
-            console.error('Elemento factionselector non trovato');
-            return;
-        }
-        
         cards.forEach(card => {
             const cardElement = document.createElement('div');
             cardElement.className = 'card';
-            cardElement.innerHTML = `
-            <div class='cardContent' id='${card.id}' onclick='addCardToDeck(${JSON.stringify(card)}, "${factionElement.value}")'>
+            const cardContent = document.createElement('div');
+            cardContent.className = 'cardContent';
+            cardContent.id = card.id;
+            
+            // Usa event listener invece di onclick per leggere il valore corrente
+            cardContent.addEventListener('click', () => {
+                addCardToDeck(card);
+            });
+            
+            cardContent.innerHTML = `
                 <h3 class='cardTitle'>${card.name}</h3>
                 <p class='cardDescription'>Description: ${card.type}</p>
                 <div class='cardAttributes'>
                 <p >${card.power}</p>
                 <p >${card.life}</p>
                 </div>
-            </div>
             `;
+            cardElement.appendChild(cardContent);
             cardsContainer.appendChild(cardElement);
         });
     }
@@ -98,8 +105,16 @@ function displayDeckCards(deckCards, factionValue) {
     deckCards.forEach(card => {
         const cardElement = document.createElement('div');
         cardElement.className = 'card';
-        cardElement.innerHTML = `
-        <div class='cardContent' id='${card.id}' onclick='addCardToDeck(${JSON.stringify(card)}, "${factionValue}")'>
+        const cardContent = document.createElement('div');
+        cardContent.className = 'cardContent';
+        cardContent.id = card.id;
+        
+        // Usa event listener invece di onclick per leggere il valore corrente
+        cardContent.addEventListener('click', () => {
+            addCardToDeck(card);
+        });
+        
+        cardContent.innerHTML = `
             <h3 class='cardTitle'>${card.name}</h3>
             <p class='cardDescription'>Description: ${card.type}</p>
             <div class='cardAttributes'>
@@ -107,8 +122,8 @@ function displayDeckCards(deckCards, factionValue) {
             <p >${card.life}</p>
             <p>Quantity: ${card.quantity}</p>
             </div>
-        </div>
         `;
+        cardElement.appendChild(cardContent);
         deckList.appendChild(cardElement);
     });
 }
