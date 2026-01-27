@@ -17,6 +17,7 @@ const showCards = async () => {
             cardElement.innerHTML = `
             <div class='cardContent'>
                 <h3 class='cardTitle'>${card.name}</h3>
+                <img src='assets/${card.image}' alt='${card.name}' />
                 <p class='cardDescription'>Description: ${card.type}</p>
                 <div class='cardAttributes'>
                 <p >${card.power}</p>
