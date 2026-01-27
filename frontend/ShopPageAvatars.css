@@ -1,0 +1,769 @@
+body {
+    min-height: 100vh;
+    margin: 0px;
+    font-family: 'Cinzel', serif;
+    color: gold;
+    background-image: url("assets/mana-shield-main-page-wallpaper.png");
+    background-size: cover;
+    background-repeat: no-repeat;
+    backdrop-filter: blur(3px) brightness(0.6);
+}
+
+/* CUSTOM ALERT */
+.alert-overlay {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(6px) brightness(0.75);
+    z-index: 9999;
+}
+
+.alert-box {
+    height: 40vh;
+    width: 60vw;
+    padding: 40vh 18px 14px;
+    border-radius: 14px;
+    background: url("assets/mana-shield-shop-gold-packs-banner.jpg");
+    background-size: cover;
+    background-repeat: no-repeat;
+    color: gold;
+    box-shadow: 0 0 28px rgba(0, 0, 0, 0.45);
+    text-align: center;
+}
+
+#alert-text {
+    margin: 0;
+    font-size: 2.5vh;
+}
+
+#close-alert-btn {
+    margin-top: 14px;
+    padding: 2vh 8vh;
+    border: none;
+    border-radius: 10px;
+    background: rgb(0, 35, 9);
+    color: gold;
+    font-family: 'Cinzel', serif;
+    font-size: 2vh;
+    cursor: pointer;
+}
+
+#close-alert-btn:hover {
+    filter: brightness(1.6);
+}
+
+.hidden {
+    display: none;
+}
+
+/* HEADER */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0px 20px 20px;
+    /* Sfuma dal trasparente in alto al nero 25% in basso */
+    background: linear-gradient(to bottom,
+            rgba(0, 0, 0, 1) 25%,
+            rgba(0, 0, 0, 0) 100%);
+}
+
+#player-profile {
+    display: flex;
+    align-items: center;
+}
+
+#player-avatar-slot {
+    height: 14vh;
+    width: 14vh;
+    margin-left: 1vh;
+    overflow: hidden;
+}
+
+#player-avatar-slot:hover {
+    cursor: pointer;
+    box-shadow: cyan 0px 0px 10px 8px;
+}
+
+#player-username {
+    font-size: 4vh;
+    padding-left: 10px;
+    padding-bottom: 5px;
+    margin: 0px;
+}
+
+#player-league {
+    font-size: 2.5vh;
+    padding-left: 10px;
+    padding-bottom: 5px;
+    margin: 0px;
+}
+
+#player-ranking {
+    font-size: 2.5vh;
+    padding-left: 10px;
+    margin: 0px;
+}
+
+/* DONATE BUTTON */
+#donate-btn {
+    height: 14vh;
+    border-radius: 100%;
+    box-shadow: lime 0px 0px 10px 8px;
+    filter: brightness(1.1);
+}
+
+#donate-btn:hover {
+    cursor: pointer;
+    filter: brightness(1.3);
+}
+
+/* DONATE BANNER */
+.donate-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(4px) brightness(0.4);
+    z-index: 9998;
+    pointer-events: auto;
+}
+
+.donate-banner {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    height: 40vh;
+    width: 40vw;
+    background: url("assets/mana-shield-donation-button.png") no-repeat center/cover;
+    border-radius: 20px;
+    box-shadow: 0 0 20vh lime;
+    z-index: 9999;
+    padding: 15vh;
+    color: #111;
+    text-align: center;
+}
+
+.donate-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+#donate-text {
+    margin: 0;
+    font-size: 3vh;
+    color: gold;
+    border: 3px solid gold;
+    background-color: black;
+    opacity: 0.8;
+    border-radius: 12px;
+    padding: 4vh 4vh;
+    line-height: 1.6;
+    font-weight: 400;
+}
+
+.donate-buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+.donate-btn-primary,
+.donate-btn-secondary {
+    flex: 1;
+    min-width: 140px;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 10px;
+    font-family: 'Cinzel', serif;
+    font-size: clamp(14px, 1.8vh, 18px);
+    font-weight: 700;
+    cursor: pointer;
+    transition: filter 0.2s ease, transform 0.1s ease;
+}
+
+.donate-btn-primary {
+    background: rgba(0, 0, 0, 0.8);
+    color: gold;
+    border: 2px solid gold;
+}
+
+.donate-btn-primary:hover {
+    filter: brightness(1.3);
+    transform: scale(1.05);
+}
+
+.donate-btn-secondary {
+    background: rgba(0, 0, 0, 0.8);
+    color: gold;
+    border: 2px solid gold;
+}
+
+.donate-btn-secondary:hover {
+    filter: brightness(1.2);
+    transform: scale(1.05);
+}
+
+.donate-btn-close {
+    width: 100%;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.8);
+    color: gold;
+    border: 1px solid gold;
+    font-family: 'Cinzel', serif;
+    font-size: clamp(14px, 1.6vh, 16px);
+    font-weight: 600;
+    cursor: pointer;
+    transition: filter 0.2s ease, transform 0.1s ease;
+    margin-top: 8px;
+}
+
+.donate-btn-close:hover {
+    filter: brightness(1.4);
+    transform: scale(1.02);
+}
+
+.hidden {
+    display: none;
+}
+
+/* SHOP LOGO */
+#shop-logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 20vh;
+    width: 12vw;
+}
+
+/* COINS BUTTON */
+#coin {
+    height: 10vh;
+    border-radius: 100%;
+    filter: brightness(1.1);
+    box-shadow: gold 0px 0px 10px 8px;
+    margin-right: 2vh;
+}
+
+#coin:hover {
+    cursor: pointer;
+    filter: brightness(1.4);
+}
+
+#coin-num {
+    display: flex;
+    align-items: center;
+    font-size: 4vh;
+    color: gold;
+    margin-left: 1vh;
+}
+
+/* SETTINGS BUTTON */
+#settings-btn {
+    height: 14vh;
+    margin-right: 4vh;
+    filter: brightness(1.2);
+}
+
+#settings-btn:hover {
+    cursor: pointer;
+    border-radius: 100%;
+    filter: brightness(1.5);
+}
+
+/* SETTINGS BANNER */
+.settings-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(4px) brightness(0.4);
+    z-index: 9998;
+    pointer-events: auto;
+}
+
+.settings-banner {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    height: 50vh;
+    width: 40vw;
+    background: url("assets/mana-shield-settings-logo.png") no-repeat center/cover;
+    border-radius: 20px;
+    box-shadow: 0 0 20vh cyan;
+    z-index: 9999;
+    padding: 15vh;
+    color: #111;
+    text-align: center;
+}
+
+.settings-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+#settings-text {
+    margin: 0;
+    font-size: 3vh;
+    color: gold;
+    border: 3px solid gold;
+    background-color: black;
+    opacity: 0.8;
+    border-radius: 12px;
+    padding: 4vh 4vh;
+    line-height: 1.6;
+    font-weight: 400;
+}
+
+/* VOLUME CONTROLS */
+.volume-controls {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin: 8px 0;
+}
+
+.volume-control-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+.volume-label {
+    font-size: 2.5vh;
+    color: gold;
+    font-weight: 600;
+    font-family: 'Cinzel', serif;
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px solid gold;
+    text-align: center;
+    border-radius: 8px;
+}
+
+.volume-slider-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+}
+
+.volume-slider {
+    flex: 1;
+    height: 8px;
+    border-radius: 4px;
+    background: rgba(0, 0, 0, 0.6);
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+    cursor: pointer;
+    margin: 0;
+    padding: 0;
+}
+
+.volume-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: gold;
+    border: 2px solid #000;
+    cursor: pointer;
+    box-shadow: 0 0 8px rgba(255, 215, 0, 0.6);
+    transition: transform 0.1s ease;
+    margin-top: -5px;
+}
+
+.volume-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+    box-shadow: 0 0 12px rgba(255, 215, 0, 0.9);
+}
+
+.volume-slider::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: gold;
+    border: 2px solid #000;
+    cursor: pointer;
+    box-shadow: 0 0 8px rgba(255, 215, 0, 0.6);
+    transition: transform 0.1s ease;
+    margin-top: -5px;
+}
+
+.volume-slider::-moz-range-thumb:hover {
+    transform: scale(1.2);
+    box-shadow: 0 0 12px rgba(255, 215, 0, 0.9);
+}
+
+.volume-slider::-webkit-slider-runnable-track {
+    height: 8px;
+    border-radius: 4px;
+    background: linear-gradient(to right,
+            gold 0%,
+            gold var(--volume-percent, 35%),
+            rgba(0, 0, 0, 0.6) var(--volume-percent, 35%),
+            rgba(0, 0, 0, 0.6) 100%);
+}
+
+.volume-slider::-moz-range-track {
+    height: 8px;
+    border-radius: 4px;
+    background: rgba(0, 0, 0, 0.6);
+}
+
+.volume-slider::-moz-range-progress {
+    height: 8px;
+    border-radius: 4px;
+    background: gold;
+}
+
+.volume-value {
+    min-width: 45px;
+    font-size: 2vh;
+    color: gold;
+    font-weight: 600;
+    font-family: 'Cinzel', serif;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px solid gold;
+    border-radius: 8px;
+}
+
+.settings-buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+.settings-btn-primary,
+.settings-btn-secondary {
+    flex: 1;
+    min-width: 140px;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 10px;
+    font-family: 'Cinzel', serif;
+    font-size: clamp(14px, 1.8vh, 18px);
+    font-weight: 700;
+    cursor: pointer;
+    transition: filter 0.2s ease, transform 0.1s ease;
+}
+
+.settings-btn-primary {
+    background: rgba(0, 0, 0, 0.8);
+    color: gold;
+    border: 2px solid gold;
+}
+
+.settings-btn-primary:hover {
+    filter: brightness(1.3);
+    transform: scale(1.05);
+}
+
+.settings-btn-secondary {
+    background: rgba(0, 0, 0, 0.8);
+    color: gold;
+    border: 2px solid gold;
+}
+
+.settings-btn-secondary:hover {
+    filter: brightness(1.2);
+    transform: scale(1.05);
+}
+
+.settings-btn-close {
+    width: 100%;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.8);
+    color: gold;
+    border: 1px solid gold;
+    font-family: 'Cinzel', serif;
+    font-size: clamp(14px, 1.6vh, 16px);
+    font-weight: 600;
+    cursor: pointer;
+    transition: filter 0.2s ease, transform 0.1s ease;
+    margin-top: 8px;
+}
+
+.settings-btn-close:hover {
+    filter: brightness(1.4);
+    transform: scale(1.02);
+}
+
+/* COIN BANNER */
+.coin-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(4px) brightness(0.4);
+    z-index: 9998;
+    pointer-events: auto;
+}
+
+.coin-banner {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(90vw, 800px);
+    max-height: 85vh;
+    background: url("assets/mana-shield-coin.png") no-repeat center/cover;
+    border-radius: 20px;
+    box-shadow: 0 0 20vh gold;
+    z-index: 9999;
+    padding: 20px;
+    color: #111;
+    text-align: center;
+    overflow-y: auto;
+}
+
+.coin-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+#coin-banner-text {
+    margin: 0;
+    font-size: 2.5vh;
+    color: gold;
+    border: 3px solid gold;
+    background-color: black;
+    opacity: 0.85;
+    border-radius: 12px;
+    padding: 2vh 3vh;
+    line-height: 1.6;
+    font-weight: 500;
+}
+
+.coin-packs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    width: 100%;
+    max-width: 700px;
+}
+
+.coin-pack-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 10px;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.6);
+    border: 2px solid gold;
+    transition: transform 0.2s ease, filter 0.2s ease;
+    cursor: pointer;
+}
+
+.coin-pack-item:hover {
+    transform: scale(1.05);
+    filter: brightness(1.2);
+    border-color: #ffd700;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+}
+
+.coin-pack-title {
+    height: 4vh;
+    width: auto;
+    object-fit: contain;
+}
+
+.coin-pack-image {
+    width: 100%;
+    max-width: 120px;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: gold 0px 0px 10px 3px;
+    filter: brightness(1.1);
+}
+
+.coin-pack-item:hover .coin-pack-image {
+    filter: brightness(1.2);
+    box-shadow: gold 0px 0px 15px 5px;
+}
+
+.coin-btn-close {
+    width: 100%;
+    max-width: 200px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.8);
+    color: gold;
+    border: 1px solid gold;
+    font-family: 'Cinzel', serif;
+    font-size: clamp(14px, 1.6vh, 16px);
+    font-weight: 600;
+    cursor: pointer;
+    transition: filter 0.2s ease, transform 0.1s ease;
+    margin-top: 8px;
+}
+
+.coin-btn-close:hover {
+    filter: brightness(1.4);
+    transform: scale(1.02);
+}
+
+/* SHOP NAV-BAR */
+#shop-nav-bar-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 10px 16px 0;
+}
+
+.shop-nav-bar {
+    height: clamp(64px, 12vh, 140px);
+    margin-top: 0;
+    border-radius: 15px;
+    filter: brightness(1.1);
+}
+
+.shop-nav-bar:hover {
+    cursor: pointer;
+    filter: brightness(1.5);
+}
+
+/* stato "selezionato" per la sezione attiva (es. gold-packs sulla ShopPage) */
+.shop-nav-bar.selected {
+    filter: brightness(1.7);
+    transform: scale(1.1);
+}
+
+#shop-titles-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(3vh, 1fr));
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px 0;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* GOLD PACKS */
+.gold-pack-title {
+    height: 4vh;
+    margin-top: 6vh;
+    border-radius: 15px;
+    filter: brightness(1.1);
+    justify-self: center;
+}
+
+.gold-pack:hover {
+    cursor: pointer;
+    transform: scale(1.05);
+    filter: brightness(1.3);
+}
+
+#shop-packs-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    justify-items: center;
+    align-items: center;
+    gap: 1vh;
+    padding: 12px 16px 0;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.gold-pack {
+    width: 22vh;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    margin-top: 0;
+    border-radius: 2vh;
+    box-shadow: gold 0px 0px 15px 10px;
+    filter: brightness(1.1);
+}
+
+.gold-pack:hover {
+    cursor: pointer;
+    transform: scale(1.05);
+    filter: brightness(1.3);
+}
+
+/* FOOTER */
+footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 12vh;
+    padding: 20px 0;
+    margin-left: 1.5vh;
+    /* Sfuma dal trasparente in basso al nero 40% in alto */
+    background: linear-gradient(to top,
+            rgba(0, 0, 0, 1) 40%,
+            rgba(0, 0, 0, 0) 100%);
+}
+
+#shop-back-to-menu-btn {
+    height: 14vh;
+    filter: brightness(1.2);
+}
+
+#shop-back-to-menu-btn:hover {
+    cursor: pointer;
+    filter: brightness(1.6);
+}
+
+/* MOBILE/TABLET RESPONSIVENESS */
+@media (max-width: 768px) {
+    #coin-num {
+        font-size: 3vh;
+    }
+
+    #coin {
+        height: 8vh;
+        margin-right: 10px;
+    }
+
+    #shop-logo {
+        height: clamp(80px, 14vh, 150px);
+    }
+
+    .gold-pack {
+        width: min(220px, 100%);
+        box-shadow: gold 0px 0px 10px 6px;
+    }
+}
+
+@media (max-width: 420px) {
+    header {
+        padding: 14px 14px 0;
+    }
+
+    #player-username {
+        font-size: 3.2vh;
+    }
+
+    #coin-num {
+        font-size: 2.6vh;
+    }
+}
