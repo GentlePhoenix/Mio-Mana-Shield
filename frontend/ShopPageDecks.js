@@ -1,0 +1,357 @@
+document.getElementById('shop-back-to-menu-btn').addEventListener('click', () => {
+    window.location.href = "MainPage.html";
+});
+
+// NAV BAR SECTIONS
+const navItems = document.querySelectorAll('.shop-nav-bar');
+
+function setActiveShopTab(id) {
+    navItems.forEach((el) => {
+        const isActive = el.id === id;
+        el.classList.toggle('selected', isActive);
+        if (isActive) {
+            el.setAttribute('aria-current', 'page');
+        } else {
+            el.removeAttribute('aria-current');
+        }
+    });
+}
+
+// sezione di default quando siamo sulla ShopPage: "gold-packs"
+setActiveShopTab('gold-packs');
+
+document.getElementById('gold-pack-1').addEventListener('click', () => {
+
+    showAlert("You've bought a Pile of Gold Coins !");
+});
+
+document.getElementById('gold-pack-2').addEventListener('click', () => {
+    showAlert("You've bought a Pouch Full of Gold Coins !");
+});
+
+document.getElementById('gold-pack-3').addEventListener('click', () => {
+    showAlert("You've bought a Small Chest Full of Gold Coins !");
+});
+
+document.getElementById('gold-pack-4').addEventListener('click', () => {
+    showAlert("You've bought a Medium Chest Full of Gold Coins !");
+});
+
+document.getElementById('gold-pack-5').addEventListener('click', () => {
+    showAlert("You've bought a Large Chest Full of Gold Coins !");
+});
+
+document.getElementById('gold-pack-6').addEventListener('click', () => {
+    showAlert("You've bought a Supreme Chest Full of Gold Coins !");
+});
+
+// DONATE BANNER
+function openDonateBanner() {
+    const overlay = document.getElementById("donate-overlay");
+    const banner = document.getElementById("donate-banner");
+    if (overlay) overlay.classList.remove("hidden");
+    if (banner) banner.classList.remove("hidden");
+}
+
+function closeDonateBanner() {
+    const overlay = document.getElementById("donate-overlay");
+    const banner = document.getElementById("donate-banner");
+    if (overlay) overlay.classList.add("hidden");
+    if (banner) banner.classList.add("hidden");
+}
+
+// Apri il banner quando si clicca sul pulsante donate
+document.getElementById('donate-btn').addEventListener('click', () => {
+    openDonateBanner();
+});
+
+// Chiudi il banner
+document.getElementById('close-donate-btn').addEventListener('click', () => {
+    closeDonateBanner();
+});
+
+// Chiudi anche cliccando sull'overlay
+document.getElementById('donate-overlay').addEventListener('click', (e) => {
+    if (e.target.id === 'donate-overlay') {
+        closeDonateBanner();
+    }
+});
+
+// Azioni dei bottoni DONATE e EMAIL-US
+document.getElementById('donate-action-btn').addEventListener('click', () => {
+    // Qui puoi aggiungere la logica per la donazione
+    alert("Redirecting to donation page...");
+    // window.location.href = "https://your-donation-link.com";
+});
+
+document.getElementById('email-us-btn').addEventListener('click', () => {
+    // Qui puoi aggiungere la logica per l'email
+    window.location.href = "mailto:support@manashield.com?subject=Contact from Mana Shield";
+});
+
+function closeAlert() {
+    const box = document.getElementById("custom-alert");
+    if (box) box.classList.add("hidden");
+}
+
+function showAlert(message) {
+    const text = document.getElementById("alert-text");
+    const box = document.getElementById("custom-alert");
+    if (!text || !box) {
+        alert(message);
+        return;
+    }
+    text.textContent = message;
+    box.classList.remove("hidden");
+}
+
+const closeBtn = document.getElementById("close-alert-btn");
+if (closeBtn) closeBtn.addEventListener("click", closeAlert);
+
+// SETTINGS BANNER
+function openSettingsBanner() {
+    const overlay = document.getElementById("settings-overlay");
+    const banner = document.getElementById("settings-banner");
+    if (overlay) overlay.classList.remove("hidden");
+    if (banner) banner.classList.remove("hidden");
+
+    // Sincronizza i valori dei controlli con lo stato attuale
+    const savedMusicVolume = localStorage.getItem('musicVolume');
+    const currentMusicVolume = music ? Math.round(music.volume * 100) : (savedMusicVolume ? parseInt(savedMusicVolume) : 35);
+    musicVolumeSlider.value = currentMusicVolume;
+    musicVolumeValue.textContent = currentMusicVolume + '%';
+    musicVolumeSlider.style.setProperty('--volume-percent', currentMusicVolume + '%');
+
+    const savedSfxVolume = localStorage.getItem('sfxVolume') || 50;
+    sfxVolumeSlider.value = savedSfxVolume;
+    sfxVolumeValue.textContent = savedSfxVolume + '%';
+    sfxVolumeSlider.style.setProperty('--volume-percent', savedSfxVolume + '%');
+}
+
+function closeSettingsBanner() {
+    const overlay = document.getElementById("settings-overlay");
+    const banner = document.getElementById("settings-banner");
+    if (overlay) overlay.classList.add("hidden");
+    if (banner) banner.classList.add("hidden");
+}
+
+// Apri il banner quando si clicca sul pulsante settings
+document.getElementById('settings-btn').addEventListener('click', () => {
+    openSettingsBanner();
+});
+
+// Chiudi il banner
+document.getElementById('close-settings-btn').addEventListener('click', () => {
+    closeSettingsBanner();
+});
+
+// Chiudi anche cliccando sull'overlay
+document.getElementById('settings-overlay').addEventListener('click', (e) => {
+    if (e.target.id === 'settings-overlay') {
+        closeSettingsBanner();
+    }
+});
+
+// MUSIC CONTINUITY
+const music = document.getElementById("bg-music");
+
+function startOrContinueMusic() {
+    if (!music) return;
+    
+    // Usa il volume salvato o il default
+    const savedVolume = localStorage.getItem('musicVolume');
+    music.volume = savedVolume !== null ? savedVolume / 100 : 0.35;
+    
+    // Riprendi dal tempo salvato se esiste, altrimenti inizia da capo
+    const savedTime = sessionStorage.getItem('musicCurrentTime');
+    if (savedTime !== null) {
+        music.currentTime = parseFloat(savedTime);
+    } else {
+        music.currentTime = 0;
+    }
+    
+    const playPromise = music.play();
+    // Gestione autoplay bloccato
+    if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(() => {
+            // Autoplay bloccato, riproveremo al primo input utente
+        });
+    }
+}
+
+// Salva il tempo corrente della musica prima di navigare
+window.addEventListener('beforeunload', () => {
+    if (music && !music.paused) {
+        sessionStorage.setItem('musicCurrentTime', music.currentTime.toString());
+        sessionStorage.setItem('musicWasPlaying', 'true');
+    }
+});
+
+// Avvia o continua la musica quando la pagina viene caricata
+startOrContinueMusic();
+
+// Riprendi anche quando la pagina diventa visibile (se l'utente torna alla tab)
+document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && music && music.paused) {
+        const savedTime = sessionStorage.getItem('musicCurrentTime');
+        if (savedTime !== null) {
+            music.currentTime = parseFloat(savedTime);
+        }
+        music.play().catch(() => {});
+    }
+});
+
+// Salva il tempo corrente periodicamente mentre la musica suona
+setInterval(() => {
+    if (music && !music.paused && !music.ended) {
+        sessionStorage.setItem('musicCurrentTime', music.currentTime.toString());
+    }
+}, 500); // Salva ogni 500ms
+
+// Riprova al primo input utente se l'autoplay è bloccato
+["pointerdown", "keydown", "touchstart"].forEach((evt) => {
+    window.addEventListener(evt, () => {
+        if (music && music.paused) {
+            startOrContinueMusic();
+        }
+    }, { once: true });
+});
+
+// VOLUME CONTROLS
+const musicVolumeSlider = document.getElementById('music-volume');
+const musicVolumeValue = document.getElementById('music-volume-value');
+const sfxVolumeSlider = document.getElementById('sfx-volume');
+const sfxVolumeValue = document.getElementById('sfx-volume-value');
+
+// Carica le impostazioni salvate o usa i default
+function loadSettings() {
+    const savedMusicVolume = localStorage.getItem('musicVolume');
+    const savedSfxVolume = localStorage.getItem('sfxVolume');
+
+    if (savedMusicVolume !== null) {
+        musicVolumeSlider.value = savedMusicVolume;
+        updateMusicVolume(parseInt(savedMusicVolume));
+    } else {
+        musicVolumeSlider.value = 35;
+        updateMusicVolume(35); // Default 35%
+    }
+
+    if (savedSfxVolume !== null) {
+        sfxVolumeSlider.value = savedSfxVolume;
+        updateSfxVolume(parseInt(savedSfxVolume));
+    } else {
+        sfxVolumeSlider.value = 50;
+        updateSfxVolume(50); // Default 50%
+    }
+}
+
+// Aggiorna il volume della musica
+function updateMusicVolume(value) {
+    const numValue = parseInt(value);
+    if (music) {
+        const volume = numValue / 100;
+        music.volume = volume;
+    }
+    musicVolumeValue.textContent = numValue + '%';
+    musicVolumeSlider.style.setProperty('--volume-percent', numValue + '%');
+}
+
+// Aggiorna il volume degli effetti sonori
+function updateSfxVolume(value) {
+    const numValue = parseInt(value);
+    // Qui puoi aggiungere la logica per controllare il volume degli effetti sonori
+    // Per ora salviamo solo il valore
+    sfxVolumeValue.textContent = numValue + '%';
+    sfxVolumeSlider.style.setProperty('--volume-percent', numValue + '%');
+}
+
+// Event listeners per i controlli di volume
+musicVolumeSlider.addEventListener('input', (e) => {
+    const value = parseInt(e.target.value);
+    updateMusicVolume(value);
+});
+
+sfxVolumeSlider.addEventListener('input', (e) => {
+    const value = parseInt(e.target.value);
+    updateSfxVolume(value);
+});
+
+// Carica le impostazioni all'avvio
+loadSettings();
+
+// Azioni dei bottoni SETTINGS
+document.getElementById('settings-action-btn').addEventListener('click', () => {
+    // Salva le impostazioni nel localStorage
+    localStorage.setItem('musicVolume', musicVolumeSlider.value);
+    localStorage.setItem('sfxVolume', sfxVolumeSlider.value);
+    alert("Settings saved!");
+    // closeSettingsBanner();
+});
+
+document.getElementById('reset-settings-btn').addEventListener('click', () => {
+    if (confirm("Are you sure you want to reset all settings?")) {
+        // Reset ai valori di default
+        musicVolumeSlider.value = 35;
+        sfxVolumeSlider.value = 50;
+        updateMusicVolume(35);
+        updateSfxVolume(50);
+        localStorage.removeItem('musicVolume');
+        localStorage.removeItem('sfxVolume');
+        alert("Settings reset to default!");
+        // closeSettingsBanner();
+    }
+});
+
+// COIN BANNER
+function openCoinBanner() {
+    const overlay = document.getElementById("coin-overlay");
+    const banner = document.getElementById("coin-banner");
+    if (overlay) overlay.classList.remove("hidden");
+    if (banner) banner.classList.remove("hidden");
+}
+
+function closeCoinBanner() {
+    const overlay = document.getElementById("coin-overlay");
+    const banner = document.getElementById("coin-banner");
+    if (overlay) overlay.classList.add("hidden");
+    if (banner) banner.classList.add("hidden");
+}
+
+// Apri il banner quando si clicca sulla coin
+document.getElementById('coin').addEventListener('click', () => {
+    openCoinBanner();
+});
+
+// Chiudi il banner
+document.getElementById('close-coin-btn').addEventListener('click', () => {
+    closeCoinBanner();
+});
+
+// Chiudi anche cliccando sull'overlay
+document.getElementById('coin-overlay').addEventListener('click', (e) => {
+    if (e.target.id === 'coin-overlay') {
+        closeCoinBanner();
+    }
+});
+
+// Azioni dei gold packs nel coin banner
+const coinPackMessages = {
+    'coin-pack-1': "You've bought a Pile of Gold Coins!",
+    'coin-pack-2': "You've bought a Pouch Full of Gold Coins!",
+    'coin-pack-3': "You've bought a Small Chest Full of Gold Coins!",
+    'coin-pack-4': "You've bought a Medium Chest Full of Gold Coins!",
+    'coin-pack-5': "You've bought a Large Chest Full of Gold Coins!",
+    'coin-pack-6': "You've bought a Supreme Chest Full of Gold Coins!"
+};
+
+for (let i = 1; i <= 6; i++) {
+    const packId = `coin-pack-${i}`;
+    const packElement = document.getElementById(packId);
+    if (packElement) {
+        packElement.addEventListener('click', () => {
+            // Qui puoi aggiungere la logica per l'acquisto
+            alert(coinPackMessages[packId]);
+            // closeCoinBanner(); // Opzionale: chiudi il banner dopo l'acquisto
+        });
+    }
+}

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mana-Shield Shop</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="ShopPage.css">
+</head>
+
+<body>
+    <div id="custom-alert" class="alert-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="alert-text">
+        <div class="alert-box">
+            <p id="alert-text"></p>
+            <button id="close-alert-btn" type="button">GREAT!</button>
+        </div>
+    </div>
+    <header>
+        <div id="player-profile">
+            <img src="assets/frame-images/mana-shield-frame-001.png" id="player-avatar-slot" class="frame"
+                class="box-scroll-content selectable-avatar-image">
+            <div id="player-info">
+                <h1 id="player-username">Username</h1>
+                <h3 id="player-league">League: Wood</h3>
+                <h3 id="player-ranking">Rank: #000,000</h3>
+            </div>
+        </div>
+        <img id="donate-btn" src="assets/mana-shield-donation-button.png">
+        <div id="shop-logo-container">
+            <img src="assets/mana-shield-shop-logo.png" id="shop-logo">
+        </div>
+        <label id="coin-num"><img id="coin" src="assets/mana-shield-coin.png">000,000,000</label>
+        <img src="assets/mana-shield-settings-logo.png" id="settings-btn" href="#settings">
+    </header>
+    <div id="shop-nav-bar-container">
+        <img src="assets/mana-shield-shop-gold-packs.png" id="gold-packs" class="shop-nav-bar">
+        <img src="assets/mana-shield-shop-avatars.png" id="avatars" class="shop-nav-bar">
+        <img src="assets/mana-shield-shop-frames.png" id="frames" class="shop-nav-bar">
+        <img src="assets/mana-shield-shop-sleeves.png" id="sleeves" class="shop-nav-bar">
+        <img src="assets/mana-shield-shop-decks.png" id="decks" class="shop-nav-bar">
+        <img src="assets/mana-shield-shop-singles.png" id="singles" class="shop-nav-bar">
+    </div>
+    <div class="box-scroll-container-1">
+        <img src="assets/avatar-images/mana-shield-avatar-001.jpg" class="avatar selectable-avatar-image"
+            data-unlocked="true" data-avatar-id="1">
+        <img src="assets/avatar-images/mana-shield-avatar-002.jpg" class="avatar selectable-avatar-image"
+            data-unlocked="true" data-avatar-id="2">
+        <img src="assets/avatar-images/mana-shield-avatar-003.jpg" class="avatar selectable-avatar-image locked"
+            data-unlocked="false" data-avatar-id="3">
+        <img src="assets/avatar-images/mana-shield-avatar-004.jpg" class="avatar selectable-avatar-image locked"
+            data-unlocked="false" data-avatar-id="4">
+        <img src="assets/avatar-images/mana-shield-avatar-005.jpg" class="avatar selectable-avatar-image locked"
+            data-unlocked="false" data-avatar-id="5">
+        <img src="assets/avatar-images/mana-shield-avatar-006.jpg" class="avatar selectable-avatar-image locked"
+            data-unlocked="false" data-avatar-id="6">
+        <img src="assets/avatar-images/mana-shield-avatar-007.jpg" class="avatar selectable-avatar-image locked"
+            data-unlocked="false" data-avatar-id="7">
+        <img src="assets/avatar-images/mana-shield-avatar-008.jpg" class="avatar selectable-avatar-image locked"
+            data-unlocked="false" data-avatar-id="8">
+        <img src="assets/avatar-images/mana-shield-avatar-009.jpg" class="avatar selectable-avatar-image locked"
+            data-unlocked="false" data-avatar-id="9">
+        <img src="assets/avatar-images/mana-shield-avatar-010.jpg" class="avatar selectable-avatar-image locked"
+            data-unlocked="false" data-avatar-id="10">
+        <img src="assets/avatar-images/mana-shield-avatar-011.jpg" class="avatar selectable-avatar-image locked"
+            data-unlocked="false" data-avatar-id="11">
+        <img src="assets/avatar-images/mana-shield-avatar-012.jpg" class="avatar selectable-avatar-image locked"
+            data-unlocked="false" data-avatar-id="12">
+        <img src="assets/avatar-images/mana-shield-avatar-013.jpg" class="avatar selectable-avatar-image locked"
+            data-unlocked="false" data-avatar-id="13">
+        <img src="assets/avatar-images/mana-shield-avatar-014.jpg" class="avatar selectable-avatar-image locked"
+            data-unlocked="false" data-avatar-id="14">
+        <img src="assets/avatar-images/mana-shield-avatar-015.jpg" class="avatar selectable-avatar-image locked"
+            data-unlocked="false" data-avatar-id="15">
+        <img src="assets/avatar-images/mana-shield-avatar-016.jpg" class="avatar selectable-avatar-image locked"
+            data-unlocked="false" data-avatar-id="16">
+        <img src="assets/avatar-images/mana-shield-avatar-017.jpg" class="avatar selectable-avatar-image locked"
+            data-unlocked="false" data-avatar-id="17">
+        <img src="assets/avatar-images/mana-shield-avatar-018.jpg" class="avatar selectable-avatar-image locked"
+            data-unlocked="false" data-avatar-id="18">
+        <img src="assets/avatar-images/mana-shield-avatar-019.jpg" class="avatar selectable-avatar-image locked"
+            data-unlocked="false" data-avatar-id="19">
+        <img src="assets/avatar-images/mana-shield-avatar-020.jpg" class="avatar selectable-avatar-image locked"
+            data-unlocked="false" data-avatar-id="20">
+        <img src="assets/avatar-images/mana-shield-avatar-021.jpg" class="avatar selectable-avatar-image locked"
+            data-unlocked="false" data-avatar-id="21">
+        <img src="assets/avatar-images/mana-shield-avatar-022.jpg" class="avatar selectable-avatar-image locked"
+            data-unlocked="false" data-avatar-id="22">
+        <img src="assets/avatar-images/mana-shield-avatar-023.jpg" class="avatar selectable-avatar-image locked"
+            data-unlocked="false" data-avatar-id="23">
+        <img src="assets/avatar-images/mana-shield-avatar-024.jpg" class="avatar selectable-avatar-image locked"
+            data-unlocked="false" data-avatar-id="24">
+        <img src="assets/avatar-images/mana-shield-avatar-025.jpg" class="avatar selectable-avatar-image locked"
+            data-unlocked="false" data-avatar-id="25">
+        <img src="assets/avatar-images/mana-shield-avatar-026.jpg" class="avatar selectable-avatar-image locked"
+            data-unlocked="false" data-avatar-id="26">
+        <img src="assets/avatar-images/mana-shield-avatar-027.jpg" class="avatar selectable-avatar-image locked"
+            data-unlocked="false" data-avatar-id="27">
+        <img src="assets/avatar-images/mana-shield-avatar-028.jpg" class="avatar selectable-avatar-image locked"
+            data-unlocked="false" data-avatar-id="28">
+        <img src="assets/avatar-images/mana-shield-avatar-029.jpg" class="avatar selectable-avatar-image locked"
+            data-unlocked="false" data-avatar-id="29">
+        <img src="assets/avatar-images/mana-shield-avatar-030.jpg" class="avatar selectable-avatar-image locked"
+            data-unlocked="false" data-avatar-id="30">
+        <img src="assets/avatar-images/mana-shield-avatar-031.jpg" class="avatar selectable-avatar-image locked"
+            data-unlocked="false" data-avatar-id="31">
+        <img src="assets/avatar-images/mana-shield-avatar-032.jpg" class="avatar selectable-avatar-image locked"
+            data-unlocked="false" data-avatar-id="32">
+        <img src="assets/avatar-images/mana-shield-avatar-033.jpg" class="avatar selectable-avatar-image locked"
+            data-unlocked="false" data-avatar-id="33">
+        <img src="assets/avatar-images/mana-shield-avatar-034.jpg" class="avatar selectable-avatar-image locked"
+            data-unlocked="false" data-avatar-id="34">
+        <img src="assets/avatar-images/mana-shield-avatar-035.jpg" class="avatar selectable-avatar-image locked"
+            data-unlocked="false" data-avatar-id="35">
+        <img src="assets/avatar-images/mana-shield-avatar-036.jpg" class="avatar selectable-avatar-image locked"
+            data-unlocked="false" data-avatar-id="36">
+        <img src="assets/avatar-images/mana-shield-avatar-037.jpg" class="avatar selectable-avatar-image locked"
+            data-unlocked="false" data-avatar-id="37">
+        <img src="assets/avatar-images/mana-shield-avatar-038.jpg" class="avatar selectable-avatar-image locked"
+            data-unlocked="false" data-avatar-id="38">
+        <img src="assets/avatar-images/mana-shield-avatar-039.jpg" class="avatar selectable-avatar-image locked"
+            data-unlocked="false" data-avatar-id="39">
+        <img src="assets/avatar-images/mana-shield-avatar-040.jpg" class="avatar selectable-avatar-image locked"
+            data-unlocked="false" data-avatar-id="40">
+        <img src="assets/avatar-images/mana-shield-avatar-041.jpg" class="avatar selectable-avatar-image locked"
+            data-unlocked="false" data-avatar-id="41">
+        <img src="assets/avatar-images/mana-shield-avatar-042.jpg" class="avatar selectable-avatar-image locked"
+            data-unlocked="false" data-avatar-id="42">
+        <img src="assets/avatar-images/mana-shield-avatar-043.jpg" class="avatar selectable-avatar-image locked"
+            data-unlocked="false" data-avatar-id="43">
+        <img src="assets/avatar-images/mana-shield-avatar-044.jpg" class="avatar selectable-avatar-image locked"
+            data-unlocked="false" data-avatar-id="44">
+        <img src="assets/avatar-images/mana-shield-avatar-045.jpg" class="avatar selectable-avatar-image locked"
+            data-unlocked="false" data-avatar-id="45">
+        <img src="assets/avatar-images/mana-shield-avatar-046.jpg" class="avatar selectable-avatar-image locked"
+            data-unlocked="false" data-avatar-id="46">
+        <img src="assets/avatar-images/mana-shield-avatar-047.jpg" class="avatar selectable-avatar-image locked"
+            data-unlocked="false" data-avatar-id="47">
+        <img src="assets/avatar-images/mana-shield-avatar-048.jpg" class="avatar selectable-avatar-image locked"
+            data-unlocked="false" data-avatar-id="48">
+        <img src="assets/avatar-images/mana-shield-avatar-049.jpg" class="avatar selectable-avatar-image locked"
+            data-unlocked="false" data-avatar-id="49">
+        <img src="assets/avatar-images/mana-shield-avatar-050.jpg" class="avatar selectable-avatar-image locked"
+            data-unlocked="false" data-avatar-id="50">
+        <img src="assets/avatar-images/mana-shield-avatar-051.jpg" class="avatar selectable-avatar-image locked"
+            data-unlocked="false" data-avatar-id="51">
+        <img src="assets/avatar-images/mana-shield-avatar-052.jpg" class="avatar selectable-avatar-image locked"
+            data-unlocked="false" data-avatar-id="52">
+    </div>
+    <div id="donate-overlay" class="donate-overlay hidden"></div>
+    <div id="donate-banner" class="donate-banner hidden">
+        <div class="donate-content">
+            <p id="donate-text">Help us grow! <br>
+                Feel free to send us some hints! <br>
+                Suggestions to improve the game <br>
+                and add new features are always welcome!</p>
+            <div class="donate-buttons">
+                <button id="donate-action-btn" type="button" class="donate-btn-primary">DONATE</button>
+                <button id="email-us-btn" type="button" class="donate-btn-secondary">EMAIL-US</button>
+            </div>
+            <button id="close-donate-btn" type="button" class="donate-btn-close">CLOSE</button>
+        </div>
+    </div>
+    <div id="settings-overlay" class="settings-overlay hidden"></div>
+    <div id="settings-banner" class="settings-banner hidden">
+        <div class="settings-content">
+            <p id="settings-text">Game Settings<br></p>
+            <div class="volume-controls">
+                <div class="volume-control-item">
+                    <label for="music-volume" class="volume-label">Music Volume</label>
+                    <div class="volume-slider-container">
+                        <input type="range" id="music-volume" min="0" max="100" value="35" class="volume-slider">
+                        <span id="music-volume-value" class="volume-value">35%</span>
+                    </div>
+                </div>
+                <div class="volume-control-item">
+                    <label for="sfx-volume" class="volume-label">Sound Effects</label>
+                    <div class="volume-slider-container">
+                        <input type="range" id="sfx-volume" min="0" max="100" value="50" class="volume-slider">
+                        <span id="sfx-volume-value" class="volume-value">50%</span>
+                    </div>
+                </div>
+            </div>
+            <div class="settings-buttons">
+                <button id="settings-action-btn" type="button" class="settings-btn-primary">SAVE</button>
+                <button id="reset-settings-btn" type="button" class="settings-btn-secondary">RESET</button>
+            </div>
+            <button id="close-settings-btn" type="button" class="settings-btn-close">CLOSE</button>
+        </div>
+    </div>
+    <div id="coin-overlay" class="coin-overlay hidden"></div>
+    <div id="coin-banner" class="coin-banner hidden">
+        <div class="coin-content">
+            <p id="coin-banner-text">Choose your pack and purchase coins!</p>
+            <div class="coin-packs-grid">
+                <div class="coin-pack-item">
+                    <img src="assets/mana-shield-pile-of-coins.png" class="coin-pack-title">
+                    <img src="assets/mana-shield-gold-pack-1.jpg" id="coin-pack-1" class="coin-pack-image">
+                </div>
+                <div class="coin-pack-item">
+                    <img src="assets/mana-shield-pouch-of-coins.png" class="coin-pack-title">
+                    <img src="assets/mana-shield-gold-pack-2.jpg" id="coin-pack-2" class="coin-pack-image">
+                </div>
+                <div class="coin-pack-item">
+                    <img src="assets/mana-shield-small-chest-of-coins.png" class="coin-pack-title">
+                    <img src="assets/mana-shield-gold-pack-3.jpg" id="coin-pack-3" class="coin-pack-image">
+                </div>
+                <div class="coin-pack-item">
+                    <img src="assets/mana-shield-medium-chest-of-coins.png" class="coin-pack-title">
+                    <img src="assets/mana-shield-gold-pack-4.jpg" id="coin-pack-4" class="coin-pack-image">
+                </div>
+                <div class="coin-pack-item">
+                    <img src="assets/mana-shield-large-chest-of-coins.png" class="coin-pack-title">
+                    <img src="assets/mana-shield-gold-pack-5.jpg" id="coin-pack-5" class="coin-pack-image">
+                </div>
+                <div class="coin-pack-item">
+                    <img src="assets/mana-shield-supreme-chest-of-coins.png" class="coin-pack-title">
+                    <img src="assets/mana-shield-gold-pack-6.jpg" id="coin-pack-6" class="coin-pack-image">
+                </div>
+            </div>
+            <button id="close-coin-btn" type="button" class="coin-btn-close">CLOSE</button>
+        </div>
+    </div>
+    <footer>
+        <img src="assets/mana-shield-shop-back-to-menu-button.png" id="shop-back-to-menu-btn">
+    </footer>
+    <audio id="bg-music" src="assets/audio/mana-shield-soundtrack.mpeg" loop></audio>
+    <script src="ShopPage.js"></script>
+</body>
+
+</html>
