@@ -865,8 +865,8 @@ header {
 }
 
 /* Stile base dell'immagine */
-.selectable-deck-image {
-    width: 200px;
+.selectable-avatar-image {
+    height: 200px;
     border-radius: 10px;
     cursor: pointer;
     transition: all 0.3s ease;
