@@ -6,6 +6,17 @@ if (!faction || !deckList) {
     console.error('Elementi DOM mancanti: factionselector o deck-list');
 }
 
+// Previeni submit di form solo se non è intenzionale
+document.addEventListener('submit', (e) => {
+    // Previeni submit solo se proviene da un form non gestito esplicitamente
+    const form = e.target;
+    if (form && !form.hasAttribute('data-allowed-submit')) {
+        e.preventDefault();
+        e.stopPropagation();
+        return false;
+    }
+}, { capture: true });
+
 async function addCardToDeck(card) {
     const factionElement = document.getElementById('factionselector');
     if (!factionElement) {
@@ -16,11 +27,17 @@ async function addCardToDeck(card) {
     const currentFaction = factionElement.value;
     
     try {
-        await fetch(`http://localhost:3000/decks`, {
+        const response = await fetch(`http://localhost:3000/decks`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ card, faction: currentFaction })
         });
+        
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        
+        // Aggiorna il deck senza ricaricare la pagina
         showDecks(currentFaction);
     } catch (error) {
         console.error('Error adding card to deck:', error);
@@ -80,13 +97,17 @@ const showCards = async () => {
             cardContent.appendChild(cardAttributes);
             
             // Aggiungi event listener dopo aver costruito il DOM
+            // Usa capture phase per intercettare l'evento prima che si propaghi
             cardContent.addEventListener('click', (e) => {
                 e.preventDefault();
                 e.stopPropagation();
                 e.stopImmediatePropagation();
+                
+                // Chiama la funzione
                 addCardToDeck(card);
+                
                 return false;
-            });
+            }, { capture: true, passive: false });
             
             cardElement.appendChild(cardContent);
             cardsContainer.appendChild(cardElement);
@@ -160,13 +181,17 @@ function displayDeckCards(deckCards, factionValue) {
         cardContent.appendChild(cardAttributes);
         
         // Aggiungi event listener dopo aver costruito il DOM
+        // Usa capture phase per intercettare l'evento prima che si propaghi
         cardContent.addEventListener('click', (e) => {
             e.preventDefault();
             e.stopPropagation();
             e.stopImmediatePropagation();
+            
+            // Chiama la funzione
             addCardToDeck(card);
+            
             return false;
-        });
+        }, { capture: true, passive: false });
         
         cardElement.appendChild(cardContent);
         deckList.appendChild(cardElement);
