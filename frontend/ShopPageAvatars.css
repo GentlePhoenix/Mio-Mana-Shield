@@ -676,7 +676,7 @@ header {
     overflow-y: hidden;
     width: 70vw;
     max-width: 1200px;
-    height: 22vh;
+    height: 30vh;
     margin: 4vh auto 0;
     border: 2vh transparent black;
     padding: 3vh;
@@ -685,6 +685,7 @@ header {
     scrollbar-width: thin;
     scrollbar-color: gold rgba(0, 0, 0, 0.3);
     gap: 3vh;
+    margin-bottom: 5vh;
 }
 
 .box-scroll-container-1>.avatar,
@@ -717,7 +718,7 @@ header {
 }
 
 .avatar {
-    height: 1vh;
+    height: 10vh;
     width: auto;
     border-radius: 10%;
     filter: brightness(1.1);
@@ -866,7 +867,7 @@ header {
 
 /* Stile base dell'immagine */
 .selectable-avatar-image {
-    height: 200px;
+    height: 25vh;
     border-radius: 10px;
     cursor: pointer;
     transition: all 0.3s ease;
@@ -876,8 +877,6 @@ header {
 
 /* Effetto quando l'immagine ha la classe .selected */
 .selected {
-    border-color: cyan;
-    box-shadow: 0 0 20px cyan;
     transform: scale(1.05);
     filter: brightness(1.2);
 }
@@ -891,8 +890,6 @@ footer {
     display: flex;
     justify-content: center;
     align-items: center;
-    margin-top: 12vh;
-    padding: 20px 0;
     margin-left: 1.5vh;
     /* Sfuma dal trasparente in basso al nero 40% in alto */
     background: linear-gradient(to top,
@@ -903,6 +900,7 @@ footer {
 #shop-back-to-menu-btn {
     height: 14vh;
     filter: brightness(1.2);
+    margin-bottom: 2vh;
 }
 
 #shop-back-to-menu-btn:hover {
