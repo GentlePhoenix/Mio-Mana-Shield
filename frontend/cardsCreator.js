@@ -19,17 +19,25 @@ document.getElementById("cardForm").addEventListener("submit", async e => {
             type: form.type.value,
             effect: form.effect.value,
             image: form.image.value
-        }
-
+        };
     }
 
-    await fetch("http://localhost:3000/cards", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(card)
-    });
+    try {
+        const response = await fetch("http://localhost:3000/cards", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(card)
+        });
 
-    alert("Carta salvata!");
+        if (!response.ok) {
+            throw new Error(`Errore: ${response.status} ${response.statusText}`);
+        }
+
+        alert("Carta salvata!");
+        form.reset();
+    } catch (error) {
+        alert(`Errore nel salvataggio: ${error.message}`);
+    }
 });
 
 let valuePower = document.getElementById("power");
