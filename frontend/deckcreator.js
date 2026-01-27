@@ -67,6 +67,7 @@ function displayDeckCards(deckCards) {
                 <div class='cardAttributes'>
                 <p >${card.power}</p>
                 <p >${card.life}</p>
+                <p>Quantity: ${card.quantity}</p>
                 </div>
             </div>
             `;

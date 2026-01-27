@@ -8,7 +8,7 @@ app.use(express.json());
 
 app.post("/cards", (req, res) => {
     const card = req.body;
-    const filePath = `./data/cards/db.json`;
+    const filePath = `./data/db.json`;
 
     const db = JSON.parse(fs.readFileSync(filePath, "utf-8"));
     db.cards.push(card);
@@ -17,7 +17,7 @@ app.post("/cards", (req, res) => {
     res.json({ success: true });
 });
 app.get("/cards", (req, res) => {
-        const filePath = `./data/cards/db.json`;
+        const filePath = `./data/db.json`;
         const db = JSON.parse(fs.readFileSync(filePath, "utf-8"));
         const allCards = db.cards;
         res.json(allCards);
@@ -29,15 +29,15 @@ app.post("/decks", (req, res) => {
         if (!faction) {
             return res.status(400).json({ error: "Faction is required" });
         }
-        const filePath = `./data/decks/db.json`;
+        const filePath = `./data/db.json`;
 
         const db = JSON.parse(fs.readFileSync(filePath, "utf-8"));
-        if (db.decks.find(entry => entry.deckId === faction && entry.cardId === card.id)) {
-            db.decks.find(entry => entry.deckId === faction && entry.cardId === card.id).quantity += 1;
+        if (db.deckCards.find(entry => entry.deckId === faction && entry.cardId === card.id)) {
+            db.deckCards.find(entry => entry.deckId === faction && entry.cardId === card.id).quantity += 1;
             fs.writeFileSync(filePath, JSON.stringify(db, null, 2));
             return res.json({ success: true });
         }else{
-            db.decks.push({ deckId: faction, cardId: card.id, quantity: 1 });
+            db.deckCards.push({ deckId: faction, cardId: card.id, quantity: 1 });
             fs.writeFileSync(filePath, JSON.stringify(db, null, 2));
             res.json({ success: true });
         }
@@ -56,14 +56,11 @@ app.get("/decks/:faction", (req, res) => {
         const filePath = `./data/db.json`;
         
         const db = JSON.parse(fs.readFileSync(filePath, "utf-8"));
-        const factionDecks = db.decks.filter(entry => entry.deckId === faction);
-        const idCardsToFetch = factionDecks.map(entry => { return { cardId: entry.cardId, quantity: entry.quantity }; });
-        const cardsToFetch = idCardsToFetch.map(idCard => {
-            return db.cards.find(card => card.id === idCard.cardId);
-        });
-
-
-        res.json({ cards: cardsToFetch });
+        const deckCards = db.deckCards.filter(entry => entry.deckId === faction).map(entry => {
+                const cardDetails = db.cards.find(card => card.id === entry.cardId);
+                return { ...cardDetails, quantity: entry.quantity };
+            });
+        res.json(deckCards);
     } catch (error) {
         console.error("Error reading deck:", error);
         res.status(500).json({ error: "Internal server error" });
