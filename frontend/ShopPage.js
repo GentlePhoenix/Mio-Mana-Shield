@@ -1,3 +1,27 @@
+document.getElementById('gold-packs').addEventListener('click', () => {
+    window.location.href = "ShopPage.html";
+});
+
+document.getElementById('avatars').addEventListener('click', () => {
+    window.location.href = "ShopPageAvatars.html";
+});
+
+document.getElementById('frames').addEventListener('click', () => {
+    window.location.href = "ShopPageFrames.html";
+});
+
+document.getElementById('sleeves').addEventListener('click', () => {
+    window.location.href = "ShopPageSleeves.html";
+});
+
+document.getElementById('decks').addEventListener('click', () => {
+    window.location.href = "ShopPageDecks.html";
+});
+
+document.getElementById('singles').addEventListener('click', () => {
+    window.location.href = "ShopPageSingles.html";
+});
+
 document.getElementById('shop-back-to-menu-btn').addEventListener('click', () => {
     window.location.href = "MainPage.html";
 });
@@ -157,11 +181,11 @@ const music = document.getElementById("bg-music");
 
 function startOrContinueMusic() {
     if (!music) return;
-    
+
     // Usa il volume salvato o il default
     const savedVolume = localStorage.getItem('musicVolume');
     music.volume = savedVolume !== null ? savedVolume / 100 : 0.35;
-    
+
     // Riprendi dal tempo salvato se esiste, altrimenti inizia da capo
     const savedTime = sessionStorage.getItem('musicCurrentTime');
     if (savedTime !== null) {
@@ -169,7 +193,7 @@ function startOrContinueMusic() {
     } else {
         music.currentTime = 0;
     }
-    
+
     const playPromise = music.play();
     // Gestione autoplay bloccato
     if (playPromise && typeof playPromise.catch === "function") {
@@ -197,7 +221,7 @@ document.addEventListener("visibilitychange", () => {
         if (savedTime !== null) {
             music.currentTime = parseFloat(savedTime);
         }
-        music.play().catch(() => {});
+        music.play().catch(() => { });
     }
 });
 
