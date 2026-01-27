@@ -48,31 +48,6 @@ function setActiveShopTab(id) {
 // sezione di default quando siamo sulla ShopPageFrames: "frames"
 setActiveShopTab('frames');
 
-document.getElementById('gold-pack-1').addEventListener('click', () => {
-
-    showAlert("You've bought a Pile of Gold Coins !");
-});
-
-document.getElementById('gold-pack-2').addEventListener('click', () => {
-    showAlert("You've bought a Pouch Full of Gold Coins !");
-});
-
-document.getElementById('gold-pack-3').addEventListener('click', () => {
-    showAlert("You've bought a Small Chest Full of Gold Coins !");
-});
-
-document.getElementById('gold-pack-4').addEventListener('click', () => {
-    showAlert("You've bought a Medium Chest Full of Gold Coins !");
-});
-
-document.getElementById('gold-pack-5').addEventListener('click', () => {
-    showAlert("You've bought a Large Chest Full of Gold Coins !");
-});
-
-document.getElementById('gold-pack-6').addEventListener('click', () => {
-    showAlert("You've bought a Supreme Chest Full of Gold Coins !");
-});
-
 // DONATE BANNER
 function openDonateBanner() {
     const overlay = document.getElementById("donate-overlay");
@@ -439,7 +414,7 @@ function addLockOverlays() {
             // Controlla se la frame è già dentro un wrapper
             let wrapper = frame.parentElement;
             const needsWrapper = !wrapper || !wrapper.classList.contains('frame-wrapper');
-            
+
             if (needsWrapper) {
                 // Crea un wrapper div per la frame
                 wrapper = document.createElement('div');
@@ -459,7 +434,7 @@ function addLockOverlays() {
                 lockOverlay = document.createElement('div');
                 lockOverlay.className = 'lock-overlay';
                 lockOverlay.setAttribute('aria-hidden', 'true');
-                
+
                 // SVG lucchetto dorato
                 const lockSVG = `
                     <svg width="60" height="60" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -472,9 +447,9 @@ function addLockOverlays() {
                     </svg>
                 `;
                 lockOverlay.innerHTML = lockSVG;
-                
+
                 wrapper.appendChild(lockOverlay);
-                
+
                 console.log('Lock overlay aggiunto:', {
                     frame: frame,
                     wrapper: wrapper,
@@ -527,14 +502,14 @@ function setupFrameSelection() {
     });
 
     // Seleziona sempre la prima frame sbloccata di default
-    const firstUnlockedFrame = Array.from(frames).find(frame => 
+    const firstUnlockedFrame = Array.from(frames).find(frame =>
         frame.getAttribute('data-unlocked') === 'true'
     );
-    
+
     if (firstUnlockedFrame) {
         firstUnlockedFrame.classList.add('selected');
         selectedFrame = firstUnlockedFrame;
-        
+
         // Aggiorna anche l'immagine nel player profile
         const playerAvatarSlot = document.getElementById('player-avatar-slot');
         if (playerAvatarSlot) {
@@ -552,7 +527,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // Poi configura la selezione
         setupFrameSelection();
     }, 200);
-    
+
     // Riprova anche dopo che le immagini sono caricate
     window.addEventListener('load', () => {
         setTimeout(() => {
