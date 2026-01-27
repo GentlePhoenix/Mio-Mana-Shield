@@ -430,23 +430,13 @@ function addLockOverlays() {
             // Controlla se il lucchetto esiste già
             let lockOverlay = wrapper.querySelector('.lock-overlay');
             if (!lockOverlay) {
-                // Crea un SVG lucchetto invece dell'emoji
-                lockOverlay = document.createElement('div');
-                lockOverlay.className = 'lock-overlay';
-                lockOverlay.setAttribute('aria-hidden', 'true');
 
-                // SVG lucchetto dorato
-                const lockSVG = `
-                    <svg width="60" height="60" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M6 10V8C6 5.79086 7.79086 4 10 4H14C16.2091 4 18 5.79086 18 8V10M6 10H4C3.44772 10 3 10.4477 3 11V19C3 19.5523 3.44772 20 4 20H20C20.5523 20 21 19.5523 21 19V11C21 10.4477 20.5523 10 20 10H18M6 10H18" 
-                              stroke="gold" 
-                              stroke-width="2" 
-                              stroke-linecap="round" 
-                              stroke-linejoin="round"
-                              filter="drop-shadow(0 0 4px rgba(255, 215, 0, 0.8)) drop-shadow(0 0 8px rgba(255, 215, 0, 0.6))"/>
-                    </svg>
-                `;
-                lockOverlay.innerHTML = lockSVG;
+                const lockOverlay = document.createElement('span');
+                lockOverlay.className = 'lock-overlay';
+                lockOverlay.textContent = '🔒';
+                lockOverlay.style.display = 'block';
+                lockOverlay.style.visibility = 'visible';
+                wrapper.appendChild(lockOverlay);
 
                 wrapper.appendChild(lockOverlay);
 
