@@ -736,31 +736,7 @@ header {
     display: block;
 }
 
-/* Lucchetto dorato CSS-only per le frame bloccate (indipendente dal JS) */
-.box-scroll-container-2 .frame.locked {
-    position: relative;
-}
-
-.box-scroll-container-2 .frame.locked::after {
-    content: '🔒';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    font-size: 6vh;
-    line-height: 1;
-    color: gold;
-    text-shadow:
-        0 0 10px rgba(255, 215, 0, 1),
-        0 0 20px rgba(255, 215, 0, 0.8),
-        0 0 30px rgba(255, 215, 0, 0.6),
-        2px 2px 8px rgba(0, 0, 0, 1),
-        -2px -2px 8px rgba(0, 0, 0, 1),
-        2px -2px 8px rgba(0, 0, 0, 1),
-        -2px 2px 8px rgba(0, 0, 0, 1);
-    pointer-events: none;
-    z-index: 1000;
-}
+/* Lucchetto dorato - le immagini non supportano ::after, quindi usiamo il wrapper */
 
 .frame:hover:not(.locked) {
     transform: scale(1.05);
@@ -784,8 +760,8 @@ header {
     justify-content: center;
     flex-shrink: 0;
     vertical-align: middle;
-    height: 20vh;
-    line-height: 20vh;
+    height: 25vh;
+    line-height: 25vh;
 }
 
 /* Assicura che le immagini dentro i wrapper siano allineate */
@@ -909,14 +885,14 @@ header {
 
 /* Effetto quando l'immagine ha la classe .selected */
 .selected {
-    border-color: cyan;
-    box-shadow: 0 0 20px cyan;
     transform: scale(1.05);
     filter: brightness(1.2);
 }
 
 .frame.selected {
     border-width: 4px;
+    border-color: cyan;
+    box-shadow: 0 0 20px cyan, 0 0 30px rgba(0, 255, 255, 0.6);
 }
 
 /* FOOTER */

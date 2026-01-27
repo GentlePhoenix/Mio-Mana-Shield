@@ -421,30 +421,39 @@ function unlockFrame(frameElement) {
 // Aggiungi lucchetti agli elementi bloccati
 function addLockOverlays() {
     // Seleziona tutti i frame prima di wrapparli
-    const allFrames = document.querySelectorAll('.frame:not(#player-avatar-slot)');
+    const allFrames = document.querySelectorAll('.box-scroll-container-2 .frame:not(#player-avatar-slot)');
 
     // Aggiungi lucchetti alle frame bloccate
     allFrames.forEach(frame => {
         if (frame.classList.contains('locked')) {
-            // Crea un wrapper div per la frame
-            const wrapper = document.createElement('div');
-            wrapper.className = 'frame-wrapper';
+            // Controlla se la frame è già dentro un wrapper
+            let wrapper = frame.parentElement;
+            if (!wrapper || !wrapper.classList.contains('frame-wrapper')) {
+                // Crea un wrapper div per la frame
+                wrapper = document.createElement('div');
+                wrapper.className = 'frame-wrapper';
 
-            // Inserisci il wrapper prima della frame
-            frame.parentNode.insertBefore(wrapper, frame);
+                // Inserisci il wrapper prima della frame
+                frame.parentNode.insertBefore(wrapper, frame);
 
-            // Sposta la frame dentro il wrapper
-            wrapper.appendChild(frame);
+                // Sposta la frame dentro il wrapper
+                wrapper.appendChild(frame);
+            }
 
-            // Aggiungi il lucchetto al wrapper
-            const lockOverlay = document.createElement('span');
-            lockOverlay.className = 'lock-overlay';
-            lockOverlay.textContent = '🔒';
-            lockOverlay.style.display = 'block';
-            lockOverlay.style.visibility = 'visible';
-            wrapper.appendChild(lockOverlay);
+            // Controlla se il lucchetto esiste già
+            let lockOverlay = wrapper.querySelector('.lock-overlay');
+            if (!lockOverlay) {
+                // Aggiungi il lucchetto al wrapper
+                lockOverlay = document.createElement('span');
+                lockOverlay.className = 'lock-overlay';
+                lockOverlay.textContent = '🔒';
+                lockOverlay.style.display = 'block';
+                lockOverlay.style.visibility = 'visible';
+                lockOverlay.style.opacity = '1';
+                wrapper.appendChild(lockOverlay);
+            }
 
-            console.log('Lock overlay aggiunto a frame:', frame);
+            console.log('Lock overlay aggiunto a frame:', frame, 'Wrapper:', wrapper);
         }
     });
 }
@@ -486,19 +495,31 @@ function setupFrameSelection() {
         });
     });
 
-    // Seleziona la prima frame di default
-    if (frames.length > 0 && frames[0].getAttribute('data-unlocked') === 'true') {
+    // Seleziona sempre la prima frame di default (anche se locked)
+    if (frames.length > 0) {
         frames[0].classList.add('selected');
         selectedFrame = frames[0];
+        
+        // Aggiorna anche l'immagine nel player profile se è sbloccata
+        const isUnlocked = frames[0].getAttribute('data-unlocked') === 'true';
+        if (isUnlocked) {
+            const playerAvatarSlot = document.getElementById('player-avatar-slot');
+            if (playerAvatarSlot) {
+                playerAvatarSlot.src = frames[0].src;
+            }
+        }
     }
 }
 
 // Inizializza tutto al caricamento della pagina
 document.addEventListener('DOMContentLoaded', () => {
-    // Prima aggiungi i lucchetti
-    addLockOverlays();
-    // Poi configura la selezione
-    setupFrameSelection();
+    // Aggiungi un piccolo delay per assicurarsi che tutto sia caricato
+    setTimeout(() => {
+        // Prima aggiungi i lucchetti
+        addLockOverlays();
+        // Poi configura la selezione
+        setupFrameSelection();
+    }, 100);
 });
 
 // Esporta le funzioni di sblocco per uso futuro (quando si implementa l'acquisto con coins)
