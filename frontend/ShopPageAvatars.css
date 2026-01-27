@@ -666,33 +666,30 @@ header {
     margin: 0 auto;
 }
 
-/* MAIN */
+/* MAIN - carosello avatar orizzontale con scrollbar */
 .box-scroll-container-1 {
     display: flex;
     flex-direction: row;
-    justify-content: flex-start;
     align-items: center;
+    justify-content: flex-start;
     overflow-x: auto;
     overflow-y: hidden;
-    width: 40vw;
-    height: 44vh;
+    width: 70vw;
+    max-width: 1200px;
+    height: 22vh;
+    margin: 4vh auto 0;
     border: 2vh transparent black;
-    padding: 2vh;
+    padding: 3vh;
     border-radius: 5vh;
-    background: rgba(0, 0, 0, 0.5);
+    background: rgba(0, 0, 0, 0.55);
     scrollbar-width: thin;
     scrollbar-color: gold rgba(0, 0, 0, 0.3);
-    gap: 2vh;
+    gap: 3vh;
 }
 
-/* Allinea tutti gli elementi (con e senza wrapper) */
 .box-scroll-container-1>.avatar,
 .box-scroll-container-1>.avatar-wrapper {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    height: 20vh;
-    vertical-align: middle;
+    flex-shrink: 0;
 }
 
 .box-scroll-container-1::-webkit-scrollbar {
@@ -720,7 +717,7 @@ header {
 }
 
 .avatar {
-    height: 20vh;
+    height: 1vh;
     width: auto;
     border-radius: 10%;
     filter: brightness(1.1);

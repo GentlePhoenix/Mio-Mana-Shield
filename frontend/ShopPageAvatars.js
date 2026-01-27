@@ -463,5 +463,11 @@ function setupAvatarSelection() {
     }
 }
 
+// Inizializza lucchetti e selezione quando il DOM è pronto
+document.addEventListener('DOMContentLoaded', () => {
+    addLockOverlays();
+    setupAvatarSelection();
+});
+
 // Esporta le funzioni di sblocco per uso futuro (quando si implementa l'acquisto con coins)
 window.unlockAvatar = unlockAvatar;

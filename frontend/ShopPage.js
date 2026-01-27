@@ -1,3 +1,7 @@
+document.getElementById('player-avatar-slot').addEventListener('click', () => {
+    window.location.href = "UserPage.html";
+});
+
 document.getElementById('gold-packs').addEventListener('click', () => {
     window.location.href = "ShopPage.html";
 });
