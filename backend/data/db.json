@@ -1,39 +1,58 @@
 {
-    "decks": [
-        {
-            "name": "Default Deck",
-            "id": 1
-        },
-        {
-            "name": "Divine Deck",
-            "id": 2
-        },
-        {
-            "name": "Undead Deck",
-            "id": 3
-        }
-    ],
-    "cards": [
-        {
-            "id": "1",
-            "name": "Dragon",
-            "power": "5",
-            "life": "4",
-            "type": "creatures",
-            "effect": "none",
-            "image": "/qualcosa"
-        }
-    ],
-    "deck-cards": [
-        {
-            "deckId": 1,
-            "cardId": "1",
-            "quantity": 3
-        },
-        {
-            "deckId": 2,
-            "cardId": "1",
-            "quantity": 2
-        }
-    ]
+  "decks": [
+    {
+      "name": "Default Deck",
+      "id": 1
+    },
+    {
+      "name": "Divine Deck",
+      "id": 2
+    },
+    {
+      "name": "Undead Deck",
+      "id": 3
+    },
+    {
+      "deckId": "1",
+      "cardId": "2",
+      "quantity": 1
+    },
+    {
+      "deckId": "1",
+      "cardId": "1",
+      "quantity": 1
+    }
+  ],
+  "cards": [
+    {
+      "id": "1",
+      "name": "Dragon",
+      "power": "5",
+      "life": "4",
+      "type": "creatures",
+      "effect": "none",
+      "image": "/qualcosa"
+    },
+    {
+      "id": "2",
+      "name": "Bulbasaur",
+      "power": "5",
+      "life": "7",
+      "type": "creatures",
+      "effect": "Nessuno",
+      "image": "/pincopallo"
+    }
+  ],
+  "deckCards": [
+    {
+      "deckId": "1",
+      "cardId": "2",
+      "quantity": 2
+    },
+    {
+      "deckId": "1",
+      "cardId": "1",
+      "quantity": 1
+    }
+  ]
 }
