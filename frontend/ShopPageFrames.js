@@ -45,8 +45,8 @@ function setActiveShopTab(id) {
     });
 }
 
-// sezione di default quando siamo sulla ShopPage: "gold-packs"
-setActiveShopTab('gold-packs');
+// sezione di default quando siamo sulla ShopPageFrames: "frames"
+setActiveShopTab('frames');
 
 document.getElementById('gold-pack-1').addEventListener('click', () => {
 
@@ -383,3 +383,144 @@ for (let i = 1; i <= 6; i++) {
         });
     }
 }
+
+// Funzione per sbloccare una frame
+function unlockFrame(frameElement) {
+    if (!frameElement || frameElement.getAttribute('data-unlocked') === 'true') {
+        return;
+    }
+
+    // Trova il wrapper e il lucchetto overlay
+    const wrapper = frameElement.parentElement;
+    const lockOverlay = wrapper ? wrapper.querySelector('.lock-overlay') : null;
+
+    // Aggiungi la classe per l'animazione
+    frameElement.classList.add('unlocking');
+    frameElement.classList.add('unlocked-glow');
+
+    // Dopo l'animazione, rimuovi le classi di blocco e il lucchetto
+    setTimeout(() => {
+        if (lockOverlay) {
+            lockOverlay.classList.add('unlocking');
+            setTimeout(() => {
+                lockOverlay.remove();
+            }, 800);
+        }
+        frameElement.classList.remove('locked');
+        frameElement.classList.remove('unlocking');
+        frameElement.setAttribute('data-unlocked', 'true');
+        frameElement.style.cursor = 'pointer';
+
+        // Rimuovi l'effetto glow dopo un po'
+        setTimeout(() => {
+            frameElement.classList.remove('unlocked-glow');
+        }, 1200);
+    }, 100);
+}
+
+// Aggiungi lucchetti agli elementi bloccati
+function addLockOverlays() {
+    // Seleziona tutti i frame prima di wrapparli
+    const allFrames = document.querySelectorAll('.box-scroll-container-2 .frame:not(#player-avatar-slot)');
+
+    // Aggiungi lucchetti alle frame bloccate
+    allFrames.forEach(frame => {
+        if (frame.classList.contains('locked')) {
+            // Controlla se la frame è già dentro un wrapper
+            let wrapper = frame.parentElement;
+            if (!wrapper || !wrapper.classList.contains('frame-wrapper')) {
+                // Crea un wrapper div per la frame
+                wrapper = document.createElement('div');
+                wrapper.className = 'frame-wrapper';
+
+                // Inserisci il wrapper prima della frame
+                frame.parentNode.insertBefore(wrapper, frame);
+
+                // Sposta la frame dentro il wrapper
+                wrapper.appendChild(frame);
+            }
+
+            // Controlla se il lucchetto esiste già
+            let lockOverlay = wrapper.querySelector('.lock-overlay');
+            if (!lockOverlay) {
+                // Aggiungi il lucchetto al wrapper
+                lockOverlay = document.createElement('span');
+                lockOverlay.className = 'lock-overlay';
+                lockOverlay.textContent = '🔒';
+                lockOverlay.style.display = 'block';
+                lockOverlay.style.visibility = 'visible';
+                lockOverlay.style.opacity = '1';
+                wrapper.appendChild(lockOverlay);
+            }
+
+            console.log('Lock overlay aggiunto a frame:', frame, 'Wrapper:', wrapper);
+        }
+    });
+}
+
+// FRAME SELECTION
+let selectedFrame = null;
+
+function setupFrameSelection() {
+    const frames = document.querySelectorAll('.frame:not(#player-avatar-slot)');
+
+    frames.forEach(frame => {
+        frame.addEventListener('click', () => {
+            const isUnlocked = frame.getAttribute('data-unlocked') === 'true';
+
+            if (!isUnlocked) {
+                // Mostra un messaggio che la frame è bloccata
+                // In futuro, qui si può aprire un dialog per l'acquisto
+                alert('This frame is locked! Unlock it with gold coins.');
+                return;
+            }
+
+            // Rimuovi la selezione precedente
+            if (selectedFrame) {
+                selectedFrame.classList.remove('selected');
+            }
+
+            // Aggiungi la selezione alla nuova frame
+            frame.classList.add('selected');
+            selectedFrame = frame;
+
+            // Aggiorna anche l'immagine nel player profile
+            const playerAvatarSlot = document.getElementById('player-avatar-slot');
+            if (playerAvatarSlot) {
+                playerAvatarSlot.src = frame.src;
+            }
+
+            // Qui puoi aggiungere la logica per salvare la frame selezionata
+            // localStorage.setItem('selectedFrame', frame.getAttribute('data-frame-id'));
+        });
+    });
+
+    // Seleziona sempre la prima frame di default (anche se locked)
+    if (frames.length > 0) {
+        frames[0].classList.add('selected');
+        selectedFrame = frames[0];
+        
+        // Aggiorna anche l'immagine nel player profile se è sbloccata
+        const isUnlocked = frames[0].getAttribute('data-unlocked') === 'true';
+        if (isUnlocked) {
+            const playerAvatarSlot = document.getElementById('player-avatar-slot');
+            if (playerAvatarSlot) {
+                playerAvatarSlot.src = frames[0].src;
+            }
+        }
+    }
+}
+
+// Inizializza tutto al caricamento della pagina
+document.addEventListener('DOMContentLoaded', () => {
+    // Aggiungi un piccolo delay per assicurarsi che tutto sia caricato
+    setTimeout(() => {
+        // Prima aggiungi i lucchetti
+        addLockOverlays();
+        // Poi configura la selezione
+        setupFrameSelection();
+    }, 100);
+});
+
+// Esporta le funzioni di sblocco per uso futuro (quando si implementa l'acquisto con coins)
+window.unlockFrame = unlockFrame;
