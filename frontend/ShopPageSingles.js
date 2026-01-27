@@ -46,32 +46,7 @@ function setActiveShopTab(id) {
 }
 
 // sezione di default quando siamo sulla ShopPage: "gold-packs"
-setActiveShopTab('gold-packs');
-
-document.getElementById('gold-pack-1').addEventListener('click', () => {
-
-    showAlert("You've bought a Pile of Gold Coins !");
-});
-
-document.getElementById('gold-pack-2').addEventListener('click', () => {
-    showAlert("You've bought a Pouch Full of Gold Coins !");
-});
-
-document.getElementById('gold-pack-3').addEventListener('click', () => {
-    showAlert("You've bought a Small Chest Full of Gold Coins !");
-});
-
-document.getElementById('gold-pack-4').addEventListener('click', () => {
-    showAlert("You've bought a Medium Chest Full of Gold Coins !");
-});
-
-document.getElementById('gold-pack-5').addEventListener('click', () => {
-    showAlert("You've bought a Large Chest Full of Gold Coins !");
-});
-
-document.getElementById('gold-pack-6').addEventListener('click', () => {
-    showAlert("You've bought a Supreme Chest Full of Gold Coins !");
-});
+setActiveShopTab('singles');
 
 // DONATE BANNER
 function openDonateBanner() {
