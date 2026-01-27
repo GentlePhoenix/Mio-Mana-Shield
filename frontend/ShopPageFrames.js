@@ -526,18 +526,19 @@ function setupFrameSelection() {
         });
     });
 
-    // Seleziona sempre la prima frame di default (anche se locked)
-    if (frames.length > 0) {
-        frames[0].classList.add('selected');
-        selectedFrame = frames[0];
+    // Seleziona sempre la prima frame sbloccata di default
+    const firstUnlockedFrame = Array.from(frames).find(frame => 
+        frame.getAttribute('data-unlocked') === 'true'
+    );
+    
+    if (firstUnlockedFrame) {
+        firstUnlockedFrame.classList.add('selected');
+        selectedFrame = firstUnlockedFrame;
         
-        // Aggiorna anche l'immagine nel player profile se è sbloccata
-        const isUnlocked = frames[0].getAttribute('data-unlocked') === 'true';
-        if (isUnlocked) {
-            const playerAvatarSlot = document.getElementById('player-avatar-slot');
-            if (playerAvatarSlot) {
-                playerAvatarSlot.src = frames[0].src;
-            }
+        // Aggiorna anche l'immagine nel player profile
+        const playerAvatarSlot = document.getElementById('player-avatar-slot');
+        if (playerAvatarSlot) {
+            playerAvatarSlot.src = firstUnlockedFrame.src;
         }
     }
 }
