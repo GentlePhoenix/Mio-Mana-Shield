@@ -83,7 +83,9 @@ const showCards = async () => {
             cardContent.addEventListener('click', (e) => {
                 e.preventDefault();
                 e.stopPropagation();
+                e.stopImmediatePropagation();
                 addCardToDeck(card);
+                return false;
             });
             
             cardElement.appendChild(cardContent);
@@ -161,7 +163,9 @@ function displayDeckCards(deckCards, factionValue) {
         cardContent.addEventListener('click', (e) => {
             e.preventDefault();
             e.stopPropagation();
+            e.stopImmediatePropagation();
             addCardToDeck(card);
+            return false;
         });
         
         cardElement.appendChild(cardContent);
@@ -172,11 +176,25 @@ function displayDeckCards(deckCards, factionValue) {
 if (faction) {
     showDecks(faction.value);
     
-    faction.addEventListener('change', () => {
+    faction.addEventListener('change', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        e.stopImmediatePropagation();
         showDecks(faction.value);
+        return false;
     });
 } else {
     console.error('Elemento factionselector non trovato');
+}
+
+// Previeni il comportamento di default del button save-deck
+const saveDeckBtn = document.getElementById('save-deck');
+if (saveDeckBtn) {
+    saveDeckBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        // Qui puoi aggiungere la logica per salvare il deck se necessario
+    });
 }
 
 const goCatalogueBtn = document.getElementById('goCatalogue');
