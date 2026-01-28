@@ -37,6 +37,57 @@
       "id": 9
     }
   ],
-  "cards": [],
+  "cards": [
+    {
+      "id": "001",
+      "name": "Artic Fox",
+      "type": "creatures",
+      "effect": " ",
+      "image": "../frontend/assets/uploads/artic-fox-1769608693674.png",
+      "background": "../frontend/assets/uploads/mana-shield-front-card-background-gray-1769608693705.png",
+      "power": "4",
+      "life": "3"
+    },
+    {
+      "id": "002",
+      "name": "Artic Lynx",
+      "type": "creatures",
+      "effect": " ",
+      "image": "../frontend/assets/uploads/artic-lynx-1769609436899.png",
+      "background": "../frontend/assets/uploads/mana-shield-front-card-background-gray-1769609436915.png",
+      "power": "7",
+      "life": "5"
+    },
+    {
+      "id": "003",
+      "name": "Artic Seal",
+      "type": "creatures",
+      "effect": " ",
+      "image": "../frontend/assets/uploads/artic-seal-1769609535286.png",
+      "background": "../frontend/assets/uploads/mana-shield-front-card-background-gray-1769609535304.png",
+      "power": "3",
+      "life": "6"
+    },
+    {
+      "id": "004",
+      "name": "Artic Wolf",
+      "type": "creatures",
+      "effect": " ",
+      "image": "../frontend/assets/uploads/artic-wolf-1769609608576.png",
+      "background": "../frontend/assets/uploads/mana-shield-front-card-background-gray-1769609608589.png",
+      "power": "6",
+      "life": "4"
+    },
+    {
+      "id": "005",
+      "name": "Penguin",
+      "type": "creatures",
+      "effect": " ",
+      "image": "../frontend/assets/uploads/penguin-1769609698578.png",
+      "background": "../frontend/assets/uploads/mana-shield-front-card-background-gray-1769609698604.png",
+      "power": "1",
+      "life": "1"
+    }
+  ],
   "deckCards": []
 }

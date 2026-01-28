@@ -46,12 +46,12 @@ async function loadAllCards() {
             <div>Power: ${card.power} | Life: ${card.life}</div>
         `;
         div.onclick = (e) => {
-    e.preventDefault();
-    e.stopPropagation(); // ⬅ BLOCCA IL RELOAD
-    addCardToDeck(card);
-}
+            e.preventDefault();
+            e.stopPropagation(); // ⬅ BLOCCA IL RELOAD
+            addCardToDeck(card);
+        }
 
-        
+
         allCardsDiv.appendChild(div);
     });
 }
