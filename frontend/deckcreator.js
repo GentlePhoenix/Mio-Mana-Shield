@@ -20,9 +20,10 @@ async function init() {
 async function loadDecks() {
     // i deck stanno solo nel db.json → li hardcodiamo o li carichi a parte
     const decks = fetch(`${API}/decksList`);
-
+    const allDecks = await decks.then(res => res.json());
+    console.log(allDecks);
     deckSelect.innerHTML = "";
-    decks.forEach(deck => {
+    allDecks.forEach(deck => {
         const opt = document.createElement("option");
         opt.value = deck.id;
         opt.textContent = deck.name;
