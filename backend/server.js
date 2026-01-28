@@ -99,5 +99,8 @@ app.get("/decks/:faction", (req, res) => {
         res.status(500).json({ error: "Internal server error" });
     }
 });
-
+app.get("/decksList", (req, res) => {
+    const db = JSON.parse(fs.readFileSync('./data/db.json', 'utf-8'));
+    res.json(db.decks);
+});
 app.listen(3000, () => console.log("Server running"));

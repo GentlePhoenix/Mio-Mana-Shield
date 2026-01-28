@@ -19,11 +19,7 @@ async function init() {
 
 async function loadDecks() {
     // i deck stanno solo nel db.json → li hardcodiamo o li carichi a parte
-    const decks = [
-        { id: "1", name: "Default Deck" },
-        { id: "2", name: "Divine Deck" },
-        { id: "3", name: "Undead Deck" }
-    ];
+    const decks = fetch(`${API}/decksList`);
 
     deckSelect.innerHTML = "";
     decks.forEach(deck => {
