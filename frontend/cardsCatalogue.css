@@ -25,15 +25,14 @@
 }
 
 .cardTitle {
-    font-size: 1.3em;
-    font-weight: bold;
-    margin: 22px 10px 0px 10px;
+    font-size: 1.4em;
+    margin: 2.5vh 1vh 0.5vh 1vh;
     text-align: center;
 }
 
 .cardImage {
-    height: 10vh;
-    width: 15vh;
+    height: 1vh;
+    margin: 0px 1vh 0px 1vh;
 }
 
 .cardDescription {
