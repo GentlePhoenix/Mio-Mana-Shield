@@ -38,11 +38,5 @@
     }
   ],
   "cards": [],
-  "deckCards": [
-    {
-      "deckId": "1",
-      "cardId": "1",
-      "quantity": 1
-    }
-  ]
+  "deckCards": []
 }
