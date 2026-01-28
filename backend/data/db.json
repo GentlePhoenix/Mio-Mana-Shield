@@ -42,5 +42,36 @@
       "image": "card-images/animals/artic-animals/artic-fox.png"
     }
   ],
-  "deckCards": []
+  "deckCards": [
+    {
+      "deckId": "1",
+      "cardId": "001",
+      "quantity": 6
+    },
+    {
+      "deckId": "1",
+      "cardId": "1",
+      "quantity": 12
+    },
+    {
+      "deckId": "1",
+      "cardId": "2",
+      "quantity": 5
+    },
+    {
+      "deckId": "2",
+      "cardId": "1",
+      "quantity": 2
+    },
+    {
+      "deckId": "3",
+      "cardId": "2",
+      "quantity": 1
+    },
+    {
+      "deckId": "2",
+      "cardId": "2",
+      "quantity": 4
+    }
+  ]
 }
