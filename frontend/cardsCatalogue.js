@@ -14,14 +14,15 @@ const showCards = async () => {
         cards.forEach(card => {
             const cardElement = document.createElement('div');
             cardElement.className = 'card';
+            cardElement.style.backgroundImage = `url(${card.background || ''})`;
             cardElement.innerHTML = `
             <div class='cardContent'>
                 <h3 class='cardTitle'>${card.name}</h3>
-                <img src='assets/${card.image}' alt='${card.name}' />
+                <img src='${card.image}' alt='${card.name}' />
                 <p class='cardDescription'>${card.effect}</p>
                 <div class='cardAttributes'>
-                <p >${card.power}</p>
-                <p >${card.life}</p>
+                <p >${card.power || ''}</p>
+                <p >${card.life || ''}</p>
                 </div>
             </div>
             `;

@@ -9,7 +9,8 @@
 </head>
 
 <body>
-    <form id="cardForm">
+    <form id="cardForm" enctype="multipart/form-data">
+
         <h1>Create a New Card</h1>
         <div class="input">
         <p>Id</p>
@@ -21,7 +22,11 @@
         </div>
         <div class="input">
         <p>Image path</p>
-        <input name="image" placeholder="Image path" required />
+        <input type="file" name="image"  placeholder="image-path" accept="image/*" required />
+        </div>
+        <div class="input">
+        <p>Background</p>
+        <input type="file" name="background" accept="image/*" placeholder="Background" required/>
         </div>
         <div class="input">
         <p>Effect</p>

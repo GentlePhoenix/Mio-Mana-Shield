@@ -17,61 +17,19 @@
     {
       "id": "1",
       "name": "Dragon",
-      "power": "5",
-      "life": "4",
       "type": "creatures",
       "effect": "none",
-      "image": "/qualcosa"
-    },
-    {
-      "id": "2",
-      "name": "Bulbasaur",
+      "image": "../frontend/assets/uploads/dragon-fox-1769600635250.png",
+      "background": "../frontend/assets/uploads/mana-shield-front-card-background-blue-1769600635302.png",
       "power": "5",
-      "life": "7",
-      "type": "creatures",
-      "effect": "Nessuno",
-      "image": "/pincopallo"
-    },
-    {
-      "id": "001",
-      "name": "Artic Fox",
-      "power": "5",
-      "life": "2",
-      "type": "creatures",
-      "effect": " ",
-      "image": "card-images/animals/artic-animals/artic-fox.png"
+      "life": "4"
     }
   ],
   "deckCards": [
     {
       "deckId": "1",
-      "cardId": "001",
-      "quantity": 6
-    },
-    {
-      "deckId": "1",
       "cardId": "1",
-      "quantity": 12
-    },
-    {
-      "deckId": "1",
-      "cardId": "2",
-      "quantity": 5
-    },
-    {
-      "deckId": "2",
-      "cardId": "1",
-      "quantity": 2
-    },
-    {
-      "deckId": "3",
-      "cardId": "2",
       "quantity": 1
-    },
-    {
-      "deckId": "2",
-      "cardId": "2",
-      "quantity": 4
     }
   ]
 }

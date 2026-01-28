@@ -1,37 +1,15 @@
 document.getElementById("cardForm").addEventListener("submit", async e => {
     e.preventDefault();
-    let card = {};
     const form = e.target;
-    if (form.type.value === "creatures") {
-        card = {
-            id: form.id.value,
-            name: form.name.value,
-            power: form.power.value,
-            life: form.life.value,
-            type: form.type.value,
-            effect: form.effect.value,
-            image: form.image.value
-        };
-    } else {
-        card = {
-            id: form.id.value,
-            name: form.name.value,
-            type: form.type.value,
-            effect: form.effect.value,
-            image: form.image.value
-        };
-    }
+    const formData = new FormData(form);
 
     try {
         const response = await fetch("http://localhost:3000/cards", {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(card)
+            body: formData
         });
 
-        if (!response.ok) {
-            throw new Error(`Errore: ${response.status} ${response.statusText}`);
-        }
+        if (!response.ok) throw new Error(`Errore: ${response.status} ${response.statusText}`);
 
         alert("Carta salvata!");
         form.reset();
@@ -39,6 +17,7 @@ document.getElementById("cardForm").addEventListener("submit", async e => {
         alert(`Errore nel salvataggio: ${error.message}`);
     }
 });
+
 
 let valuePower = document.getElementById("power");
 let valueLife = document.getElementById("life");

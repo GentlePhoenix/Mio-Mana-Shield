@@ -1,26 +1,59 @@
 import express from "express";
 import fs from "fs";
 import cors from "cors";
+import multer from "multer";
+import path from "path";
 
 const app = express();
 app.use(cors());
 app.use(express.json());
 
-app.post("/cards", (req, res) => {
-    const card = req.body;
-    const filePath = `./data/db.json`;
+// Impostiamo la cartella di upload
+const storage = multer.diskStorage({
+  destination: (req, file, cb) => cb(null, '../frontend/assets/uploads'),
+  filename: (req, file, cb) => {
+    // Manteniamo il nome originale con timestamp per evitare conflitti
+    const ext = path.extname(file.originalname);
+    const name = path.basename(file.originalname, ext);
+    cb(null, name + '-' + Date.now() + ext);
+  }
+});
+const upload = multer({ storage });
 
-    const db = JSON.parse(fs.readFileSync(filePath, "utf-8"));
+// Serviamo la cartella uploads come pubblica
+app.use('../frontend/assets/uploads', express.static('../frontend/assets/uploads'));
+
+// Route POST /cards con file upload
+app.post("/cards", upload.fields([{ name: 'image' }, { name: 'background' }]), (req, res) => {
+    const fileData = req.files;
+    const body = req.body;
+
+    const card = {
+        id: body.id,
+        name: body.name,
+        type: body.type,
+        effect: body.effect,
+        image: fileData.image ? '../frontend/assets/uploads/' + fileData.image[0].filename : '',
+        background: fileData.background ? '../frontend/assets/uploads/' + fileData.background[0].filename : ''
+    };
+
+    if (body.type === "creatures") {
+        card.power = body.power;
+        card.life = body.life;
+    }
+
+    const filePath = './data/db.json';
+    const db = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
     db.cards.push(card);
     fs.writeFileSync(filePath, JSON.stringify(db, null, 2));
 
-    res.json({ success: true });
+    res.json({ success: true, card });
 });
+
+// Il resto delle route rimane uguale
 app.get("/cards", (req, res) => {
-        const filePath = `./data/db.json`;
-        const db = JSON.parse(fs.readFileSync(filePath, "utf-8"));
-        const allCards = db.cards;
-        res.json(allCards);
+    const db = JSON.parse(fs.readFileSync('./data/db.json', 'utf-8'));
+    res.json(db.cards);
 });
 
 app.post("/decks", (req, res) => {
