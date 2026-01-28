@@ -5,16 +5,39 @@
       "id": 1
     },
     {
-      "name": "Divine Deck",
+      "name": "Artic Deck",
       "id": 2
     },
     {
-      "name": "Undead Deck",
+      "name": "Desert Deck",
       "id": 3
+    },
+    {
+      "name": "Jungle Deck",
+      "id": 4
+    },
+    {
+      "name": "Mountain Deck",
+      "id": 5
+    },
+    {
+      "name": "Ocean Deck",
+      "id": 6
+    },
+    {
+      "name": "Savanna Deck",
+      "id": 7
+    },
+    {
+      "name": "Swamp Deck",
+      "id": 8
+    },
+    {
+      "name": "Mixed Deck",
+      "id": 9
     }
   ],
-  "cards": [
-  ],
+  "cards": [],
   "deckCards": [
     {
       "deckId": "1",
