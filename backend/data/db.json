@@ -14,16 +14,6 @@
     }
   ],
   "cards": [
-    {
-      "id": "1",
-      "name": "Dragon",
-      "type": "creatures",
-      "effect": "none",
-      "image": "../frontend/assets/uploads/dragon-fox-1769600635250.png",
-      "background": "../frontend/assets/uploads/mana-shield-front-card-background-blue-1769600635302.png",
-      "power": "5",
-      "life": "4"
-    }
   ],
   "deckCards": [
     {
