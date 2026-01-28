@@ -1,242 +1,99 @@
-const faction = document.getElementById('factionselector');
-const deckList = document.getElementById('deck-list');
+const API = "http://localhost:3000";
 
-// Verifica che gli elementi DOM esistano
-if (!faction || !deckList) {
-    console.error('Elementi DOM mancanti: factionselector o deck-list');
+const allCardsDiv = document.getElementById("allCards");
+const deckCardsDiv = document.getElementById("deckCards");
+const deckSelect = document.getElementById("deckSelect");
+
+let allCards = [];
+document.addEventListener("click", (e) => {
+    console.log("Clicked element:", e.target);
+});
+
+/* ---------------- INIT ---------------- */
+
+async function init() {
+    await loadDecks();
+    await loadAllCards();
+    await loadDeckCards();
 }
 
-// Previeni submit di form solo se non è intenzionale
-document.addEventListener('submit', (e) => {
-    // Previeni submit solo se proviene da un form non gestito esplicitamente
-    const form = e.target;
-    if (form && !form.hasAttribute('data-allowed-submit')) {
-        e.preventDefault();
-        e.stopPropagation();
-        return false;
-    }
-}, { capture: true });
+async function loadDecks() {
+    // i deck stanno solo nel db.json → li hardcodiamo o li carichi a parte
+    const decks = [
+        { id: "1", name: "Default Deck" },
+        { id: "2", name: "Divine Deck" },
+        { id: "3", name: "Undead Deck" }
+    ];
+
+    deckSelect.innerHTML = "";
+    decks.forEach(deck => {
+        const opt = document.createElement("option");
+        opt.value = deck.id;
+        opt.textContent = deck.name;
+        deckSelect.appendChild(opt);
+    });
+
+    deckSelect.addEventListener("change", loadDeckCards);
+}
+
+async function loadAllCards() {
+    const res = await fetch(`${API}/cards`);
+    allCards = await res.json();
+
+    allCardsDiv.innerHTML = "";
+    allCards.forEach(card => {
+        const div = document.createElement("div");
+        div.className = "card";
+        div.innerHTML = `
+            <div class="card-name">${card.name}</div>
+            <div>Power: ${card.power} | Life: ${card.life}</div>
+        `;
+        div.onclick = (e) => {
+    e.preventDefault();
+    e.stopPropagation(); // ⬅ BLOCCA IL RELOAD
+    addCardToDeck(card);
+}
+
+        
+        allCardsDiv.appendChild(div);
+    });
+}
+
+async function loadDeckCards() {
+    const faction = deckSelect.value;
+    const res = await fetch(`${API}/decks/${faction}`);
+    const deckCards = await res.json();
+
+    deckCardsDiv.innerHTML = "";
+    deckCards.forEach(card => {
+        const div = document.createElement("div");
+        div.className = "card";
+        div.innerHTML = `
+            <div class="card-name">${card.name}</div>
+            <div class="quantity">Quantità: ${card.quantity}</div>
+        `;
+        deckCardsDiv.appendChild(div);
+    });
+}
 
 async function addCardToDeck(card) {
-    const factionElement = document.getElementById('factionselector');
-    if (!factionElement) {
-        console.error('Elemento factionselector non trovato');
-        return;
-    }
-    
-    const currentFaction = factionElement.value;
-    
+    const faction = deckSelect.value;
+
     try {
-        const response = await fetch(`http://localhost:3000/decks`, {
+        await fetch(`${API}/decks`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ card, faction: currentFaction })
+            body: JSON.stringify({ card, faction })
         });
-        
-        if (!response.ok) {
-            throw new Error(`HTTP error! status: ${response.status}`);
-        }
-        
-        // Aggiorna il deck senza ricaricare la pagina
-        showDecks(currentFaction);
+
+        await loadDeckCards(); // ⬅ ora aspetta che il mazzo si aggiorni
     } catch (error) {
-        console.error('Error adding card to deck:', error);
+        console.error("Errore aggiungendo carta:", error);
     }
 }
 
-const showCards = async () => {
-    const cardsContainer = document.getElementById('card-list');
-    
-    if (!cardsContainer) {
-        console.error('Elemento card-list non trovato');
-        return;
-    }
+window.addEventListener("beforeunload", () => {
+    console.log("PAGE IS RELOADING");
+});
 
-    try {
-        const response = await fetch('http://localhost:3000/cards');
-        if (!response.ok) {
-            throw new Error(`HTTP error! status: ${response.status}`);
-        }
-        const cards = await response.json();
-        displayCards(cards);
-    } catch (error) {
-        console.error('Error fetching cards:', error);
-    }
-
-    function displayCards(cards) {
-        cards.forEach(card => {
-            const cardElement = document.createElement('div');
-            cardElement.className = 'card';
-            const cardContent = document.createElement('div');
-            cardContent.className = 'cardContent';
-            cardContent.id = card.id;
-            
-            // Crea gli elementi del contenuto
-            const cardTitle = document.createElement('h3');
-            cardTitle.className = 'cardTitle';
-            cardTitle.textContent = card.name;
-            
-            const cardDescription = document.createElement('p');
-            cardDescription.className = 'cardDescription';
-            cardDescription.textContent = `Description: ${card.type}`;
-            
-            const cardAttributes = document.createElement('div');
-            cardAttributes.className = 'cardAttributes';
-            
-            const power = document.createElement('p');
-            power.textContent = card.power;
-            
-            const life = document.createElement('p');
-            life.textContent = card.life;
-            
-            cardAttributes.appendChild(power);
-            cardAttributes.appendChild(life);
-            
-            cardContent.appendChild(cardTitle);
-            cardContent.appendChild(cardDescription);
-            cardContent.appendChild(cardAttributes);
-            
-            // Aggiungi event listener dopo aver costruito il DOM
-            // Usa capture phase per intercettare l'evento prima che si propaghi
-            cardContent.addEventListener('click', (e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                e.stopImmediatePropagation();
-                
-                // Chiama la funzione
-                addCardToDeck(card);
-                
-                return false;
-            }, { capture: true, passive: false });
-            
-            cardElement.appendChild(cardContent);
-            cardsContainer.appendChild(cardElement);
-        });
-    }
-};
-showCards();
-
-const showDecks = async (factionValue) => {
-    if (!deckList) {
-        console.error('Elemento deck-list non trovato');
-        return;
-    }
-    
-    try {
-        const response = await fetch(`http://localhost:3000/decks/${factionValue}`, {
-            method: "GET",
-            headers: { "Content-Type": "application/json" },
-        });
-        if (!response.ok) {
-            throw new Error(`HTTP error! status: ${response.status}`);
-        }
-        const cards = await response.json();
-        displayDeckCards(cards, factionValue);
-    } catch (error) {
-        console.error('Error fetching deck cards:', error);
-    }
-};
-
-function displayDeckCards(deckCards, factionValue) {
-    if (!deckList) {
-        console.error('Elemento deck-list non trovato');
-        return;
-    }
-    
-    deckList.innerHTML = "";
-    deckCards.forEach(card => {
-        const cardElement = document.createElement('div');
-        cardElement.className = 'card';
-        const cardContent = document.createElement('div');
-        cardContent.className = 'cardContent';
-        cardContent.id = card.id;
-        
-        // Crea gli elementi del contenuto
-        const cardTitle = document.createElement('h3');
-        cardTitle.className = 'cardTitle';
-        cardTitle.textContent = card.name;
-        
-        const cardDescription = document.createElement('p');
-        cardDescription.className = 'cardDescription';
-        cardDescription.textContent = `Description: ${card.type}`;
-        
-        const cardAttributes = document.createElement('div');
-        cardAttributes.className = 'cardAttributes';
-        
-        const power = document.createElement('p');
-        power.textContent = card.power;
-        
-        const life = document.createElement('p');
-        life.textContent = card.life;
-        
-        const quantity = document.createElement('p');
-        quantity.textContent = `Quantity: ${card.quantity}`;
-        
-        cardAttributes.appendChild(power);
-        cardAttributes.appendChild(life);
-        cardAttributes.appendChild(quantity);
-        
-        cardContent.appendChild(cardTitle);
-        cardContent.appendChild(cardDescription);
-        cardContent.appendChild(cardAttributes);
-        
-        // Aggiungi event listener dopo aver costruito il DOM
-        // Usa capture phase per intercettare l'evento prima che si propaghi
-        cardContent.addEventListener('click', (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            e.stopImmediatePropagation();
-            
-            // Chiama la funzione
-            addCardToDeck(card);
-            
-            return false;
-        }, { capture: true, passive: false });
-        
-        cardElement.appendChild(cardContent);
-        deckList.appendChild(cardElement);
-    });
-}
-
-if (faction) {
-    showDecks(faction.value);
-    
-    faction.addEventListener('change', (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        e.stopImmediatePropagation();
-        showDecks(faction.value);
-        return false;
-    });
-} else {
-    console.error('Elemento factionselector non trovato');
-}
-
-// Previeni il comportamento di default del button save-deck
-const saveDeckBtn = document.getElementById('save-deck');
-if (saveDeckBtn) {
-    saveDeckBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        // Qui puoi aggiungere la logica per salvare il deck se necessario
-    });
-}
-
-const goCatalogueBtn = document.getElementById('goCatalogue');
-if (goCatalogueBtn) {
-    goCatalogueBtn.addEventListener('click', () => {
-        window.location.href = "cardsCatalogue.html";
-    });
-} else {
-    console.error('Elemento goCatalogue non trovato');
-}
-
-const goCardsCreatorBtn = document.getElementById('goCardsCreator');
-if (goCardsCreatorBtn) {
-    goCardsCreatorBtn.addEventListener('click', () => {
-        window.location.href = "cardsCreator.html";
-    });
-} else {
-    console.error('Elemento goCardsCreator non trovato');
-}
-    
+init();
