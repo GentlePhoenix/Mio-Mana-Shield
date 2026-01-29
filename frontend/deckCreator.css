@@ -54,3 +54,26 @@ select {
     font-size: 12px;
     opacity: 0.8;
 }
+#goCatalogue {
+    margin-left: auto;
+    padding: 5px 10px;
+    background: #007acc;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    position:sticky;
+    right:10px;
+
+}
+
+#goCardsCreator {
+    margin-left: auto;
+    padding: 5px 10px;
+    background: #007acc;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    position:sticky;
+    right:10px;
+
+}

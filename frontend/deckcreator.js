@@ -19,8 +19,8 @@ async function init() {
 
 async function loadDecks() {
     // i deck stanno solo nel db.json → li hardcodiamo o li carichi a parte
-    const decks = fetch(`${API}/decksList`);
-    const allDecks = await decks.then(res => res.json());
+    const res = await fetch(`${API}/decksList`);
+    const allDecks = await res.json();
     console.log(allDecks);
     deckSelect.innerHTML = "";
     allDecks.forEach(deck => {
@@ -69,9 +69,17 @@ async function loadDeckCards() {
             <div class="card-name">${card.name}</div>
             <div class="quantity">Quantità: ${card.quantity}</div>
         `;
+
+        div.addEventListener("click", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            removeCardFromDeck(card.id);
+        });
+
         deckCardsDiv.appendChild(div);
     });
 }
+
 
 async function addCardToDeck(card) {
     const faction = deckSelect.value;
@@ -92,5 +100,21 @@ async function addCardToDeck(card) {
 window.addEventListener("beforeunload", () => {
     console.log("PAGE IS RELOADING");
 });
+
+async function removeCardFromDeck(cardId) {
+    const faction = deckSelect.value;
+
+    try {
+        await fetch(`${API}/decks`, {
+            method: "DELETE",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ cardId, faction })
+        });
+
+        await loadDeckCards();
+    } catch (error) {
+        console.error("Errore rimuovendo carta:", error);
+    }
+}
 
 init();

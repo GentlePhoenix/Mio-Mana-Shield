@@ -110,6 +110,38 @@ app.get("/decks/:faction", (req, res) => {
     }
 });
 
+app.delete("/decks", (req, res) => {
+    try {
+        const { cardId, faction } = req.body;
+        if (!cardId || !faction) {
+            return res.status(400).json({ error: "cardId and faction are required" });
+        }
+
+        const filePath = "./data/db.json";
+        const db = JSON.parse(fs.readFileSync(filePath, "utf-8"));
+
+        const entryIndex = db.deckCards.findIndex(
+            e => e.deckId === String(faction) && e.cardId === String(cardId)
+        );
+
+        if (entryIndex === -1) {
+            return res.status(404).json({ error: "Card not found in deck" });
+        }
+
+        if (db.deckCards[entryIndex].quantity > 1) {
+            db.deckCards[entryIndex].quantity -= 1;
+        } else {
+            db.deckCards.splice(entryIndex, 1);
+        }
+
+        fs.writeFileSync(filePath, JSON.stringify(db, null, 2));
+        res.json({ success: true });
+    } catch (err) {
+        console.error("Error removing card:", err);
+        res.status(500).json({ error: "Internal server error" });
+    }
+});
+
 app.get("/decksList", (req, res) => {
     const db = JSON.parse(fs.readFileSync('./data/db.json', 'utf-8'));
     res.json(db.decks);
