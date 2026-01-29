@@ -20,8 +20,18 @@ const storage = multer.diskStorage({
 });
 const upload = multer({ storage });
 
-// Serviamo la cartella uploads come pubblica
-app.use('../frontend/assets/uploads', express.static('../frontend/assets/uploads'));
+import path from "path";
+import { fileURLToPath } from "url";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+// cartella uploads reale
+const uploadsPath = path.join(__dirname, "../frontend/assets/uploads");
+
+// URL pubblico
+app.use("/uploads", express.static(uploadsPath));
+
 
 // Route POST /cards con file upload
 app.post("/cards", upload.fields([{ name: 'image' }, { name: 'background' }]), (req, res) => {
@@ -99,6 +109,7 @@ app.get("/decks/:faction", (req, res) => {
         res.status(500).json({ error: "Internal server error" });
     }
 });
+
 app.get("/decksList", (req, res) => {
     const db = JSON.parse(fs.readFileSync('./data/db.json', 'utf-8'));
     res.json(db.decks);
