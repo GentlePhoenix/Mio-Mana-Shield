@@ -687,6 +687,76 @@
       "background": "../backend/uploads/mana-shield-front-card-background-black-1769699121845.png",
       "power": "5",
       "life": "5"
+    },
+    {
+      "id": "066",
+      "name": "Guard",
+      "type": "creatures",
+      "effect": " ",
+      "image": "../backend/uploads/guard-1769699939759.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769699939767.png",
+      "power": "5",
+      "life": "5"
+    },
+    {
+      "id": "067",
+      "name": "Hoplite",
+      "type": "creatures",
+      "effect": " ",
+      "image": "../backend/uploads/hoplite-1769700048487.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769700048494.png",
+      "power": "5",
+      "life": "5"
+    },
+    {
+      "id": "068",
+      "name": "Knight",
+      "type": "creatures",
+      "effect": " ",
+      "image": "../backend/uploads/knight-1769700105586.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769700105592.png",
+      "power": "5",
+      "life": "5"
+    },
+    {
+      "id": "069",
+      "name": "Lancer",
+      "type": "creatures",
+      "effect": " ",
+      "image": "../backend/uploads/lancer-1769700146069.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769700146074.png",
+      "power": "5",
+      "life": "5"
+    },
+    {
+      "id": "070",
+      "name": "Soldier",
+      "type": "creatures",
+      "effect": " ",
+      "image": "../backend/uploads/soldier-1769700204477.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769700204484.png",
+      "power": "5",
+      "life": "5"
+    },
+    {
+      "id": "071",
+      "name": "Spearer",
+      "type": "creatures",
+      "effect": " ",
+      "image": "../backend/uploads/spearer-1769700246590.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769700246595.png",
+      "power": "5",
+      "life": "5"
+    },
+    {
+      "id": "072",
+      "name": "Warrior",
+      "type": "creatures",
+      "effect": " ",
+      "image": "../backend/uploads/warrior-1769700274235.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769700274245.png",
+      "power": "5",
+      "life": "5"
     }
   ],
   "deckCards": [
