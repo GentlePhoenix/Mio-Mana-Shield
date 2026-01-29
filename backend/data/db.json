@@ -597,6 +597,86 @@
       "background": "../backend/uploads/mana-shield-front-card-background-purple-1769696549589.png",
       "power": "1",
       "life": "1"
+    },
+    {
+      "id": "057",
+      "name": "Artic Fox",
+      "type": "creatures",
+      "effect": " ",
+      "image": "../backend/uploads/artic-fox-1769698000707.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769698000714.png",
+      "power": "4",
+      "life": "3"
+    },
+    {
+      "id": "058",
+      "name": "Bear",
+      "type": "creatures",
+      "effect": " ",
+      "image": "../backend/uploads/bear-1769698168682.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769698168702.png",
+      "power": "8",
+      "life": "7"
+    },
+    {
+      "id": "059",
+      "name": "Crow",
+      "type": "creatures",
+      "effect": " ",
+      "image": "../backend/uploads/crow-1769698220435.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769698220440.png",
+      "power": "2",
+      "life": "1"
+    },
+    {
+      "id": "060",
+      "name": "Horse",
+      "type": "creatures",
+      "effect": " ",
+      "image": "../backend/uploads/horse-1769698280313.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769698280319.png",
+      "power": "5",
+      "life": "5"
+    },
+    {
+      "id": "061",
+      "name": "Moray",
+      "type": "creatures",
+      "effect": " ",
+      "image": "../backend/uploads/moray-1769698320102.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769698320108.png",
+      "power": "4",
+      "life": "2"
+    },
+    {
+      "id": "062",
+      "name": "Rhinoceros",
+      "type": "creatures",
+      "effect": " ",
+      "image": "../backend/uploads/rhinoceros-1769698406544.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769698406550.png",
+      "power": "8",
+      "life": "9"
+    },
+    {
+      "id": "063",
+      "name": "Scorpion",
+      "type": "creatures",
+      "effect": " ",
+      "image": "../backend/uploads/scorpion-1769698463282.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769698463294.png",
+      "power": "1",
+      "life": "1"
+    },
+    {
+      "id": "064",
+      "name": "Tiger",
+      "type": "creatures",
+      "effect": " ",
+      "image": "../backend/uploads/tiger-1769698532821.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769698532828.png",
+      "power": "9",
+      "life": "7"
     }
   ],
   "deckCards": [
