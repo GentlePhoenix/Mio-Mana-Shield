@@ -399,5 +399,16 @@
       "life": "5"
     }
   ],
-  "deckCards": []
+  "deckCards": [
+    {
+      "deckId": "2",
+      "cardId": "001",
+      "quantity": 3
+    },
+    {
+      "deckId": "1",
+      "cardId": "001",
+      "quantity": 1
+    }
+  ]
 }
