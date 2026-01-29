@@ -416,7 +416,7 @@
       "image": "../backend/uploads/sea-turtle-1769686537121.png",
       "background": "../backend/uploads/mana-shield-front-card-background-blue-1769686537142.png",
       "power": "1",
-      "life": "6"
+      "life": "5"
     },
     {
       "id": "039",
@@ -677,6 +677,16 @@
       "background": "../backend/uploads/mana-shield-front-card-background-black-1769698532828.png",
       "power": "9",
       "life": "7"
+    },
+    {
+      "id": "065",
+      "name": "Berserker",
+      "type": "creatures",
+      "effect": " ",
+      "image": "../backend/uploads/berserker-1769699121837.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769699121845.png",
+      "power": "5",
+      "life": "5"
     }
   ],
   "deckCards": [
