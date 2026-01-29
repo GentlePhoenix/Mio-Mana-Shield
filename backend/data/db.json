@@ -397,6 +397,206 @@
       "background": "../backend/uploads/mana-shield-front-card-background-blue-1769613154501.png",
       "power": "6",
       "life": "5"
+    },
+    {
+      "id": "037",
+      "name": "Moray",
+      "type": "creatures",
+      "effect": " ",
+      "image": "../backend/uploads/moray-1769686383633.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-blue-1769686383642.png",
+      "power": "4",
+      "life": "2"
+    },
+    {
+      "id": "038",
+      "name": "Sea-Turtle",
+      "type": "creatures",
+      "effect": " ",
+      "image": "../backend/uploads/sea-turtle-1769686537121.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-blue-1769686537142.png",
+      "power": "1",
+      "life": "6"
+    },
+    {
+      "id": "039",
+      "name": "Sperm Whale",
+      "type": "creatures",
+      "effect": " ",
+      "image": "../backend/uploads/sperm-whale-1769686744270.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-blue-1769686744281.png",
+      "power": "3",
+      "life": "9"
+    },
+    {
+      "id": "040",
+      "name": "Swordfish",
+      "type": "creatures",
+      "effect": " ",
+      "image": "../backend/uploads/swordfish-1769686807472.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-blue-1769686807479.png",
+      "power": "5",
+      "life": "4"
+    },
+    {
+      "id": "041",
+      "name": "Buffalo",
+      "type": "creatures",
+      "effect": " ",
+      "image": "../backend/uploads/buffalo-1769687235722.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-orange-1769687235743.png",
+      "power": "5",
+      "life": "7"
+    },
+    {
+      "id": "042",
+      "name": "Cheetah",
+      "type": "creatures",
+      "effect": " ",
+      "image": "../backend/uploads/cheetah-1769687323821.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-orange-1769687323828.png",
+      "power": "7",
+      "life": "4"
+    },
+    {
+      "id": "043",
+      "name": "Elephant",
+      "type": "creatures",
+      "effect": " ",
+      "image": "../backend/uploads/elephant-1769687417257.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-orange-1769687417265.png",
+      "power": "9",
+      "life": "9"
+    },
+    {
+      "id": "044",
+      "name": "Gazelle",
+      "type": "creatures",
+      "effect": " ",
+      "image": "../backend/uploads/gazelle-1769687494522.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-orange-1769687494529.png",
+      "power": "1",
+      "life": "3"
+    },
+    {
+      "id": "045",
+      "name": "Hippopotamus",
+      "type": "creatures",
+      "effect": " ",
+      "image": "../backend/uploads/hippopotamus-1769687567164.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-orange-1769687567176.png",
+      "power": "8",
+      "life": "8"
+    },
+    {
+      "id": "046",
+      "name": "Lion",
+      "type": "creatures",
+      "effect": " ",
+      "image": "../backend/uploads/lion-1769687634763.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-orange-1769687634776.png",
+      "power": "9",
+      "life": "7"
+    },
+    {
+      "id": "047",
+      "name": "Rhinoceros",
+      "type": "creatures",
+      "effect": " ",
+      "image": "../backend/uploads/rhinoceros-1769687679939.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-orange-1769687679952.png",
+      "power": "8",
+      "life": "9"
+    },
+    {
+      "id": "048",
+      "name": "Zebra",
+      "type": "creatures",
+      "effect": " ",
+      "image": "../backend/uploads/zebra-1769687731862.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-orange-1769687731869.png",
+      "power": "4",
+      "life": "5"
+    },
+    {
+      "id": "049",
+      "name": "Anaconda",
+      "type": "creatures",
+      "effect": " ",
+      "image": "../backend/uploads/anaconda-1769687849738.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-purple-1769687849755.png",
+      "power": "6",
+      "life": "3"
+    },
+    {
+      "id": "050",
+      "name": "Beaver",
+      "type": "creatures",
+      "effect": " ",
+      "image": "../backend/uploads/beaver-1769687904439.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-purple-1769687904448.png",
+      "power": "3",
+      "life": "2"
+    },
+    {
+      "id": "051",
+      "name": "Boa Constrictor",
+      "type": "creatures",
+      "effect": " ",
+      "image": "../backend/uploads/boa-constrictor-1769696253831.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-purple-1769696253839.png",
+      "power": "5",
+      "life": "3"
+    },
+    {
+      "id": "052",
+      "name": "Crocodile",
+      "type": "creatures",
+      "effect": " ",
+      "image": "../backend/uploads/crocodile-1769696352256.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-purple-1769696352264.png",
+      "power": "8",
+      "life": "7"
+    },
+    {
+      "id": "053",
+      "name": "Crow",
+      "type": "creatures",
+      "effect": " ",
+      "image": "../backend/uploads/crow-1769696406998.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-purple-1769696407008.png",
+      "power": "2",
+      "life": "1"
+    },
+    {
+      "id": "054",
+      "name": "Heron",
+      "type": "creatures",
+      "effect": " ",
+      "image": "../backend/uploads/heron-1769696436321.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-purple-1769696436326.png",
+      "power": "2",
+      "life": "1"
+    },
+    {
+      "id": "055",
+      "name": "Salamander",
+      "type": "creatures",
+      "effect": " ",
+      "image": "../backend/uploads/salamander-1769696492590.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-purple-1769696492595.png",
+      "power": "1",
+      "life": "1"
+    },
+    {
+      "id": "056",
+      "name": "Toad",
+      "type": "creatures",
+      "effect": " ",
+      "image": "../backend/uploads/toad-1769696549584.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-purple-1769696549589.png",
+      "power": "1",
+      "life": "1"
     }
   ],
   "deckCards": [
