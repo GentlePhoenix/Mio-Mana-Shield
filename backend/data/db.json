@@ -959,6 +959,46 @@
       "deckId": "8",
       "cardId": "056",
       "quantity": 3
+    },
+    {
+      "deckId": "9",
+      "cardId": "057",
+      "quantity": 3
+    },
+    {
+      "deckId": "9",
+      "cardId": "058",
+      "quantity": 3
+    },
+    {
+      "deckId": "9",
+      "cardId": "059",
+      "quantity": 3
+    },
+    {
+      "deckId": "9",
+      "cardId": "060",
+      "quantity": 3
+    },
+    {
+      "deckId": "9",
+      "cardId": "061",
+      "quantity": 3
+    },
+    {
+      "deckId": "9",
+      "cardId": "062",
+      "quantity": 3
+    },
+    {
+      "deckId": "9",
+      "cardId": "063",
+      "quantity": 3
+    },
+    {
+      "deckId": "9",
+      "cardId": "064",
+      "quantity": 3
     }
   ]
 }
