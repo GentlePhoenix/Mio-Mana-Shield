@@ -10,7 +10,7 @@ app.use(express.json());
 
 // Impostiamo la cartella di upload
 const storage = multer.diskStorage({
-  destination: (req, file, cb) => cb(null, '../frontend/assets/uploads'),
+  destination: (req, file, cb) => cb(null, '../backend/uploads'),
   filename: (req, file, cb) => {
     // Manteniamo il nome originale con timestamp per evitare conflitti
     const ext = path.extname(file.originalname);
@@ -20,14 +20,14 @@ const storage = multer.diskStorage({
 });
 const upload = multer({ storage });
 
-import path from "path";
+
 import { fileURLToPath } from "url";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 // cartella uploads reale
-const uploadsPath = path.join(__dirname, "../frontend/assets/uploads");
+const uploadsPath = path.join(__dirname, "../backend/uploads");
 
 // URL pubblico
 app.use("/uploads", express.static(uploadsPath));
@@ -43,8 +43,8 @@ app.post("/cards", upload.fields([{ name: 'image' }, { name: 'background' }]), (
         name: body.name,
         type: body.type,
         effect: body.effect,
-        image: fileData.image ? '../frontend/assets/uploads/' + fileData.image[0].filename : '',
-        background: fileData.background ? '../frontend/assets/uploads/' + fileData.background[0].filename : ''
+        image: fileData.image ? '../backend/uploads/' + fileData.image[0].filename : '',
+        background: fileData.background ? '../backend/uploads/' + fileData.background[0].filename : ''
     };
 
     if (body.type === "creatures") {
