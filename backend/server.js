@@ -125,21 +125,39 @@ app.post("/decks", (req, res) => {
 
 app.get("/decks/:faction", (req, res) => {
     try {
-        const faction = req.params.faction;
+        const { faction } = req.params;
         if (!faction) {
             return res.status(400).json({ error: "Faction parameter is required" });
         }
+
         const db = JSON.parse(fs.readFileSync(dbPath, "utf-8"));
-        const deckCards = db.deckCards.filter(entry => entry.deckId === faction).map(entry => {
-                const cardDetails = db.cards.find(card => card.id === entry.cardId);
-                return { ...cardDetails, quantity: entry.quantity };
-            });
+
+        const deckCards = db.deckCards
+            .filter(entry => entry.deckId === faction)
+            .map(entry => {
+                const cardDetails = db.cards.find(
+                    card => card.id === entry.cardId
+                );
+
+                if (!cardDetails) {
+                    return null; // carta mancante nel db
+                }
+
+                return {
+                    ...cardDetails,   // TUTTI i campi della carta
+                    quantity: entry.quantity
+                };
+            })
+            .filter(Boolean); // rimuove eventuali null
+
         res.json(deckCards);
+
     } catch (error) {
         console.error("Error reading deck:", error);
         res.status(500).json({ error: "Internal server error" });
     }
 });
+
 
 app.delete("/decks", (req, res) => {
     try {

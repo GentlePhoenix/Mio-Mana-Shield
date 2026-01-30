@@ -60,12 +60,13 @@ async function startGame() {
 function drawCard() {
     if (isShuffling) return;
     if (playerDeckCards.length === 0) return;
-
+     console.log("playerDeckCards prima di pescare:", playerDeckCards[0]);
     const card = playerDeckCards.pop();
     updateDeckCounter();
-
+        
     const cardEl = document.createElement('div');
     cardEl.className = "card";
+    console.log(card);
     cardEl.style.backgroundImage = `url(${card.background})`;
     cardEl.innerHTML = `
         <div class='cardContent'>
@@ -111,13 +112,7 @@ async function loadPlayerDeck() {
     const cards = await res.json();
 
     // 🔁 Espande le quantità in copie reali
-    playerDeckCards = cards.flatMap(card =>
-        Array.from({ length: card.quantity }, () => ({
-            id: card.id,
-            name: card.name,
-            image: card.image
-        }))
-    );
+    playerDeckCards = cards;
 }
 
 // =====================
