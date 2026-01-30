@@ -23,11 +23,12 @@ body {
     background-repeat: no-repeat;
 }
 
-/* 2. HEADER E FOOTER (Cornici adattabili) */
+/* 2. HEADER E FOOTER (altezza fissa, mai schiacciati) */
 header,
 footer {
+    flex-shrink: 0;
     height: 15vh;
-    /* Ridotto leggermente per dare spazio al campo */
+    min-height: 15vh;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -80,10 +81,24 @@ footer {
     gap: 1.5vw;
     flex: 1;
     justify-content: flex-end;
+    min-width: 0; /* permette al flex di ridursi correttamente */
 }
 #player-game-container,
 #opponent-game-container {
     justify-content: space-between;
+}
+
+/* Zona mano: resta sempre visibile e occupa spazio anche con poche/zero carte */
+#player-hand {
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+    gap: 8px;
+    flex-wrap: nowrap;
+    flex: 1;
+    min-height: 12vh;
+    min-width: 120px;
+    margin-right: 0;
 }
 
 .card-hand {
@@ -95,7 +110,7 @@ footer {
     align-items: flex-end;
     gap: 8px;
     flex-wrap: nowrap;
-    min-height: 0;
+    min-height: 12vh;
 }
 .card-hand img:first-child {
     margin-left: 0;
@@ -128,14 +143,23 @@ footer {
 }
 
 
-/* 3. MAIN AREA (LA GRIGLIA DI GIOCO) */
+/* 3. MAIN AREA (zona centrale: si adatta, non spinge il footer) */
 #main-area {
-    flex: 1;
+    flex: 1 1 0;
+    min-height: 0;
+    overflow: hidden;
     display: grid;
-    /* Righe proporzionali all'altezza disponibile */
-    grid-template-rows: 1fr 1.5fr 1.5fr 1fr;
+    /* Linea mediana = battle-divider; sotto: zona combattimento giocatore, poi scudi */
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1.5fr) auto minmax(0, 1.5fr) minmax(0, 1fr);
     padding: 1vh;
-    gap: 5px;
+    gap: 4px;
+}
+
+/* Linea mediana tra i due campi */
+.battle-divider {
+    min-height: 4px;
+    background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.4), transparent);
+    align-self: center;
 }
 
 .shield-zone,
@@ -145,6 +169,8 @@ footer {
     align-items: center;
     gap: 1%;
     width: 100%;
+    min-height: 0;
+    overflow: hidden;
 }
 
 /* CARTE NEL CAMPO: DINAMICHE */
@@ -184,7 +210,9 @@ footer {
 
     header,
     footer {
+        flex-shrink: 0;
         height: 10vh;
+        min-height: 10vh;
         padding: 0 10px;
     }
 
@@ -227,11 +255,18 @@ footer {
     transition: transform 0.15s ease-out;
 }
 
-/* Carte giocate nel campo (davanti agli scudi) */
+/* Carte giocate: subito sotto la linea mediana, sopra gli scudi, senza ingrandire l'area */
+#player-battlefield-area {
+    align-items: flex-end;
+    padding-bottom: 2px;
+}
+
 #player-battlefield-area .card {
-    height: 14vh;
-    min-width: 80px;
-    max-width: 10vw;
+    max-height: 85%;
+    height: auto;
+    min-width: 70px;
+    max-width: 9vw;
+    flex-shrink: 0;
 }
 
 
