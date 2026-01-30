@@ -616,7 +616,7 @@ header {
     align-items: center;
 }
 
-#card-back {
+.card-back {
     height: 30vh;
     border-radius: 10%;
     box-shadow: rgb(0, 60, 255) 0px 0px 15px 10px;

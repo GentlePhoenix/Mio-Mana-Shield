@@ -5,7 +5,7 @@ const DECK_SIZE = 50;
 let playerDeckCards = [];
 let isShuffling = false;
 const CARD_BACK_URL = 'assets/mana-shield-card-back.png';
-
+const factionId = localStorage.getItem("factionId");
 // =====================
 // SELETTORI DOM
 // =====================
@@ -152,7 +152,7 @@ function expandDeckByQuantity(deckCards) {
 }
 
 async function loadPlayerDeck() {
-    const res = await fetch(`http://localhost:3000/decks/2`);
+    const res = await fetch(`http://localhost:3000/decks/${factionId}`);
     if (!res.ok) throw new Error("Mazzo non caricabile");
     const deckCards = await res.json();
     const list = Array.isArray(deckCards) ? deckCards : [];

@@ -16,8 +16,12 @@ document.getElementById('player-avatar-slot').addEventListener('click', () => {
 document.getElementById('shop-btn').addEventListener('click', () => {
     window.location.href = "ShopPage.html";
 });
+document.getElementById("1").classList.add("selected");
 
 document.getElementById('play-btn').addEventListener('click', () => {
+    let faction= document.querySelectorAll(".selected");
+    factionId= faction[0].id;
+    localStorage.setItem("factionId", factionId);
     window.location.href = "GamePage.html";
 });
 
