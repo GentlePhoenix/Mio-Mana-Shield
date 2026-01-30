@@ -43,6 +43,7 @@ footer {
     border-top: 2px solid rgba(255, 215, 0, 0.3);
     overflow: visible;
     position: relative;
+    z-index: 10;
 }
 
 /* PROFILI RESPONSIVI */
@@ -151,12 +152,12 @@ footer {
 }
 
 .card-hand .card:hover {
-    z-index: 100;
+    z-index: 9999;
     transform: scale(3);
 }
 
 .card-hand .card.clickable:hover {
-    z-index: 100;
+    z-index: 9999;
     transform: scale(3);
 }
 
@@ -416,10 +417,10 @@ footer {
     cursor: pointer;
 }
 
-/* Hover mano: ingrandimento x3 per leggibilità */
+/* Hover mano: ingrandimento x3, sopra a tutto (anche carte in campo) */
 .card-in-hand:hover {
     transform: scale(3);
-    z-index: 100;
+    z-index: 9999;
 }
 
 .card:hover {
