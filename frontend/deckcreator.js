@@ -5,39 +5,49 @@ const deckCardsDiv = document.getElementById("deckCards");
 const deckSelect = document.getElementById("deckSelect");
 
 let allCards = [];
+/** Deck attualmente selezionato: usato come unica fonte di verità per evitare reset del menu. */
+let currentDeckId = "";
+
 document.addEventListener("click", (e) => {
     console.log("Clicked element:", e.target);
 });
+
+function syncSelectToCurrentDeck() {
+    if (currentDeckId && deckSelect.value !== currentDeckId) {
+        deckSelect.value = currentDeckId;
+    }
+}
 
 /* ---------------- INIT ---------------- */
 
 async function init() {
     await loadDecks();
+    deckSelect.addEventListener("change", () => {
+        currentDeckId = deckSelect.value;
+        loadDeckCards();
+    });
     await loadAllCards();
     await loadDeckCards();
+    currentDeckId = deckSelect.value || "";
 }
 
 async function loadDecks() {
-    // i deck stanno solo nel db.json → li hardcodiamo o li carichi a parte
     const res = await fetch(`${API}/decksList`);
     const allDecks = await res.json();
-    console.log(allDecks);
     deckSelect.innerHTML = "";
     allDecks.forEach(deck => {
         const opt = document.createElement("option");
-        opt.value = deck.id;
+        opt.value = String(deck.id);
         opt.textContent = deck.name;
         deckSelect.appendChild(opt);
     });
-
-    deckSelect.addEventListener("change", loadDeckCards);
 }
 
 async function loadAllCards() {
     const res = await fetch(`${API}/cards`);
     allCards = await res.json();
 
-    allCardsDiv.innerHTML = "";
+    const fragment = document.createDocumentFragment();
     allCards.forEach(card => {
         const div = document.createElement("div");
         div.className = "card";
@@ -47,51 +57,61 @@ async function loadAllCards() {
         `;
         div.onclick = (e) => {
             e.preventDefault();
-            e.stopPropagation(); // ⬅ BLOCCA IL RELOAD
+            e.stopPropagation();
             addCardToDeck(card);
-        }
-
-
-        allCardsDiv.appendChild(div);
+        };
+        fragment.appendChild(div);
     });
+    allCardsDiv.innerHTML = "";
+    allCardsDiv.appendChild(fragment);
 }
 
-async function loadDeckCards() {
-    const faction = deckSelect.value;
+async function loadDeckCards(deckId) {
+    const faction = deckId != null ? String(deckId) : (currentDeckId || deckSelect.value);
+    if (!faction) return;
     const res = await fetch(`${API}/decks/${faction}`);
+    if (!res.ok) return;
     const deckCards = await res.json();
+    const list = Array.isArray(deckCards) ? deckCards : [];
 
-    deckCardsDiv.innerHTML = "";
-    deckCards.forEach(card => {
+    const fragment = document.createDocumentFragment();
+    list.forEach(card => {
         const div = document.createElement("div");
         div.className = "card";
         div.innerHTML = `
             <div class="card-name">${card.name}</div>
             <div class="quantity">Quantità: ${card.quantity}</div>
         `;
-
         div.addEventListener("click", (e) => {
             e.preventDefault();
             e.stopPropagation();
             removeCardFromDeck(card.id);
         });
-
-        deckCardsDiv.appendChild(div);
+        fragment.appendChild(div);
     });
+    deckCardsDiv.innerHTML = "";
+    deckCardsDiv.appendChild(fragment);
+    if (deckId != null) {
+        currentDeckId = String(deckId);
+        deckSelect.value = currentDeckId;
+    }
 }
 
 
 async function addCardToDeck(card) {
-    const faction = deckSelect.value;
+    const selectedDeckId = currentDeckId || deckSelect.value;
+    if (!selectedDeckId) return;
 
     try {
         await fetch(`${API}/decks`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ card, faction })
+            body: JSON.stringify({ card, faction: selectedDeckId })
         });
-
-        await loadDeckCards(); // ⬅ ora aspetta che il mazzo si aggiorni
+        currentDeckId = selectedDeckId;
+        await loadDeckCards(selectedDeckId);
+        deckSelect.value = currentDeckId;
+        setTimeout(syncSelectToCurrentDeck, 0);
     } catch (error) {
         console.error("Errore aggiungendo carta:", error);
     }
@@ -102,16 +122,19 @@ window.addEventListener("beforeunload", () => {
 });
 
 async function removeCardFromDeck(cardId) {
-    const faction = deckSelect.value;
+    const selectedDeckId = currentDeckId || deckSelect.value;
+    if (!selectedDeckId) return;
 
     try {
         await fetch(`${API}/decks`, {
             method: "DELETE",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ cardId, faction })
+            body: JSON.stringify({ cardId, faction: selectedDeckId })
         });
-
-        await loadDeckCards();
+        currentDeckId = selectedDeckId;
+        await loadDeckCards(selectedDeckId);
+        deckSelect.value = currentDeckId;
+        setTimeout(syncSelectToCurrentDeck, 0);
     } catch (error) {
         console.error("Errore rimuovendo carta:", error);
     }
