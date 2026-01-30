@@ -1149,6 +1149,66 @@
       "deckId": "1",
       "cardId": "065",
       "quantity": 3
+    },
+    {
+      "deckId": "1",
+      "cardId": "066",
+      "quantity": 3
+    },
+    {
+      "deckId": "1",
+      "cardId": "067",
+      "quantity": 3
+    },
+    {
+      "deckId": "1",
+      "cardId": "068",
+      "quantity": 3
+    },
+    {
+      "deckId": "1",
+      "cardId": "069",
+      "quantity": 3
+    },
+    {
+      "deckId": "1",
+      "cardId": "070",
+      "quantity": 3
+    },
+    {
+      "deckId": "1",
+      "cardId": "071",
+      "quantity": 3
+    },
+    {
+      "deckId": "1",
+      "cardId": "072",
+      "quantity": 3
+    },
+    {
+      "deckId": "1",
+      "cardId": "073",
+      "quantity": 10
+    },
+    {
+      "deckId": "1",
+      "cardId": "074",
+      "quantity": 5
+    },
+    {
+      "deckId": "1",
+      "cardId": "075",
+      "quantity": 1
+    },
+    {
+      "deckId": "1",
+      "cardId": "076",
+      "quantity": 7
+    },
+    {
+      "deckId": "1",
+      "cardId": "077",
+      "quantity": 3
     }
   ]
 }
