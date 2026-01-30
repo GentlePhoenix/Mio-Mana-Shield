@@ -1,39 +1,32 @@
-// Configurazione iniziale
+// =====================
+// CONFIGURAZIONE
+// =====================
 let playerDeckCards = [];
+let isShuffling = false;
 
-
-// Selettori DOM
+// =====================
+// SELETTORI DOM
+// =====================
 const playerHand = document.getElementById('player-hand');
 const playerBattlefield = document.getElementById('player-battlefield-area');
 const playerDeck = document.getElementById('player-deck');
 
-/**
- * Funzione per Pescare una carta
- */
-function drawCard() {
-    // Creiamo l'elemento immagine della carta
-    const cardImg = document.createElement('img');
-    cardImg.src = "assets/mana-shield-card-back.png"; // Inizia coperta o usa una logica per la faccia
-    cardImg.classList.add('card-back', 'clickable');
-
-    // Aggiungiamo l'evento click per GIOCARE la carta
-    cardImg.addEventListener('click', () => {
-        playCard(cardImg);
-    });
-
-    // Aggiungiamo alla mano con una piccola animazione
-    playerHand.appendChild(cardImg);
-    console.log("Carta pescata!");
-}
-
+// =====================
+// SHUFFLE LOGICO
+// =====================
 function shuffleDeck(deck) {
     for (let i = deck.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [deck[i], deck[j]] = [deck[j], deck[i]];
     }
 }
-function animateShuffleDeck() {
+
+// =====================
+// SHUFFLE VISIVO
+// =====================
+async function animateShuffleDeck() {
     const deckImg = playerDeck.querySelector("img");
+    isShuffling = true;
 
     let times = 6;
     const interval = setInterval(() => {
@@ -43,63 +36,110 @@ function animateShuffleDeck() {
         times--;
         if (times === 0) {
             clearInterval(interval);
+            isShuffling = false;
             console.log("Mazzo mescolato!");
         }
     }, 350);
 }
-function startGame() {
-    loadPlayerDeck();          // carica carte
-    shuffleDeck(playerDeckCards); // mescola logica
-    animateShuffleDeck();      // anima visivamente
 
+// =====================
+// AVVIO PARTITA (FIX)
+// =====================
+async function startGame() {
+    await loadPlayerDeck();            // ⬅ ORA ASPETTA
+    await shuffleDeck(playerDeckCards);
+    await animateShuffleDeck();
+    setInterval(() => {
     updateDeckCounter();
-    drawStartingHand();
+    drawStartingHand();}, 400);
 }
 
-/**
- * Funzione per Giocare una carta dalla mano al campo
- */
+// =====================
+// PESCA CARTA
+// =====================
 function drawCard() {
+    if (isShuffling) return;
     if (playerDeckCards.length === 0) return;
 
-    const card = playerDeckCards.pop(); // pesca dall'alto
+    const card = playerDeckCards.pop();
     updateDeckCounter();
 
-    const cardImg = document.createElement('img');
-    cardImg.src = card.image;
-    cardImg.classList.add('card-back', 'clickable');
+    const cardEl = document.createElement('div');
+    cardEl.className = "card";
+    cardEl.style.backgroundImage = `url(${card.background})`;
+    cardEl.innerHTML = `
+        <div class='cardContent'>
+                <h3 class='cardTitle'>${card.name}</h3>
+                <img class="cardImage" src="${card.image}" alt="${card.name}" />
+                <p class='cardDescription'>${card.effect || ''}</p>
+                <div class='cardAttributes'>
+                <p >${card.power || ''}</p>
+                <p >${card.life || ''}</p>
+                </div>
+            </div>
+    `;
+    
 
-    cardImg.addEventListener('click', () => playCard(cardImg));
-    playerHand.appendChild(cardImg);
+    cardEl.classList.add('clickable');
+
+    cardEl.addEventListener('click', () => playCard(cardEl));
+    playerHand.appendChild(cardEl);
 }
+
+// =====================
+// CONTATORE MAZZO
+// =====================
 function updateDeckCounter() {
     const counter = playerDeck.querySelector(".deck-count");
     counter.textContent = playerDeckCards.length;
 }
+
+// =====================
+// MANO INIZIALE
+// =====================
 function drawStartingHand() {
     for (let i = 0; i < 7; i++) {
         drawCard();
     }
 }
 
-function loadPlayerDeck() {
-    // Esempio: 38 carte
-    playerDeckCards = Array.from({ length: 38 }, (_, i) => ({
-        id: i,
-        image: "assets/mana-shield-card-back.png"
-    }));
+// =====================
+// CARICAMENTO MAZZO BACKEND
+// =====================
+async function loadPlayerDeck() {
+    const res = await fetch(`http://localhost:3000/decks/2`);
+    const cards = await res.json();
+
+    // 🔁 Espande le quantità in copie reali
+    playerDeckCards = cards.flatMap(card =>
+        Array.from({ length: card.quantity }, () => ({
+            id: card.id,
+            name: card.name,
+            image: card.image
+        }))
+    );
 }
 
-// Evento sul mazzo per pescare quando cliccato
+// =====================
+// GIOCA CARTA
+// =====================
+function playCard(cardElement) {
+    cardElement.classList.remove('clickable');
+    playerBattlefield.appendChild(cardElement);
+
+    cardElement.style.transform = "scale(1.2)";
+    setTimeout(() => cardElement.style.transform = "scale(1)", 200);
+}
+
+// =====================
+// EVENTI
+// =====================
 playerDeck.addEventListener('click', drawCard);
 
-// Peschiamo 7 carte all'inizio per testare
-for (let i = 0; i < 7; i++) {
-    drawCard();
-}
-
+// =====================
+// START
+// =====================
 startGame();
-// Background music
-const music = document.getElementById("bg-music");
 
+const music = document.getElementById("bg-music");
 music.play();

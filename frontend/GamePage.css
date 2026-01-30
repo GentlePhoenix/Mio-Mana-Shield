@@ -16,7 +16,8 @@ body {
 
     /* SFONDO RESPONSIVO */
     background-image: url("assets/mana-shield-battleground.png");
-    background-size: 100% 100%;
+    background-size: cover;
+
     /* Forza l'immagine a stare nei bordi dello schermo */
     background-position: center;
     background-repeat: no-repeat;
@@ -80,18 +81,32 @@ footer {
     flex: 1;
     justify-content: flex-end;
 }
+#player-game-container,
+#opponent-game-container {
+    justify-content: space-between;
+}
+
+.card-hand {
+    margin-right: 0;
+}
 
 .card-hand {
     display: flex;
-    gap: -2vw;
-    margin-right: 36.5%;
+    
     /* Sovrapposizione dinamica */
 }
-
+.card-hand img:first-child {
+    margin-left: 0;
+}
 /* REGOLA D'ORO PER LE CARTE: MAI PIÙ ALTE DEL CONTENITORE */
 .card-hand img,
-.card-back {
+#player-deck img,
+#opponent-deck img {
     height: 11vh;
+}
+
+.card-hand img,
+.card-back {
     /* Si adatta all'altezza della cornice */
     width: auto;
     border-radius: 5px;
@@ -99,11 +114,10 @@ footer {
     transition: transform 0.2s;
 }
 
-.clickable:hover {
+.card-hand img.clickable:hover {
     transform: translateY(-2vh) scale(1.1);
-    z-index: 10;
-    cursor: pointer;
 }
+
 
 /* 3. MAIN AREA (LA GRIGLIA DI GIOCO) */
 #main-area {
@@ -172,4 +186,73 @@ footer {
 
 .shuffling {
     animation: shuffle 0.4s ease-in-out;
+}
+.card-hand img {
+    position: relative;
+    z-index: 1;
+}
+.card-hand img:hover {
+    z-index: 50;
+}
+.card-hand img.clickable {
+    cursor: pointer;
+}
+.battlefield-zone img {
+    transition: transform 0.15s ease-out;
+}
+
+
+.card {
+    background-size: cover;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    width: 200px;
+    height: 300px;
+    overflow: hidden;
+    transition: transform 0.2s;
+    color: white;
+}
+
+.card:hover {
+    transform: scale(1.05);
+    cursor: pointer;
+}
+
+.cardTitle {
+    font-size: 1.4em;
+    margin: 2.5vh 1vh 0.5vh 1vh;
+    text-align: center;
+}
+
+.cardImage {
+    margin: 0px 0.5vh 0px 0.5vh;
+}
+
+.cardDescription {
+    font-size: 3vh;
+    margin: 10px;
+    text-align: center;
+}
+
+.cardAttributes {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    font-size: 30px;
+    margin: 25px 20px 0px 20px;
+}
+
+.cardAttribute {
+    font-size: 0.8em;
+    background-color: rgba(0, 0, 0, 0.6);
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+.cardContent {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
 }
