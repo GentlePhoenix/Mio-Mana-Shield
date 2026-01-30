@@ -42,6 +42,7 @@ footer {
     border-bottom: none;
     border-top: 2px solid rgba(255, 215, 0, 0.3);
     overflow: visible;
+    position: relative;
 }
 
 /* PROFILI RESPONSIVI */
@@ -82,26 +83,34 @@ footer {
     gap: 1.5vw;
     flex: 1;
     justify-content: flex-end;
-    min-width: 0; /* permette al flex di ridursi correttamente */
+    min-width: 0;
+    /* permette al flex di ridursi correttamente */
 }
+
 #player-game-container,
 #opponent-game-container {
     justify-content: space-between;
     overflow: visible;
 }
 
-/* Zona mano: altezza fissa così le carte possono usare 100%; overflow visible per hover */
+/* Mano centrata rispetto agli scudi: il mazzo resta a destra */
+#player-game-container {
+    justify-content: flex-end;
+}
+
+/* Zona mano: centrata rispetto agli scudi (centro schermo), gap 20px */
 #player-hand {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
     display: flex;
     align-items: flex-end;
-    justify-content: flex-start;
-    gap: 6px;
+    justify-content: center;
+    gap: 50px;
     flex-wrap: nowrap;
-    flex: 1;
     height: 11vh;
     min-height: 11vh;
     min-width: 120px;
-    margin-right: 0;
     overflow: visible;
 }
 
@@ -113,11 +122,13 @@ footer {
 .card-hand {
     display: flex;
     align-items: flex-end;
-    gap: 6px;
+    justify-content: center;
+    gap: 20px;
     flex-wrap: nowrap;
     height: 11vh;
     min-height: 11vh;
 }
+
 .card-hand img:first-child {
     margin-left: 0;
 }
@@ -133,19 +144,22 @@ footer {
     transition: transform 0.25s ease-out, z-index 0s;
     position: relative;
     z-index: 1;
-    font-size: 1.1vh;
+    font-size: 0.9vh;
     display: flex;
     flex-direction: column;
     overflow: hidden;
 }
+
 .card-hand .card:hover {
     z-index: 100;
-    transform: scale(2);
+    transform: scale(3);
 }
+
 .card-hand .card.clickable:hover {
     z-index: 100;
-    transform: scale(2);
+    transform: scale(3);
 }
+
 /* REGOLA D'ORO PER LE CARTE: MAI PIÙ ALTE DEL CONTENITORE */
 .card-hand img,
 #player-deck img,
@@ -255,48 +269,132 @@ footer {
     }
 
     /* Solo le img dirette (es. dorso mazzo), non le img dentro .card */
-    .card-hand > img {
+    .card-hand>img {
         height: 7vh;
     }
 }
 
 @keyframes shuffle {
-    0% { transform: translateX(0) rotate(0deg); }
-    25% { transform: translateX(-5px) rotate(-3deg); }
-    50% { transform: translateX(5px) rotate(3deg); }
-    75% { transform: translateX(-3px) rotate(-2deg); }
-    100% { transform: translateX(0) rotate(0deg); }
+    0% {
+        transform: translateX(0) rotate(0deg);
+    }
+
+    25% {
+        transform: translateX(-5px) rotate(-3deg);
+    }
+
+    50% {
+        transform: translateX(5px) rotate(3deg);
+    }
+
+    75% {
+        transform: translateX(-3px) rotate(-2deg);
+    }
+
+    100% {
+        transform: translateX(0) rotate(0deg);
+    }
 }
 
 .shuffling {
     animation: shuffle 0.4s ease-in-out;
 }
+
 .card-hand img {
     position: relative;
     z-index: 1;
 }
+
 .card-hand img:hover {
     z-index: 50;
 }
+
 .card-hand img.clickable {
     cursor: pointer;
 }
+
 .battlefield-zone img {
     transition: transform 0.15s ease-out;
 }
 
-/* Carte giocate: subito sotto la linea mediana, sopra gli scudi, senza ingrandire l'area */
+/* Carte giocate: stesse proporzioni della mano ma ingrandite x2; hover x2 */
 #player-battlefield-area {
     align-items: flex-end;
     padding-bottom: 2px;
+    overflow: visible;
 }
 
 #player-battlefield-area .card {
+    height: 22vh;
     max-height: 85%;
-    height: auto;
-    min-width: 70px;
-    max-width: 9vw;
+    aspect-ratio: 2 / 3;
+    width: auto;
+    min-width: 80px;
+    max-width: 14vw;
     flex-shrink: 0;
+    font-size: 1.8vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+    transform-origin: center bottom;
+    transition: transform 0.25s ease-out;
+    cursor: pointer;
+}
+
+/* Hover x2 sulle carte già in campo */
+#player-battlefield-area .card:hover {
+    z-index: 100;
+    transform: scale(2);
+}
+
+/* Contenuto carte in campo: stesse proporzioni della mano (em e %) */
+#player-battlefield-area .card .cardContent {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    padding: 4% 3%;
+    gap: 2%;
+    min-height: 0;
+}
+
+#player-battlefield-area .card .cardImage {
+    flex: 1;
+    min-height: 0;
+    max-height: 48%;
+    width: auto;
+    margin: 0 auto;
+    object-fit: contain;
+    object-position: center;
+}
+
+#player-battlefield-area .card .cardDescription {
+    font-size: 0.6em;
+    margin: 0;
+    line-height: 1.1;
+    text-align: center;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+#player-battlefield-area .card .cardAttributes {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.75em;
+    margin: 2% 0 0;
+    gap: 4%;
+    flex-shrink: 0;
+}
+
+#player-battlefield-area .card .cardAttributes p {
+    margin: 0;
+    font-size: 1em;
 }
 
 
@@ -318,9 +416,9 @@ footer {
     cursor: pointer;
 }
 
-/* Hover mano: ingrandimento x2 per leggibilità (sovrascrive scale 1.05 generico) */
+/* Hover mano: ingrandimento x3 per leggibilità */
 .card-in-hand:hover {
-    transform: scale(2);
+    transform: scale(3);
     z-index: 100;
 }
 
@@ -333,6 +431,21 @@ footer {
     font-size: 1.4em;
     margin: 2.5vh 1vh 0.5vh 1vh;
     text-align: center;
+}
+
+/* Titoli: più piccoli, leggibili per intero (wrap se necessario) */
+.card-hand .card .cardTitle,
+#player-battlefield-area .card .cardTitle {
+    font-size: 1em;
+    line-height: 1.1;
+    margin: 0;
+    padding: 0 2%;
+    text-align: center;
+    flex-shrink: 0;
+    white-space: normal;
+    overflow: visible;
+    word-break: break-word;
+    max-width: 100%;
 }
 
 .cardImage {
@@ -364,17 +477,6 @@ footer {
     min-height: 0;
 }
 
-.card-hand .card .cardTitle {
-    font-size: 1.35em;
-    margin: 0;
-    line-height: 1.15;
-    text-align: center;
-    flex-shrink: 0;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
 .card-hand .card .cardImage {
     flex: 1;
     min-height: 0;
@@ -386,12 +488,12 @@ footer {
 }
 
 .card-hand .card .cardDescription {
-    font-size: 0.7em;
+    font-size: 0.6em;
     margin: 0;
     line-height: 1.1;
     text-align: center;
     display: -webkit-box;
-    -webkit-line-clamp: 2;
+    -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
     flex-shrink: 0;
@@ -401,7 +503,7 @@ footer {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 0.9em;
+    font-size: 0.75em;
     margin: 2% 0 0;
     gap: 4%;
     flex-shrink: 0;
