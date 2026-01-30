@@ -41,6 +41,7 @@ footer {
 footer {
     border-bottom: none;
     border-top: 2px solid rgba(255, 215, 0, 0.3);
+    overflow: visible;
 }
 
 /* PROFILI RESPONSIVI */
@@ -86,41 +87,57 @@ footer {
 #player-game-container,
 #opponent-game-container {
     justify-content: space-between;
+    overflow: visible;
 }
 
-/* Zona mano: resta sempre visibile e occupa spazio anche con poche/zero carte */
+/* Zona mano: resta sempre visibile; overflow visible per hover ingrandito */
 #player-hand {
     display: flex;
     align-items: flex-end;
     justify-content: flex-start;
-    gap: 8px;
+    gap: 6px;
     flex-wrap: nowrap;
     flex: 1;
     min-height: 12vh;
     min-width: 120px;
     margin-right: 0;
+    overflow: visible;
 }
 
 .card-hand {
     margin-right: 0;
+    overflow: visible;
 }
 
 .card-hand {
     display: flex;
     align-items: flex-end;
-    gap: 8px;
+    gap: 6px;
     flex-wrap: nowrap;
     min-height: 12vh;
 }
 .card-hand img:first-child {
     margin-left: 0;
 }
-/* Carte in mano: altezza contenuta nel footer */
+
+/* Carte in mano: miniatura (formato ridotto), intere ma piccole */
 .card-hand .card {
-    height: 11vh;
+    height: 6.5vh;
     width: auto;
-    min-width: 70px;
-    max-width: 8vw;
+    min-width: 44px;
+    max-width: 4.5vw;
+    transform-origin: center bottom;
+    transition: transform 0.25s ease-out, z-index 0s;
+    position: relative;
+    z-index: 1;
+}
+.card-hand .card:hover {
+    z-index: 100;
+    transform: scale(2);
+}
+.card-hand .card.clickable:hover {
+    z-index: 100;
+    transform: scale(2);
 }
 /* REGOLA D'ORO PER LE CARTE: MAI PIÙ ALTE DEL CONTENITORE */
 .card-hand img,
@@ -287,9 +304,10 @@ footer {
     cursor: pointer;
 }
 
-.card-in-hand.clickable:hover {
-    transform: translateY(-8px) scale(1.05);
-    z-index: 20;
+/* Hover mano: ingrandimento x2 per leggibilità (sovrascrive scale 1.05 generico) */
+.card-in-hand:hover {
+    transform: scale(2);
+    z-index: 100;
 }
 
 .card:hover {
@@ -319,6 +337,33 @@ footer {
     align-items: flex-end;
     font-size: 30px;
     margin: 25px 20px 0px 20px;
+}
+
+/* In mano (miniatura): contenuto ridotto per vedere la carta intera */
+.card-hand .card .cardTitle {
+    font-size: 0.5em;
+    margin: 2px 1px 1px 1px;
+}
+.card-hand .card .cardImage {
+    margin: 0 1px;
+    max-height: 2.2vh;
+    object-fit: contain;
+}
+.card-hand .card .cardDescription {
+    font-size: 0.35em;
+    margin: 2px;
+    line-height: 1.1;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.card-hand .card .cardAttributes {
+    font-size: 0.4em;
+    margin: 2px 3px 0 3px;
+}
+.card-hand .card .cardContent {
+    padding: 1px;
 }
 
 .cardAttribute {

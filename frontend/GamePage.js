@@ -1,6 +1,7 @@
 // =====================
 // CONFIGURAZIONE
 // =====================
+const DECK_SIZE = 50;
 let playerDeckCards = [];
 let isShuffling = false;
 const CARD_BACK_URL = 'assets/mana-shield-card-back.png';
@@ -70,12 +71,17 @@ function drawShields() {
 // AVVIO PARTITA
 // =====================
 async function startGame() {
-    await loadPlayerDeck();
-    shuffleDeck(playerDeckCards);
-    await animateShuffleDeck();
-    drawShields();           // 5 carte coperte negli scudi
-    drawStartingHand();     // 7 carte scoperte in mano
-    updateDeckCounter();
+    try {
+        await loadPlayerDeck();  // espande quantità e verifica che siano esattamente DECK_SIZE (50)
+        shuffleDeck(playerDeckCards);
+        await animateShuffleDeck();
+        drawShields();           // 5 carte coperte negli scudi
+        drawStartingHand();     // 7 carte scoperte in mano
+        updateDeckCounter();
+    } catch (err) {
+        console.error(err);
+        alert(err.message || "Errore nel caricamento del mazzo.");
+    }
 }
 
 // =====================
@@ -128,12 +134,37 @@ function drawStartingHand() {
 // =====================
 // CARICAMENTO MAZZO BACKEND
 // =====================
+/**
+ * Espande le voci del mazzo (card + quantity) in un array di singole carte.
+ * Ogni carta ripetuta tante volte quanto indicato in quantity.
+ */
+function expandDeckByQuantity(deckCards) {
+    const expanded = [];
+    for (const entry of deckCards) {
+        const qty = Math.max(0, parseInt(entry.quantity, 10) || 0);
+        const cardCopy = { ...entry };
+        delete cardCopy.quantity;
+        for (let i = 0; i < qty; i++) {
+            expanded.push({ ...cardCopy });
+        }
+    }
+    return expanded;
+}
+
 async function loadPlayerDeck() {
     const res = await fetch(`http://localhost:3000/decks/2`);
-    const cards = await res.json();
+    if (!res.ok) throw new Error("Mazzo non caricabile");
+    const deckCards = await res.json();
+    const list = Array.isArray(deckCards) ? deckCards : [];
 
-    // 🔁 Espande le quantità in copie reali
-    playerDeckCards = cards;
+    // Espande le quantità: ogni carta ripetuta N volte → array di carte singole
+    playerDeckCards = expandDeckByQuantity(list);
+
+    const total = playerDeckCards.length;
+    if (total !== DECK_SIZE) {
+        console.error(`Il mazzo ha ${total} carte, richieste ${DECK_SIZE}. Controlla le quantità nel deck.`);
+        throw new Error(`Il mazzo deve avere esattamente ${DECK_SIZE} carte (attualmente: ${total}). Modifica il mazzo nel Deck Creator.`);
+    }
 }
 
 // =====================
