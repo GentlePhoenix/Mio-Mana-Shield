@@ -26,6 +26,8 @@ import { fileURLToPath } from "url";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
+const dbPath = path.join(__dirname, "data", "db.json");
+
 // cartella uploads reale
 const uploadsPath = path.join(__dirname, "../backend/uploads");
 
@@ -52,18 +54,51 @@ app.post("/cards", upload.fields([{ name: 'image' }, { name: 'background' }]), (
         card.life = body.life;
     }
 
-    const filePath = './data/db.json';
-    const db = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
+    const db = JSON.parse(fs.readFileSync(dbPath, 'utf-8'));
     db.cards.push(card);
-    fs.writeFileSync(filePath, JSON.stringify(db, null, 2));
+    fs.writeFileSync(dbPath, JSON.stringify(db, null, 2));
 
     res.json({ success: true, card });
 });
 
-// Il resto delle route rimane uguale
 app.get("/cards", (req, res) => {
-    const db = JSON.parse(fs.readFileSync('./data/db.json', 'utf-8'));
+    const db = JSON.parse(fs.readFileSync(dbPath, 'utf-8'));
     res.json(db.cards);
+});
+
+app.get("/cards/:id", (req, res) => {
+    const db = JSON.parse(fs.readFileSync(dbPath, 'utf-8'));
+    const card = db.cards.find(c => c.id === req.params.id);
+    if (!card) return res.status(404).json({ error: "Card not found" });
+    res.json(card);
+});
+
+app.put("/cards/:id", upload.fields([{ name: 'image' }, { name: 'background' }]), (req, res) => {
+    const fileData = req.files || {};
+    const body = req.body;
+    const cardId = req.params.id;
+
+    const db = JSON.parse(fs.readFileSync(dbPath, 'utf-8'));
+    const index = db.cards.findIndex(c => c.id === cardId);
+    if (index === -1) return res.status(404).json({ error: "Card not found" });
+
+    const existing = db.cards[index];
+    const card = {
+        id: body.id || existing.id,
+        name: body.name || existing.name,
+        type: body.type || existing.type,
+        effect: body.effect !== undefined ? body.effect : existing.effect,
+        image: fileData.image ? '../backend/uploads/' + fileData.image[0].filename : existing.image,
+        background: fileData.background ? '../backend/uploads/' + fileData.background[0].filename : existing.background
+    };
+    if (body.type === "creatures" || existing.type === "creatures") {
+        card.power = body.power !== undefined ? body.power : existing.power;
+        card.life = body.life !== undefined ? body.life : existing.life;
+    }
+
+    db.cards[index] = card;
+    fs.writeFileSync(dbPath, JSON.stringify(db, null, 2));
+    res.json({ success: true, card });
 });
 
 app.post("/decks", (req, res) => {
@@ -72,16 +107,14 @@ app.post("/decks", (req, res) => {
         if (!faction) {
             return res.status(400).json({ error: "Faction is required" });
         }
-        const filePath = `./data/db.json`;
-
-        const db = JSON.parse(fs.readFileSync(filePath, "utf-8"));
+        const db = JSON.parse(fs.readFileSync(dbPath, "utf-8"));
         if (db.deckCards.find(entry => entry.deckId === faction && entry.cardId === card.id)) {
             db.deckCards.find(entry => entry.deckId === faction && entry.cardId === card.id).quantity += 1;
-            fs.writeFileSync(filePath, JSON.stringify(db, null, 2));
+            fs.writeFileSync(dbPath, JSON.stringify(db, null, 2));
             return res.json({ success: true });
         }else{
             db.deckCards.push({ deckId: faction, cardId: card.id, quantity: 1 });
-            fs.writeFileSync(filePath, JSON.stringify(db, null, 2));
+            fs.writeFileSync(dbPath, JSON.stringify(db, null, 2));
             res.json({ success: true });
         }
     } catch (error) {
@@ -96,9 +129,7 @@ app.get("/decks/:faction", (req, res) => {
         if (!faction) {
             return res.status(400).json({ error: "Faction parameter is required" });
         }
-        const filePath = `./data/db.json`;
-        
-        const db = JSON.parse(fs.readFileSync(filePath, "utf-8"));
+        const db = JSON.parse(fs.readFileSync(dbPath, "utf-8"));
         const deckCards = db.deckCards.filter(entry => entry.deckId === faction).map(entry => {
                 const cardDetails = db.cards.find(card => card.id === entry.cardId);
                 return { ...cardDetails, quantity: entry.quantity };
@@ -117,8 +148,7 @@ app.delete("/decks", (req, res) => {
             return res.status(400).json({ error: "cardId and faction are required" });
         }
 
-        const filePath = "./data/db.json";
-        const db = JSON.parse(fs.readFileSync(filePath, "utf-8"));
+        const db = JSON.parse(fs.readFileSync(dbPath, "utf-8"));
 
         const entryIndex = db.deckCards.findIndex(
             e => e.deckId === String(faction) && e.cardId === String(cardId)
@@ -134,7 +164,7 @@ app.delete("/decks", (req, res) => {
             db.deckCards.splice(entryIndex, 1);
         }
 
-        fs.writeFileSync(filePath, JSON.stringify(db, null, 2));
+        fs.writeFileSync(dbPath, JSON.stringify(db, null, 2));
         res.json({ success: true });
     } catch (err) {
         console.error("Error removing card:", err);
@@ -143,7 +173,7 @@ app.delete("/decks", (req, res) => {
 });
 
 app.get("/decksList", (req, res) => {
-    const db = JSON.parse(fs.readFileSync('./data/db.json', 'utf-8'));
+    const db = JSON.parse(fs.readFileSync(dbPath, 'utf-8'));
     res.json(db.decks);
 });
 app.listen(3000, () => console.log("Server running"));

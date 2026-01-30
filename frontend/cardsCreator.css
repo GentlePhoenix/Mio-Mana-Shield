@@ -1,13 +1,392 @@
-#cardForm {
-    display: flex;
-    justify-content: center;
-    align-items: baseline;
-    flex-direction: column;
-    gap: 2px;
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --bg-dark: #0f1419;
+    --bg-card: #1a2332;
+    --bg-input: #242f3f;
+    --border: #2d3d52;
+    --border-focus: #4a9b8e;
+    --text: #e8edf2;
+    --text-muted: #8b9cad;
+    --accent: #4a9b8e;
+    --accent-hover: #5db8a9;
+    --accent-glow: rgba(74, 155, 142, 0.35);
+    --danger: #c75c6f;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.25);
 }
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background: linear-gradient(145deg, var(--bg-dark) 0%, #16202a 50%, #0f1419 100%);
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    color: var(--text);
+    line-height: 1.5;
+}
+
+/* Layout a due colonne: form a sinistra, anteprima a destra */
+.creator-layout {
+    display: flex;
+    min-height: 100vh;
+    align-items: stretch;
+}
+
+.form-panel {
+    flex: 0 0 auto;
+    width: 50vw;
+    max-width: 100%;
+    padding: 1.5rem 1.5rem 2rem;
+    overflow-y: auto;
+    border-right: 1px solid var(--border);
+    background: rgba(26, 35, 50, 0.6);
+}
+
+.preview-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    min-width: 0;
+}
+
+.preview-label {
+    margin: 0 0 1rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    letter-spacing: 0.02em;
+}
+
+/* Anteprima carta (stile come nel catalogo, dimensioni maggiori per osservabilità) */
+.card-preview {
+    width: 320px;
+    height: 460px;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--border);
+    background-size: cover;
+    background-position: center;
+    background-color: var(--bg-card);
+    color: #fff;
+}
+
+.card-preview-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    padding: 0;
+}
+
+.card-preview-title {
+    font-size: 3vh;
+    margin: 18px 12px 6px;
+    text-align: center;
+    line-height: 1.2;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.card-preview-image {
+    flex: 1;
+    object-fit: contain;
+    max-height: 180px;
+    margin: 0 12px;
+    min-height: 90px;
+}
+
+.card-preview-effect {
+    font-size: 1.05rem;
+    margin: 12px 16px;
+    text-align: center;
+    line-height: 1.35;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.card-preview-attributes {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.75rem;
+    font-weight: 600;
+    margin: 18px 22px 22px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+#cardForm {
+    margin: 0 0 1.25rem;
+    padding: 1.25rem 1.5rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem 1.25rem;
+}
+
+#cardForm h1 {
+    margin: 0 0 0.25rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    text-align: center;
+    color: var(--text);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.75rem;
+    grid-column: 1 / -1;
+}
+
+#cardForm .form-full {
+    grid-column: 1 / -1;
+}
+
+#cardForm button[type="submit"] {
+    grid-column: 1 / -1;
+}
+
 .input {
     display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 10px;
+    flex-direction: column;
+    gap: 0.4rem;
+    align-items: flex-start;
+    min-width: 0;
+}
+
+.input p {
+    margin: 0;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    letter-spacing: 0.02em;
+}
+
+/* Input in celle a due colonne: larghezza contenuta e proporzionata */
+.input input[type="text"],
+.input input[type="number"],
+.input select {
+    width: 100%;
+    max-width: 230px;
+    padding: 0.6rem 0.85rem;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--text);
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* Campi a tutta larghezza (Effect, Type): max-width più ampio ma non eccessivo */
+#cardForm .form-full input,
+#cardForm .form-full select {
+    max-width: 420px;
+}
+
+.input input::placeholder {
+    color: var(--text-muted);
+    opacity: 0.8;
+}
+
+.input input:focus,
+.input select:focus {
+    outline: none;
+    border-color: var(--border-focus);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.input input[type="file"] {
+    width: 100%;
+    max-width: 220px;
+    padding: 0.5rem 0;
+    font-family: inherit;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    background: transparent;
+    border: 1px dashed var(--border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+}
+
+#cardForm .form-full input[type="file"] {
+    max-width: 420px;
+}
+
+.input input[type="file"]:hover {
+    border-color: var(--border-focus);
+    color: var(--text);
+}
+
+.input input[type="file"]::file-selector-button {
+    margin-right: 1rem;
+    padding: 0.4rem 0.75rem;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--bg-dark);
+    background: var(--accent);
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.input input[type="file"]::file-selector-button:hover {
+    background: var(--accent-hover);
+}
+
+#cardForm button[type="submit"] {
+    margin-top: 0.5rem;
+    padding: 0.9rem 1.5rem;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #fff;
+    background: linear-gradient(135deg, var(--accent) 0%, #3d8277 100%);
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.15s, box-shadow 0.2s, filter 0.2s;
+}
+
+#cardForm button[type="submit"]:hover {
+    filter: brightness(1.08);
+    box-shadow: 0 4px 20px var(--accent-glow);
+}
+
+#cardForm button[type="submit"]:active {
+    transform: scale(0.98);
+}
+
+/* Nav buttons */
+.nav-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: center;
+}
+
+.nav-buttons button {
+    padding: 0.65rem 1.25rem;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text);
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s, color 0.2s;
+}
+
+.nav-buttons button:hover {
+    background: var(--border);
+    border-color: var(--text-muted);
+    color: var(--text);
+}
+
+.optional-hint {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 0.25rem;
+    font-weight: 400;
+}
+
+/* Tipo select styling extra */
+#typeselector {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='%238b9cad'%3E%3Cpath d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    padding-right: 2.25rem;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .creator-layout {
+        flex-direction: column;
+    }
+
+    .form-panel {
+        width: 100%;
+        max-width: 680px;
+        margin: 0 auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .preview-panel {
+        min-height: 380px;
+    }
+}
+
+@media (max-width: 560px) {
+    .form-panel {
+        padding: 1rem;
+    }
+
+    #cardForm {
+        grid-template-columns: 1fr;
+        padding: 1rem;
+        gap: 1rem;
+    }
+
+    #cardForm .form-full,
+    #cardForm button[type="submit"] {
+        grid-column: 1;
+    }
+
+    #cardForm h1 {
+        font-size: 1.4rem;
+    }
+
+    .input input[type="text"],
+    .input input[type="number"],
+    .input select {
+        padding: 0.65rem 0.9rem;
+        max-width: none;
+    }
+
+    #cardForm .form-full input,
+    #cardForm .form-full select {
+        max-width: none;
+    }
+
+    .input input[type="file"] {
+        max-width: none;
+    }
+
+    .card-preview {
+        width: 260px;
+        height: 375px;
+    }
+
+    .card-preview-title {
+        font-size: 1.25rem;
+    }
+
+    .card-preview-image {
+        max-height: 140px;
+    }
+
+    .card-preview-effect {
+        font-size: 0.95rem;
+    }
+
+    .card-preview-attributes {
+        font-size: 1.4rem;
+    }
 }

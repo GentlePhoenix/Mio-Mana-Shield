@@ -14,6 +14,7 @@ const showCards = async () => {
         cards.forEach(card => {
             const cardElement = document.createElement('div');
             cardElement.className = 'card';
+            cardElement.dataset.cardId = card.id;
             cardElement.style.backgroundImage = `url(${card.background || ''})`;
             cardElement.innerHTML = `
             <div class='cardContent'>
@@ -26,6 +27,9 @@ const showCards = async () => {
                 </div>
             </div>
             `;
+            cardElement.addEventListener('click', () => {
+                window.location.href = `cardsCreator.html?edit=${encodeURIComponent(card.id)}`;
+            });
             cardsContainer.appendChild(cardElement);
         });
     }
