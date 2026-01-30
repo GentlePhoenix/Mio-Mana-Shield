@@ -44,7 +44,7 @@
       "type": "creatures",
       "effect": " ",
       "image": "../backend/uploads/artic-fox-1769608693674.png",
-      "background": "../backend/uploads/mana-shield-front-card-background-gray-1769764734783.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769768947338.png",
       "power": "4",
       "life": "3"
     },
@@ -54,7 +54,7 @@
       "type": "creatures",
       "effect": " ",
       "image": "../backend/uploads/artic-lynx-1769609436899.png",
-      "background": "../backend/uploads/mana-shield-front-card-background-gray-1769765298754.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769768968032.png",
       "power": "7",
       "life": "5"
     },
@@ -64,7 +64,7 @@
       "type": "creatures",
       "effect": " ",
       "image": "../backend/uploads/artic-seal-1769609535286.png",
-      "background": "../backend/uploads/mana-shield-front-card-background-gray-1769765326832.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769768989300.png",
       "power": "3",
       "life": "5"
     },
@@ -74,7 +74,7 @@
       "type": "creatures",
       "effect": " ",
       "image": "../backend/uploads/artic-wolf-1769609608576.png",
-      "background": "../backend/uploads/mana-shield-front-card-background-gray-1769765405792.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769769004215.png",
       "power": "6",
       "life": "4"
     },
@@ -84,7 +84,7 @@
       "type": "creatures",
       "effect": " ",
       "image": "../backend/uploads/penguin-1769609698578.png",
-      "background": "../backend/uploads/mana-shield-front-card-background-gray-1769765443289.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769769020078.png",
       "power": "1",
       "life": "1"
     },
@@ -94,7 +94,7 @@
       "type": "creatures",
       "effect": " ",
       "image": "../backend/uploads/polar-bear-1769610442198.png",
-      "background": "../backend/uploads/mana-shield-front-card-background-gray-1769765470123.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769769037263.png",
       "power": "8",
       "life": "7"
     },
@@ -104,7 +104,7 @@
       "type": "creatures",
       "effect": " ",
       "image": "../backend/uploads/snowy-owl-1769610590390.png",
-      "background": "../backend/uploads/mana-shield-front-card-background-gray-1769765505974.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769769047999.png",
       "power": "4",
       "life": "1"
     },
@@ -114,7 +114,7 @@
       "type": "creatures",
       "effect": " ",
       "image": "../backend/uploads/walrus-1769610710491.png",
-      "background": "../backend/uploads/mana-shield-front-card-background-gray-1769765519843.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769769112067.png",
       "power": "5",
       "life": "7"
     },
@@ -124,7 +124,7 @@
       "type": "creatures",
       "effect": " ",
       "image": "../backend/uploads/camel-1769610843377.png",
-      "background": "../backend/uploads/mana-shield-front-card-background-yellow-1769610843399.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769769246648.png",
       "power": "2",
       "life": "4"
     },
@@ -134,7 +134,7 @@
       "type": "creatures",
       "effect": " ",
       "image": "../backend/uploads/caracal-1769610903541.png",
-      "background": "../backend/uploads/mana-shield-front-card-background-yellow-1769610903561.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769769256844.png",
       "power": "7",
       "life": "5"
     },
@@ -144,7 +144,7 @@
       "type": "creatures",
       "effect": " ",
       "image": "../backend/uploads/coyote-1769610982800.png",
-      "background": "../backend/uploads/mana-shield-front-card-background-yellow-1769610982817.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769769267530.png",
       "power": "4",
       "life": "3"
     },
@@ -154,7 +154,7 @@
       "type": "creatures",
       "effect": " ",
       "image": "../backend/uploads/falcon-1769611049164.png",
-      "background": "../backend/uploads/mana-shield-front-card-background-yellow-1769611049184.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769769277578.png",
       "power": "4",
       "life": "1"
     },
@@ -164,7 +164,7 @@
       "type": "creatures",
       "effect": " ",
       "image": "../backend/uploads/fennec-fox-1769611088006.png",
-      "background": "../backend/uploads/mana-shield-front-card-background-yellow-1769611088021.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769769288296.png",
       "power": "3",
       "life": "2"
     },
@@ -174,7 +174,7 @@
       "type": "creatures",
       "effect": " ",
       "image": "../backend/uploads/oryx-1769611185692.png",
-      "background": "../backend/uploads/mana-shield-front-card-background-yellow-1769611185712.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769769302382.png",
       "power": "4",
       "life": "4"
     },
@@ -184,7 +184,7 @@
       "type": "creatures",
       "effect": " ",
       "image": "../backend/uploads/scorpion-1769611309082.png",
-      "background": "../backend/uploads/mana-shield-front-card-background-yellow-1769611309090.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769769336882.png",
       "power": "1",
       "life": "1"
     },
@@ -194,7 +194,7 @@
       "type": "creatures",
       "effect": " ",
       "image": "../backend/uploads/snake-1769611380415.png",
-      "background": "../backend/uploads/mana-shield-front-card-background-yellow-1769611380432.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769769350732.png",
       "power": "5",
       "life": "2"
     },
@@ -204,7 +204,7 @@
       "type": "creatures",
       "effect": " ",
       "image": "../backend/uploads/baboon-1769611455608.png",
-      "background": "../backend/uploads/mana-shield-front-card-background-green-1769611455625.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769769367049.png",
       "power": "5",
       "life": "3"
     },
@@ -214,7 +214,7 @@
       "type": "creatures",
       "effect": " ",
       "image": "../backend/uploads/cobra-1769611565626.png",
-      "background": "../backend/uploads/mana-shield-front-card-background-green-1769611565634.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769769380099.png",
       "power": "6",
       "life": "2"
     },
@@ -224,7 +224,7 @@
       "type": "creatures",
       "effect": " ",
       "image": "../backend/uploads/gorilla-1769611704258.png",
-      "background": "../backend/uploads/mana-shield-front-card-background-green-1769611704269.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769769395198.png",
       "power": "7",
       "life": "7"
     },
@@ -234,7 +234,7 @@
       "type": "creatures",
       "effect": " ",
       "image": "../backend/uploads/jaguar-1769611768413.png",
-      "background": "../backend/uploads/mana-shield-front-card-background-green-1769611768421.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769769410966.png",
       "power": "8",
       "life": "6"
     },
@@ -244,7 +244,7 @@
       "type": "creatures",
       "effect": " ",
       "image": "../backend/uploads/orangutan-1769611827695.png",
-      "background": "../backend/uploads/mana-shield-front-card-background-green-1769611827714.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769769423278.png",
       "power": "3",
       "life": "5"
     },
@@ -254,7 +254,7 @@
       "type": "creatures",
       "effect": " ",
       "image": "../backend/uploads/panther-1769611883180.png",
-      "background": "../backend/uploads/mana-shield-front-card-background-green-1769611883202.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769769431779.png",
       "power": "8",
       "life": "6"
     },
@@ -264,7 +264,7 @@
       "type": "creatures",
       "effect": " ",
       "image": "../backend/uploads/tiger-1769611930893.png",
-      "background": "../backend/uploads/mana-shield-front-card-background-green-1769611930898.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769769442266.png",
       "power": "9",
       "life": "7"
     },
@@ -274,7 +274,7 @@
       "type": "creatures",
       "effect": " ",
       "image": "../backend/uploads/toucan-1769612176986.png",
-      "background": "../backend/uploads/mana-shield-front-card-background-green-1769612176993.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769769456300.png",
       "power": "1",
       "life": "1"
     },
@@ -284,7 +284,7 @@
       "type": "creatures",
       "effect": " ",
       "image": "../backend/uploads/bear-1769612285631.png",
-      "background": "../backend/uploads/mana-shield-front-card-background-red-1769612285642.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769769476048.png",
       "power": "8",
       "life": "7"
     },
@@ -294,7 +294,7 @@
       "type": "creatures",
       "effect": " ",
       "image": "../backend/uploads/boar-1769612355229.png",
-      "background": "../backend/uploads/mana-shield-front-card-background-red-1769612355236.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769769485948.png",
       "power": "5",
       "life": "4"
     },
@@ -304,7 +304,7 @@
       "type": "creatures",
       "effect": " ",
       "image": "../backend/uploads/eagle-1769612401771.png",
-      "background": "../backend/uploads/mana-shield-front-card-background-red-1769612401785.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769769496171.png",
       "power": "4",
       "life": "1"
     },
@@ -314,7 +314,7 @@
       "type": "creatures",
       "effect": " ",
       "image": "../backend/uploads/ibex-1769612484447.png",
-      "background": "../backend/uploads/mana-shield-front-card-background-red-1769612484454.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769769517382.png",
       "power": "3",
       "life": "3"
     },
@@ -324,7 +324,7 @@
       "type": "creatures",
       "effect": " ",
       "image": "../backend/uploads/marmot-1769612606160.png",
-      "background": "../backend/uploads/mana-shield-front-card-background-red-1769612606166.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769769530881.png",
       "power": "1",
       "life": "1"
     },
@@ -334,7 +334,7 @@
       "type": "creatures",
       "effect": " ",
       "image": "../backend/uploads/moose-1769612689612.png",
-      "background": "../backend/uploads/mana-shield-front-card-background-red-1769612689618.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769769542496.png",
       "power": "5",
       "life": "7"
     },
@@ -344,7 +344,7 @@
       "type": "creatures",
       "effect": " ",
       "image": "../backend/uploads/stag-1769612750346.png",
-      "background": "../backend/uploads/mana-shield-front-card-background-red-1769612750350.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769769553979.png",
       "power": "5",
       "life": "5"
     },
@@ -354,7 +354,7 @@
       "type": "creatures",
       "effect": " ",
       "image": "../backend/uploads/wolf-1769612818061.png",
-      "background": "../backend/uploads/mana-shield-front-card-background-red-1769612818071.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769769567701.png",
       "power": "6",
       "life": "4"
     },
@@ -364,7 +364,7 @@
       "type": "creatures",
       "effect": " ",
       "image": "../backend/uploads/blue-whale-1769612890979.png",
-      "background": "../backend/uploads/mana-shield-front-card-background-blue-1769612890985.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769769590449.png",
       "power": "2",
       "life": "9"
     },
@@ -374,7 +374,7 @@
       "type": "creatures",
       "effect": " ",
       "image": "../backend/uploads/dolphin-1769612959262.png",
-      "background": "../backend/uploads/mana-shield-front-card-background-blue-1769612959268.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769769602249.png",
       "power": "2",
       "life": "4"
     },
@@ -384,7 +384,7 @@
       "type": "creatures",
       "effect": " ",
       "image": "../backend/uploads/great-white-shark-1769613007295.png",
-      "background": "../backend/uploads/mana-shield-front-card-background-blue-1769613007301.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769769614599.png",
       "power": "9",
       "life": "7"
     },
@@ -394,7 +394,7 @@
       "type": "creatures",
       "effect": " ",
       "image": "../backend/uploads/hammerhead-shark-1769613154496.png",
-      "background": "../backend/uploads/mana-shield-front-card-background-blue-1769613154501.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769769624398.png",
       "power": "6",
       "life": "5"
     },
@@ -404,7 +404,7 @@
       "type": "creatures",
       "effect": " ",
       "image": "../backend/uploads/moray-1769686383633.png",
-      "background": "../backend/uploads/mana-shield-front-card-background-blue-1769686383642.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769769635946.png",
       "power": "4",
       "life": "2"
     },
@@ -414,7 +414,7 @@
       "type": "creatures",
       "effect": " ",
       "image": "../backend/uploads/sea-turtle-1769686537121.png",
-      "background": "../backend/uploads/mana-shield-front-card-background-blue-1769686537142.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769769647728.png",
       "power": "1",
       "life": "5"
     },
@@ -424,7 +424,7 @@
       "type": "creatures",
       "effect": " ",
       "image": "../backend/uploads/sperm-whale-1769686744270.png",
-      "background": "../backend/uploads/mana-shield-front-card-background-blue-1769686744281.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769769660899.png",
       "power": "3",
       "life": "9"
     },
@@ -434,7 +434,7 @@
       "type": "creatures",
       "effect": " ",
       "image": "../backend/uploads/swordfish-1769686807472.png",
-      "background": "../backend/uploads/mana-shield-front-card-background-blue-1769686807479.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769769677082.png",
       "power": "5",
       "life": "4"
     },
@@ -444,7 +444,7 @@
       "type": "creatures",
       "effect": " ",
       "image": "../backend/uploads/buffalo-1769687235722.png",
-      "background": "../backend/uploads/mana-shield-front-card-background-orange-1769687235743.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769769690713.png",
       "power": "5",
       "life": "7"
     },
@@ -454,7 +454,7 @@
       "type": "creatures",
       "effect": " ",
       "image": "../backend/uploads/cheetah-1769687323821.png",
-      "background": "../backend/uploads/mana-shield-front-card-background-orange-1769687323828.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769769700279.png",
       "power": "7",
       "life": "4"
     },
@@ -464,7 +464,7 @@
       "type": "creatures",
       "effect": " ",
       "image": "../backend/uploads/elephant-1769687417257.png",
-      "background": "../backend/uploads/mana-shield-front-card-background-orange-1769687417265.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769769709899.png",
       "power": "9",
       "life": "9"
     },
@@ -474,7 +474,7 @@
       "type": "creatures",
       "effect": " ",
       "image": "../backend/uploads/gazelle-1769687494522.png",
-      "background": "../backend/uploads/mana-shield-front-card-background-orange-1769687494529.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769769726192.png",
       "power": "1",
       "life": "3"
     },
@@ -484,7 +484,7 @@
       "type": "creatures",
       "effect": " ",
       "image": "../backend/uploads/hippopotamus-1769687567164.png",
-      "background": "../backend/uploads/mana-shield-front-card-background-orange-1769687567176.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769769737086.png",
       "power": "8",
       "life": "8"
     },
@@ -494,7 +494,7 @@
       "type": "creatures",
       "effect": " ",
       "image": "../backend/uploads/lion-1769687634763.png",
-      "background": "../backend/uploads/mana-shield-front-card-background-orange-1769687634776.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769769753021.png",
       "power": "9",
       "life": "7"
     },
@@ -504,7 +504,7 @@
       "type": "creatures",
       "effect": " ",
       "image": "../backend/uploads/rhinoceros-1769687679939.png",
-      "background": "../backend/uploads/mana-shield-front-card-background-orange-1769687679952.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769769767972.png",
       "power": "8",
       "life": "9"
     },
@@ -514,7 +514,7 @@
       "type": "creatures",
       "effect": " ",
       "image": "../backend/uploads/zebra-1769687731862.png",
-      "background": "../backend/uploads/mana-shield-front-card-background-orange-1769687731869.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769769779875.png",
       "power": "4",
       "life": "5"
     },
@@ -524,7 +524,7 @@
       "type": "creatures",
       "effect": " ",
       "image": "../backend/uploads/anaconda-1769687849738.png",
-      "background": "../backend/uploads/mana-shield-front-card-background-purple-1769687849755.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769769795663.png",
       "power": "6",
       "life": "3"
     },
@@ -534,7 +534,7 @@
       "type": "creatures",
       "effect": " ",
       "image": "../backend/uploads/beaver-1769687904439.png",
-      "background": "../backend/uploads/mana-shield-front-card-background-purple-1769687904448.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769769807980.png",
       "power": "3",
       "life": "2"
     },
@@ -544,7 +544,7 @@
       "type": "creatures",
       "effect": " ",
       "image": "../backend/uploads/boa-constrictor-1769696253831.png",
-      "background": "../backend/uploads/mana-shield-front-card-background-purple-1769696253839.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769769818762.png",
       "power": "5",
       "life": "3"
     },
@@ -554,7 +554,7 @@
       "type": "creatures",
       "effect": " ",
       "image": "../backend/uploads/crocodile-1769696352256.png",
-      "background": "../backend/uploads/mana-shield-front-card-background-purple-1769696352264.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769769829294.png",
       "power": "8",
       "life": "7"
     },
@@ -564,7 +564,7 @@
       "type": "creatures",
       "effect": " ",
       "image": "../backend/uploads/crow-1769696406998.png",
-      "background": "../backend/uploads/mana-shield-front-card-background-purple-1769696407008.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769769841050.png",
       "power": "2",
       "life": "1"
     },
@@ -574,7 +574,7 @@
       "type": "creatures",
       "effect": " ",
       "image": "../backend/uploads/heron-1769696436321.png",
-      "background": "../backend/uploads/mana-shield-front-card-background-purple-1769696436326.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769769850784.png",
       "power": "2",
       "life": "1"
     },
@@ -584,7 +584,7 @@
       "type": "creatures",
       "effect": " ",
       "image": "../backend/uploads/salamander-1769696492590.png",
-      "background": "../backend/uploads/mana-shield-front-card-background-purple-1769696492595.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769769863198.png",
       "power": "1",
       "life": "1"
     },
@@ -594,7 +594,7 @@
       "type": "creatures",
       "effect": " ",
       "image": "../backend/uploads/toad-1769696549584.png",
-      "background": "../backend/uploads/mana-shield-front-card-background-purple-1769696549589.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769769874983.png",
       "power": "1",
       "life": "1"
     },
@@ -764,7 +764,7 @@
       "type": "single-removals",
       "effect": "Kill a creature",
       "image": "../backend/uploads/single-removal-1769762997414.png",
-      "background": "../backend/uploads/mana-shield-front-card-background-black-1769762997435.png"
+      "background": "../backend/uploads/mana-shield-front-card-background-red-1769769199632.png"
     },
     {
       "id": "074",
@@ -772,7 +772,7 @@
       "type": "double-removals",
       "effect": "Kill two creatures",
       "image": "../backend/uploads/double-removal-1769763113635.png",
-      "background": "../backend/uploads/mana-shield-front-card-background-black-1769763113652.png"
+      "background": "../backend/uploads/mana-shield-front-card-background-red-1769769217496.png"
     },
     {
       "id": "075",
@@ -780,7 +780,7 @@
       "type": "board-wipes",
       "effect": "Kill all creatures",
       "image": "../backend/uploads/board-wipe-1769763226216.png",
-      "background": "../backend/uploads/mana-shield-front-card-background-black-1769763226226.png"
+      "background": "../backend/uploads/mana-shield-front-card-background-purple-1769769181382.png"
     },
     {
       "id": "076",
@@ -788,7 +788,7 @@
       "type": "counters",
       "effect": "Counter a spell",
       "image": "../backend/uploads/counter-1769763342466.png",
-      "background": "../backend/uploads/mana-shield-front-card-background-black-1769763342474.png"
+      "background": "../backend/uploads/mana-shield-front-card-background-blue-1769769137032.png"
     },
     {
       "id": "077",
@@ -796,7 +796,7 @@
       "type": "cards-draw",
       "effect": "Draw two cards from the top of your deck",
       "image": "../backend/uploads/draw-two-1769763453451.png",
-      "background": "../backend/uploads/mana-shield-front-card-background-black-1769763453472.png"
+      "background": "../backend/uploads/mana-shield-front-card-background-green-1769769155632.png"
     }
   ],
   "deckCards": [
