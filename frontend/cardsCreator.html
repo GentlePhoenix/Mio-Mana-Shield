@@ -9,54 +9,71 @@
 </head>
 
 <body>
-    <form id="cardForm" enctype="multipart/form-data">
-
-        <h1>Create a New Card</h1>
-        <div class="input">
-        <p>Id</p>
-        <input name="id" placeholder="Id" required />
-        </div>
-        <div class="input">
-        <p>Name</p>
-        <input name="name" placeholder="Name" required />
-        </div>
-        <div class="input">
-        <p>Image path</p>
-        <input type="file" name="image"  placeholder="image-path" accept="image/*" required />
-        </div>
-        <div class="input">
-        <p>Background</p>
-        <input type="file" name="background" accept="image/*" placeholder="Background" required/>
-        </div>
-        <div class="input">
-        <p>Effect</p>
-        <input name="effect" placeholder="Effect" required/>
-        </div>
-        <div class="input">
-        <p>Type</p>
-        <select name="type" id="typeselector">
-            <option value="creatures">Creature</option>
-            <option value="counters">Counter</option>
-            <option value="single-removals">Single-Removal</option>
-            <option value="double-removals">Double-Removal</option>
-            <option value="cards-draw">Card-Draw</option>
-            <option value="board-wipes">Board-Wipe</option>
-        </select>
-        </div>
-        <div class="input">
-        <p id="namepower">Power</p>
-        <input id="power"name="power" placeholder="Power" required/>
-        </div>
-        <div class="input">
-        <p id="namelife">Life</p>
-        <input id="life" name="life" placeholder="Life" required/>
-        </div>
-        <button type="submit">Save card</button>
-    </form>
-    <nav class="nav-buttons">
-        <button type="button" id="goCatalogue">Go to Cards Catalogue</button>
-        <button type="button" id="goDeckCreator">Go to Deck Creator</button>
-    </nav>
+    <div class="creator-layout">
+        <aside class="form-panel">
+            <form id="cardForm" enctype="multipart/form-data">
+                <h1>Create a New Card</h1>
+                <div class="input">
+                    <p>Id</p>
+                    <input name="id" placeholder="Id" required />
+                </div>
+                <div class="input">
+                    <p>Name</p>
+                    <input name="name" placeholder="Name" required />
+                </div>
+                <div class="input">
+                    <p>Image path</p>
+                    <input type="file" name="image" placeholder="image-path" accept="image/*" required />
+                </div>
+                <div class="input">
+                    <p>Background</p>
+                    <input type="file" name="background" accept="image/*" placeholder="Background" required />
+                </div>
+                <div class="input form-full">
+                    <p>Effect</p>
+                    <input name="effect" placeholder="Effect" required />
+                </div>
+                <div class="input form-full">
+                    <p>Type</p>
+                    <select name="type" id="typeselector">
+                        <option value="creatures">Creature</option>
+                        <option value="counters">Counter</option>
+                        <option value="single-removals">Single-Removal</option>
+                        <option value="double-removals">Double-Removal</option>
+                        <option value="cards-draw">Card-Draw</option>
+                        <option value="board-wipes">Board-Wipe</option>
+                    </select>
+                </div>
+                <div class="input">
+                    <p id="namepower">Power</p>
+                    <input id="power" name="power" placeholder="Power" required />
+                </div>
+                <div class="input">
+                    <p id="namelife">Life</p>
+                    <input id="life" name="life" placeholder="Life" required />
+                </div>
+                <button type="submit">Save card</button>
+            </form>
+            <nav class="nav-buttons">
+                <button type="button" id="goCatalogue">Go to Cards Catalogue</button>
+                <button type="button" id="goDeckCreator">Go to Deck Creator</button>
+            </nav>
+        </aside>
+        <section class="preview-panel">
+            <p class="preview-label">Anteprima</p>
+            <div id="cardPreview" class="card-preview">
+                <div class="card-preview-content">
+                    <h3 class="card-preview-title" id="previewTitle">Nome carta</h3>
+                    <img class="card-preview-image" id="previewImage" src="" alt="" />
+                    <p class="card-preview-effect" id="previewEffect">Effetto</p>
+                    <div class="card-preview-attributes">
+                        <span id="previewPower"></span>
+                        <span id="previewLife"></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
     <script src="cardsCreator.js"></script>
 </body>
 

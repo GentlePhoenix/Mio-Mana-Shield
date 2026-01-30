@@ -54,7 +54,7 @@
       "type": "creatures",
       "effect": " ",
       "image": "../backend/uploads/artic-lynx-1769609436899.png",
-      "background": "../backend/uploads/mana-shield-front-card-background-gray-1769609436915.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-gray-1769765298754.png",
       "power": "7",
       "life": "5"
     },
@@ -64,9 +64,9 @@
       "type": "creatures",
       "effect": " ",
       "image": "../backend/uploads/artic-seal-1769609535286.png",
-      "background": "../backend/uploads/mana-shield-front-card-background-gray-1769609535304.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-gray-1769765326832.png",
       "power": "3",
-      "life": "6"
+      "life": "5"
     },
     {
       "id": "004",
@@ -74,7 +74,7 @@
       "type": "creatures",
       "effect": " ",
       "image": "../backend/uploads/artic-wolf-1769609608576.png",
-      "background": "../backend/uploads/mana-shield-front-card-background-gray-1769609608589.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-gray-1769765405792.png",
       "power": "6",
       "life": "4"
     },
@@ -84,7 +84,7 @@
       "type": "creatures",
       "effect": " ",
       "image": "../backend/uploads/penguin-1769609698578.png",
-      "background": "../backend/uploads/mana-shield-front-card-background-gray-1769609698604.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-gray-1769765443289.png",
       "power": "1",
       "life": "1"
     },
@@ -94,7 +94,7 @@
       "type": "creatures",
       "effect": " ",
       "image": "../backend/uploads/polar-bear-1769610442198.png",
-      "background": "../backend/uploads/mana-shield-front-card-background-gray-1769610442207.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-gray-1769765470123.png",
       "power": "8",
       "life": "7"
     },
@@ -104,7 +104,7 @@
       "type": "creatures",
       "effect": " ",
       "image": "../backend/uploads/snowy-owl-1769610590390.png",
-      "background": "../backend/uploads/mana-shield-front-card-background-gray-1769610590419.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-gray-1769765505974.png",
       "power": "4",
       "life": "1"
     },
@@ -114,7 +114,7 @@
       "type": "creatures",
       "effect": " ",
       "image": "../backend/uploads/walrus-1769610710491.png",
-      "background": "../backend/uploads/mana-shield-front-card-background-gray-1769610710504.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-gray-1769765519843.png",
       "power": "5",
       "life": "7"
     },
@@ -762,7 +762,7 @@
       "id": "073",
       "name": "Removal",
       "type": "single-removals",
-      "effect": "Kill one creature",
+      "effect": "Kill a creature",
       "image": "../backend/uploads/single-removal-1769762997414.png",
       "background": "../backend/uploads/mana-shield-front-card-background-black-1769762997435.png"
     },

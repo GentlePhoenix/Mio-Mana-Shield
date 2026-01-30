@@ -1,5 +1,60 @@
 const API = "http://localhost:3000";
 let editingCardId = null;
+let currentPreviewImageUrl = "";
+let currentPreviewBackgroundUrl = "";
+let objectUrlImage = null;
+let objectUrlBackground = null;
+
+function imagePathToUrl(path) {
+    if (!path) return "";
+    if (path.startsWith("http")) return path;
+    const filename = path.split("/").pop();
+    return `${API}/uploads/${filename}`;
+}
+
+function updateCardPreview() {
+    const form = document.getElementById("cardForm");
+    const cardEl = document.getElementById("cardPreview");
+    const titleEl = document.getElementById("previewTitle");
+    const imageEl = document.getElementById("previewImage");
+    const effectEl = document.getElementById("previewEffect");
+    const powerEl = document.getElementById("previewPower");
+    const lifeEl = document.getElementById("previewLife");
+
+    const name = form.name.value.trim() || "Nome carta";
+    const effect = form.effect.value.trim() || "Effetto";
+    const type = form.type.value;
+    const power = form.power.value;
+    const life = form.life.value;
+    const isCreature = type === "creatures";
+
+    titleEl.textContent = name;
+    effectEl.textContent = effect;
+    powerEl.textContent = isCreature ? power : "";
+    lifeEl.textContent = isCreature ? life : "";
+
+    if (form.image.files && form.image.files[0]) {
+        if (objectUrlImage) URL.revokeObjectURL(objectUrlImage);
+        objectUrlImage = URL.createObjectURL(form.image.files[0]);
+        imageEl.src = objectUrlImage;
+    } else if (currentPreviewImageUrl) {
+        imageEl.src = currentPreviewImageUrl;
+    } else {
+        imageEl.src = "";
+        imageEl.alt = name;
+    }
+    imageEl.alt = name;
+
+    if (form.background.files && form.background.files[0]) {
+        if (objectUrlBackground) URL.revokeObjectURL(objectUrlBackground);
+        objectUrlBackground = URL.createObjectURL(form.background.files[0]);
+        cardEl.style.backgroundImage = `url(${objectUrlBackground})`;
+    } else if (currentPreviewBackgroundUrl) {
+        cardEl.style.backgroundImage = `url(${currentPreviewBackgroundUrl})`;
+    } else {
+        cardEl.style.backgroundImage = "";
+    }
+}
 
 function getEditIdFromUrl() {
     const params = new URLSearchParams(window.location.search);
@@ -38,6 +93,9 @@ function fillForm(card) {
     }
     document.querySelector('input[name="image"]').removeAttribute("required");
     document.querySelector('input[name="background"]').removeAttribute("required");
+    currentPreviewImageUrl = imagePathToUrl(card.image);
+    currentPreviewBackgroundUrl = imagePathToUrl(card.background);
+    updateCardPreview();
 }
 
 function togglePowerLife(type) {
@@ -78,6 +136,17 @@ document.getElementById("cardForm").addEventListener("submit", async e => {
             window.location.href = "cardsCatalogue.html";
         } else {
             form.reset();
+            currentPreviewImageUrl = "";
+            currentPreviewBackgroundUrl = "";
+            if (objectUrlImage) {
+                URL.revokeObjectURL(objectUrlImage);
+                objectUrlImage = null;
+            }
+            if (objectUrlBackground) {
+                URL.revokeObjectURL(objectUrlBackground);
+                objectUrlBackground = null;
+            }
+            updateCardPreview();
         }
     } catch (error) {
         alert(`Errore nel salvataggio: ${error.message}`);
@@ -92,9 +161,18 @@ let cardType = document.getElementById("typeselector");
 
 cardType.addEventListener("input", () => {
     togglePowerLife(cardType.value);
+    updateCardPreview();
 });
 
+document.querySelector('input[name="name"]').addEventListener("input", updateCardPreview);
+document.querySelector('input[name="effect"]').addEventListener("input", updateCardPreview);
+document.getElementById("power").addEventListener("input", updateCardPreview);
+document.getElementById("life").addEventListener("input", updateCardPreview);
+document.querySelector('input[name="image"]').addEventListener("change", updateCardPreview);
+document.querySelector('input[name="background"]').addEventListener("change", updateCardPreview);
+
 (async function init() {
+    updateCardPreview();
     const editId = getEditIdFromUrl();
     if (editId) {
         editingCardId = editId;
