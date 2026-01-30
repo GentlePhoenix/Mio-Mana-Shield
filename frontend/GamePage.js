@@ -3,87 +3,108 @@
 // =====================
 let playerDeckCards = [];
 let isShuffling = false;
+const CARD_BACK_URL = 'assets/mana-shield-card-back.png';
 
 // =====================
 // SELETTORI DOM
 // =====================
 const playerHand = document.getElementById('player-hand');
 const playerBattlefield = document.getElementById('player-battlefield-area');
+const playerShieldsArea = document.getElementById('player-shields-area');
 const playerDeck = document.getElementById('player-deck');
 
 // =====================
-// SHUFFLE LOGICO
+// SHUFFLE LOGICO (Fisher-Yates, ripetuto per mescolata migliore)
 // =====================
 function shuffleDeck(deck) {
-    for (let i = deck.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [deck[i], deck[j]] = [deck[j], deck[i]];
+    for (let pass = 0; pass < 3; pass++) {
+        for (let i = deck.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [deck[i], deck[j]] = [deck[j], deck[i]];
+        }
     }
 }
 
 // =====================
 // SHUFFLE VISIVO
 // =====================
-async function animateShuffleDeck() {
-    const deckImg = playerDeck.querySelector("img");
-    isShuffling = true;
-
-    let times = 6;
-    const interval = setInterval(() => {
-        deckImg.classList.add("shuffling");
-        setTimeout(() => deckImg.classList.remove("shuffling"), 300);
-
-        times--;
-        if (times === 0) {
-            clearInterval(interval);
-            isShuffling = false;
-            console.log("Mazzo mescolato!");
-        }
-    }, 350);
+function animateShuffleDeck() {
+    return new Promise((resolve) => {
+        const deckImg = playerDeck.querySelector("img");
+        isShuffling = true;
+        let times = 6;
+        const interval = setInterval(() => {
+            deckImg.classList.add("shuffling");
+            setTimeout(() => deckImg.classList.remove("shuffling"), 300);
+            times--;
+            if (times === 0) {
+                clearInterval(interval);
+                isShuffling = false;
+                resolve();
+            }
+        }, 350);
+    });
 }
 
 // =====================
-// AVVIO PARTITA (FIX)
+// PESCA 5 SCUDI (coperte)
+// =====================
+function drawShields() {
+    const count = Math.min(5, playerDeckCards.length);
+    for (let i = 0; i < count; i++) {
+        const card = playerDeckCards.pop();
+        const shieldEl = document.createElement('div');
+        shieldEl.className = 'shield-card';
+        shieldEl.dataset.cardId = card.id || i;
+        const img = document.createElement('img');
+        img.src = CARD_BACK_URL;
+        img.alt = 'Scudo coperto';
+        img.className = 'card-back';
+        shieldEl.appendChild(img);
+        playerShieldsArea.appendChild(shieldEl);
+    }
+    updateDeckCounter();
+}
+
+// =====================
+// AVVIO PARTITA
 // =====================
 async function startGame() {
-    await loadPlayerDeck();            // ⬅ ORA ASPETTA
-    await shuffleDeck(playerDeckCards);
+    await loadPlayerDeck();
+    shuffleDeck(playerDeckCards);
     await animateShuffleDeck();
-    setInterval(() => {
+    drawShields();           // 5 carte coperte negli scudi
+    drawStartingHand();     // 7 carte scoperte in mano
     updateDeckCounter();
-    drawStartingHand();}, 400);
 }
 
 // =====================
-// PESCA CARTA
+// PESCA CARTA (scoperta, in mano)
 // =====================
 function drawCard() {
     if (isShuffling) return;
     if (playerDeckCards.length === 0) return;
-     console.log("playerDeckCards prima di pescare:", playerDeckCards[0]);
     const card = playerDeckCards.pop();
     updateDeckCounter();
-        
+
     const cardEl = document.createElement('div');
-    cardEl.className = "card";
-    console.log(card);
-    cardEl.style.backgroundImage = `url(${card.background})`;
+    cardEl.className = 'card card-in-hand';
+    cardEl.style.backgroundImage = card.background ? `url(${card.background})` : '';
     cardEl.innerHTML = `
         <div class='cardContent'>
-                <h3 class='cardTitle'>${card.name}</h3>
-                <img class="cardImage" src="${card.image}" alt="${card.name}" />
-                <p class='cardDescription'>${card.effect || ''}</p>
-                <div class='cardAttributes'>
-                <p >${card.power || ''}</p>
-                <p >${card.life || ''}</p>
-                </div>
+            <h3 class='cardTitle'>${card.name || ''}</h3>
+            <img class="cardImage" src="${card.image || ''}" alt="${card.name || ''}" />
+            <p class='cardDescription'>${card.effect || ''}</p>
+            <div class='cardAttributes'>
+                <p>${card.power || ''}</p>
+                <p>${card.life || ''}</p>
             </div>
+        </div>
     `;
-    
-
     cardEl.classList.add('clickable');
-
-    cardEl.addEventListener('click', () => playCard(cardEl));
+    const playHandler = () => playCard(cardEl);
+    cardEl.addEventListener('click', playHandler);
+    cardEl._playHandler = playHandler;
     playerHand.appendChild(cardEl);
 }
 
@@ -116,14 +137,15 @@ async function loadPlayerDeck() {
 }
 
 // =====================
-// GIOCA CARTA
+// GIOCA CARTA (dalla mano al campo di combattimento, davanti agli scudi)
 // =====================
 function playCard(cardElement) {
-    cardElement.classList.remove('clickable');
+    if (!cardElement.classList.contains('clickable')) return;
+    cardElement.classList.remove('clickable', 'card-in-hand');
+    if (cardElement._playHandler) cardElement.removeEventListener('click', cardElement._playHandler);
     playerBattlefield.appendChild(cardElement);
-
-    cardElement.style.transform = "scale(1.2)";
-    setTimeout(() => cardElement.style.transform = "scale(1)", 200);
+    cardElement.style.transform = 'scale(1.1)';
+    setTimeout(() => { cardElement.style.transform = 'scale(1)'; }, 200);
 }
 
 // =====================
