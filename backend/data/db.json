@@ -1209,6 +1209,31 @@
       "deckId": "1",
       "cardId": "077",
       "quantity": 3
+    },
+    {
+      "deckId": "3",
+      "cardId": "073",
+      "quantity": 10
+    },
+    {
+      "deckId": "3",
+      "cardId": "074",
+      "quantity": 5
+    },
+    {
+      "deckId": "3",
+      "cardId": "075",
+      "quantity": 1
+    },
+    {
+      "deckId": "3",
+      "cardId": "076",
+      "quantity": 7
+    },
+    {
+      "deckId": "3",
+      "cardId": "077",
+      "quantity": 3
     }
   ]
 }
