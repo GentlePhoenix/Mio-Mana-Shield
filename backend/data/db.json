@@ -44,7 +44,7 @@
       "type": "creatures",
       "effect": " ",
       "image": "../backend/uploads/artic-fox-1769608693674.png",
-      "background": "../backend/uploads/mana-shield-front-card-background-gray-1769608693705.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-gray-1769764734783.png",
       "power": "4",
       "life": "3"
     },
@@ -757,6 +757,46 @@
       "background": "../backend/uploads/mana-shield-front-card-background-black-1769700274245.png",
       "power": "5",
       "life": "5"
+    },
+    {
+      "id": "073",
+      "name": "Removal",
+      "type": "single-removals",
+      "effect": "Kill one creature",
+      "image": "../backend/uploads/single-removal-1769762997414.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769762997435.png"
+    },
+    {
+      "id": "074",
+      "name": "Double Removal",
+      "type": "double-removals",
+      "effect": "Kill two creatures",
+      "image": "../backend/uploads/double-removal-1769763113635.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769763113652.png"
+    },
+    {
+      "id": "075",
+      "name": "Board Wipe",
+      "type": "board-wipes",
+      "effect": "Kill all creatures",
+      "image": "../backend/uploads/board-wipe-1769763226216.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769763226226.png"
+    },
+    {
+      "id": "076",
+      "name": "Counter",
+      "type": "counters",
+      "effect": "Counter a spell",
+      "image": "../backend/uploads/counter-1769763342466.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769763342474.png"
+    },
+    {
+      "id": "077",
+      "name": "Card Draw",
+      "type": "cards-draw",
+      "effect": "Draw two cards from the top of your deck",
+      "image": "../backend/uploads/draw-two-1769763453451.png",
+      "background": "../backend/uploads/mana-shield-front-card-background-black-1769763453472.png"
     }
   ],
   "deckCards": [
@@ -1079,6 +1119,11 @@
       "deckId": "9",
       "cardId": "064",
       "quantity": 3
+    },
+    {
+      "deckId": "1",
+      "cardId": "001",
+      "quantity": 1
     }
   ]
 }
