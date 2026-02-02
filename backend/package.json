@@ -19,5 +19,8 @@
     "nodemon": "^3.1.11",
     "socket.io": "^4.8.3",
     "sqlite3": "^5.1.7"
+  },
+  "overrides": {
+    "tar": "7.5.7"
   }
 }
