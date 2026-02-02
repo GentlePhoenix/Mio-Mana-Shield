@@ -3,11 +3,11 @@ import { getOpponent } from "../utils.js"
 
 export function passPriority(game) {
   const other = getOpponent(game, game.priority)
+  game.priority = other
 
-  if (game.priority === other) {
+  // Quando la priority torna al giocatore di turno, entrambi hanno passato → risolvi lo stack
+  if (game.priority === game.turn) {
     resolveStack(game)
-  } else {
-    game.priority = other
   }
 }
 

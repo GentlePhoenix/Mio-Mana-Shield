@@ -28,13 +28,15 @@ export function handleConnection(io, socket) {
     }
 
     socket.on("playCard", data => {
-        const game = games[data.gameId]
+        const game = games[data?.gameId]
+        if (!game) return
         playCard(game, socket.id, data.cardId, data.targets)
         sendGameState(io, game)
     })
 
     socket.on("pass", data => {
-        const game = games[data.gameId]
+        const game = games[data?.gameId]
+        if (!game) return
         pass(game, socket.id)
         sendGameState(io, game)
     })
