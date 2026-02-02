@@ -2,10 +2,13 @@ import { CARDS } from "./cards.js"
 import { getOpponent } from "../utils.js"
 
 export function passPriority(game) {
-  const other = getOpponent(game, game.priority)
+  const passer = game.priority
+  const other = getOpponent(game, passer)
 
-  if (game.priority === other) {
+  if (game.stack.length > 0 && game.passedThisRound?.has(other)) {
     resolveStack(game)
+    game.priority = game.turn
+    game.passedThisRound.clear()
   } else {
     game.priority = other
   }
@@ -20,6 +23,6 @@ export function resolveStack(game) {
     CARDS[action.cardId].effect(game, action.controller, action.targets)
   }
 
-  // Dopo risoluzione, priorità torna al giocatore di turno
   game.priority = game.turn
+  if (game.passedThisRound) game.passedThisRound.clear()
 }

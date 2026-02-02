@@ -35,5 +35,6 @@ export class Game {
     this.finished = false
     this.winner = null
     this.log = []
+    this.passedThisRound = new Set()
   }
 }

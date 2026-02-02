@@ -27,6 +27,7 @@ export function drawTurn(game, player) {
 export function sendGameState(io, game) {
   game.players.forEach(p => {
     io.to(p).emit("gameState", {
+      gameId: game.id,
       hand: game.hands[p],
       battlefield: game.battlefield[p],
       life: game.life,

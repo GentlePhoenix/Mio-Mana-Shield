@@ -1,5 +1,5 @@
 import { passPriority, resolveStack } from "./stack.js"
-import { drawTurn } from "../utils.js"
+import { drawTurn, getOpponent } from "../utils.js"
 import { PHASES } from "./phases.js"
 
 export function playCard(game, player, cardId, targets) {
@@ -8,6 +8,7 @@ export function playCard(game, player, cardId, targets) {
   if (!game.hands[player].includes(cardId)) return
 
   game.hands[player] = game.hands[player].filter(c => c !== cardId)
+  if (game.passedThisRound) game.passedThisRound.clear()
   game.stack.push({
     type: "CARD",
     cardId,
@@ -22,6 +23,7 @@ export function pass(game, player) {
   if (game.phase !== "MAIN") return
   if (game.priority !== player) return
 
+  game.passedThisRound.add(player)
   passPriority(game)
 
   // se stack vuoto e nessuno ha priorità → avanti fase
@@ -35,8 +37,12 @@ export function nextPhase(game) {
   if (game.stack.length > 0) return
 
   const i = PHASES.indexOf(game.phase)
-  const next = PHASES[(i + 1) % PHASES.length]
-  game.phase = PHASES[next]
+  const nextIndex = (i + 1) % PHASES.length
+  game.phase = PHASES[nextIndex]
+
+  if (nextIndex === 0) {
+    game.turn = getOpponent(game, game.turn)
+  }
 
   if (game.phase === "DRAW") {
     drawTurn(game, game.turn)
