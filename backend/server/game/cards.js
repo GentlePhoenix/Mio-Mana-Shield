@@ -4,13 +4,19 @@ export const CARDS = {
   fireball: {
     effect: (game, player, targets) => {
       const enemy = targets[0] ?? getOpponent(game, player)
-      game.shields[enemy] -= 1
+      game.life[enemy] -= 3
+      if (!game.log) game.log = []
+      game.log.push(`${player} lancia Fireball su ${enemy}`)
     }
   },
 
   counterspell: {
     effect: (game) => {
-      game.stack.pop()
+      if (game.stack.length > 0) {
+        const popped = game.stack.pop()
+        game.log.push(`Counterspell annulla ${popped.cardId}`)
+      }
     }
   }
 }
+

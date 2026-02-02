@@ -1,13 +1,13 @@
-import { passPriority } from "./stack.js"
+import { passPriority, resolveStack } from "./stack.js"
+import { drawTurn } from "../utils.js"
+import { PHASES } from "./phases.js"
 
 export function playCard(game, player, cardId, targets) {
-  if (game.finished) return
+  if (game.phase !== "MAIN") return
   if (game.priority !== player) return
   if (!game.hands[player].includes(cardId)) return
 
-  game.hands[player] =
-    game.hands[player].filter(c => c !== cardId)
-
+  game.hands[player] = game.hands[player].filter(c => c !== cardId)
   game.stack.push({
     type: "CARD",
     cardId,
@@ -19,6 +19,49 @@ export function playCard(game, player, cardId, targets) {
 }
 
 export function pass(game, player) {
+  if (game.phase !== "MAIN") return
   if (game.priority !== player) return
+
   passPriority(game)
+
+  // se stack vuoto e nessuno ha priorità → avanti fase
+  if (game.stack.length === 0 && game.priority === null) {
+    nextPhase(game)
+  }
+}
+
+// avanza fase
+export function nextPhase(game) {
+  if (game.stack.length > 0) return
+
+  const i = PHASES.indexOf(game.phase)
+  const next = PHASES[(i + 1) % PHASES.length]
+  game.phase = PHASES[next]
+
+  if (game.phase === "DRAW") {
+    drawTurn(game, game.turn)
+    game.priority = game.turn
+  }
+
+  if (game.phase === "MAIN") {
+    game.priority = game.turn
+  }
+
+  if (game.phase === "COMBAT") {
+    game.priority = null
+  }
+
+  if (game.phase === "END") {
+    game.priority = null
+  }
+}
+
+// termina il turno
+export function endTurn(game) {
+  const current = game.turn
+  const other = game.players.find(p => p !== current)
+  game.turn = other
+  game.phase = "DRAW"
+  game.priority = other
+  drawTurn(game, other)
 }

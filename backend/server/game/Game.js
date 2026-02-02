@@ -1,5 +1,5 @@
 import { PHASES } from "./phases.js"
-import { createDeck, shuffle } from "../utils.js"
+import { shuffle, createDeck } from "../utils.js"
 
 export class Game {
   constructor(id, p1, p2) {
@@ -7,8 +7,8 @@ export class Game {
     this.players = [p1, p2]
 
     this.turn = p1
-    this.priority = p1
     this.phase = PHASES[0]
+    this.priority = p1
 
     this.stack = []
 
@@ -27,12 +27,13 @@ export class Game {
       [p2]: []
     }
 
-    this.shields = {
-      [p1]: 5,
-      [p2]: 5
+    this.life = {
+      [p1]: 20,
+      [p2]: 20
     }
 
     this.finished = false
     this.winner = null
+    this.log = []
   }
 }
