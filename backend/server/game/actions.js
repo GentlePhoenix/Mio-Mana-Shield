@@ -43,7 +43,9 @@ export function nextPhase(game) {
   if (nextIndex === 0) {
     game.turn = getOpponent(game, game.turn)
   }
-
+if (game.phase === "UNTAP") {
+    game.priority = null
+  }
   if (game.phase === "DRAW") {
     drawTurn(game, game.turn)
     game.priority = game.turn
@@ -67,7 +69,8 @@ export function endTurn(game) {
   const current = game.turn
   const other = game.players.find(p => p !== current)
   game.turn = other
-  game.phase = "DRAW"
+  game.phase = "UNTAP"
   game.priority = other
   drawTurn(game, other)
+  
 }

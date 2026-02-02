@@ -10,6 +10,7 @@
   <button onclick="play('fireball')">Fireball</button>
   <button onclick="play('counterspell')">Counterspell</button>
   <button onclick="pass()">Pass</button>
+  <button onclick="nextPhase()">Next Phase</button>
 
   <pre id="state"></pre>
 
@@ -38,6 +39,10 @@
 
     function pass() {
       socket.emit("pass", { gameId })
+    }
+
+    function nextPhase() {
+      socket.emit("nextPhase", { gameId })
     }
   </script>
 </body>

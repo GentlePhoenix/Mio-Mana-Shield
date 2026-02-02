@@ -27,9 +27,9 @@ export class Game {
       [p2]: []
     }
 
-    this.life = {
-      [p1]: 20,
-      [p2]: 20
+    this.shields = {
+      [p1]: 5,
+      [p2]: 5
     }
 
     this.finished = false
