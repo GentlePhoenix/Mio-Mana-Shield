@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>TCG Test</title>
+</head>
+<body>
+  <h1>TCG Local Test</h1>
+
+  <button onclick="play('fireball')">Fireball</button>
+  <button onclick="play('counterspell')">Counterspell</button>
+  <button onclick="pass()">Pass</button>
+
+  <pre id="state"></pre>
+
+  <script src="http://localhost:3000/socket.io/socket.io.js"></script>
+  <script>
+    const socket = io("http://localhost:3000")
+
+    let gameId = null
+
+    socket.on("gameState", state => {
+      document.getElementById("state").textContent =
+        JSON.stringify(state, null, 2)
+
+      if (!gameId && state) {
+        gameId = state.gameId
+      }
+    })
+
+    function play(cardId) {
+      socket.emit("playCard", {
+        gameId,
+        cardId,
+        targets: []
+      })
+    }
+
+    function pass() {
+      socket.emit("pass", { gameId })
+    }
+  </script>
+</body>
+</html>
