@@ -3,6 +3,7 @@ import fs from "fs";
 import cors from "cors";
 import multer from "multer";
 import path from "path";
+import initSockets from "./sockets/index.js";
 
 const app = express();
 app.use(cors());

@@ -1,0 +1,164 @@
+import { matches } from "../game/matches.store.js";
+import { getPlayerView } from "../game/view/playerView.js";
+
+import { playCard } from "../game/actions/playCard.js";
+import { attack } from "../game/actions/attack.js";
+import { nextPhase } from "../game/turn.engine.js";
+import { surrender } from "../game/actions/surrender.js";
+
+export default function registerMatchHandlers(io, socket) {
+
+  /**
+   * Helper: trova match + playerKey
+   */
+  function getContext(matchId) {
+    const match = matches.get(matchId);
+    if (!match) throw new Error("Match not found");
+
+    const playerKey =
+      match.players.p1.socketId === socket.id ? "p1" :
+      match.players.p2.socketId === socket.id ? "p2" :
+      null;
+
+    if (!playerKey) throw new Error("Not part of this match");
+
+    return { match, playerKey };
+  }
+
+  /**
+   * Invia stato aggiornato a entrambi i player
+   */
+  function broadcastState(match) {
+    for (const key of ["p1", "p2"]) {
+      const player = match.players[key];
+      io.to(player.socketId).emit(
+        "matchState",
+        getPlayerView(match, key)
+      );
+    }
+  }
+
+  /**
+   * ▶ PLAY CARD
+   */
+  socket.on("playCard", ({ matchId, instanceId, targets }) => {
+    try {
+      const { match, playerKey } = getContext(matchId);
+
+      playCard(match, playerKey, instanceId, targets);
+
+      broadcastState(match);
+    } catch (err) {
+      socket.emit("error", { message: String(err) });
+    }
+  });
+
+  /**
+   * ▶ ATTACK
+   */
+  socket.on("attack", ({ matchId, attackers }) => {
+    try {
+      const { match, playerKey } = getContext(matchId);
+
+      attack(match, playerKey, attackers);
+
+      broadcastState(match);
+    } catch (err) {
+      socket.emit("error", { message: String(err) });
+    }
+  });
+
+  /**
+   * ▶ END PHASE
+   */
+  socket.on("endPhase", ({ matchId }) => {
+    try {
+      const { match, playerKey } = getContext(matchId);
+
+      if (match.turn !== playerKey) {
+        throw new Error("Not your turn");
+      }
+
+      nextPhase(match);
+
+      broadcastState(match);
+    } catch (err) {
+      socket.emit("error", { message: String(err) });
+    }
+  });
+
+  /**
+   * ▶ SURRENDER
+   */
+  socket.on("surrender", ({ matchId }) => {
+    try {
+      const { match, playerKey } = getContext(matchId);
+
+      surrender(match, playerKey);
+
+      io.to(match.roomId).emit("gameOver", {
+        winner: match.winner
+      });
+
+      matches.delete(match.id);
+    } catch (err) {
+      socket.emit("error", { message: String(err) });
+    }
+  });
+
+  /**
+   * ▶ RECONNECT
+   */
+  socket.on("reconnectMatch", ({ matchId, userId }) => {
+    try {
+      const match = matches.get(matchId);
+      if (!match) throw new Error("Match not found");
+
+      const playerKey =
+        match.players.p1.userId === userId ? "p1" :
+        match.players.p2.userId === userId ? "p2" :
+        null;
+
+      if (!playerKey) throw new Error("User not in match");
+
+      match.players[playerKey].socketId = socket.id;
+
+      socket.emit(
+        "matchState",
+        getPlayerView(match, playerKey)
+      );
+    } catch (err) {
+      socket.emit("error", { message: String(err) });
+    }
+  });
+
+  /**
+   * ▶ DISCONNECT
+   */
+  socket.on("disconnect", () => {
+    for (const match of matches.values()) {
+      const p1 = match.players.p1;
+      const p2 = match.players.p2;
+
+      if (p1.socketId === socket.id || p2.socketId === socket.id) {
+        match.status = "waiting";
+        match.disconnectedAt = Date.now();
+
+        io.to(match.roomId).emit("opponentDisconnected");
+      }
+    }
+  });
+}
+import { attack } from "../game/actions/attack.js";
+
+socket.on("attack", ({ matchId, attackers }) => {
+  try {
+    const { match, playerKey } = getContext(matchId);
+
+    attack(match, playerKey, attackers);  // chiama il file che abbiamo appena fatto
+
+    broadcastState(match);  // aggiorna entrambi i client
+  } catch (err) {
+    socket.emit("error", { message: String(err) });
+  }
+});
