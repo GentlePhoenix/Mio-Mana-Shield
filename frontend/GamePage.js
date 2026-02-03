@@ -430,14 +430,7 @@ music.play();
 // =====================
 // Qui puoi riusare il codice già presente in GamePage.js originaleconst music = document.getElementById("bg-music");
 
-// =====================
-// EXIT MATCH
-// =====================
-document.getElementById('exit-match-btn').addEventListener('click', () => {
-    if (confirm('Sei sicuro di voler uscire dalla partita?')) {
-        window.location.href = 'MainPage.html';
-    }
-});
+
 
 // =====================
 // SETTINGS BANNER
