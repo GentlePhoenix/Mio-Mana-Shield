@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="GamePage.css">
-    <link rel="shortcut icon" href="#" >
+    <link rel="shortcut icon" href="#">
 </head>
 
 <body>
@@ -37,10 +37,11 @@
         <svg id="attack-arrow-svg" class="attack-arrow-svg" xmlns="http://www.w3.org/2000/svg">
             <defs>
                 <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
-                    <polygon points="0 0, 10 3.5, 0 7" fill="gold" stroke="rgba(0,0,0,0.8)" stroke-width="1"/>
+                    <polygon points="0 0, 10 3.5, 0 7" fill="gold" stroke="rgba(0,0,0,0.8)" stroke-width="1" />
                 </marker>
             </defs>
-            <line id="attack-arrow-line" x1="0" y1="0" x2="0" y2="0" stroke="gold" stroke-width="3" marker-end="url(#arrowhead)"/>
+            <line id="attack-arrow-line" x1="0" y1="0" x2="0" y2="0" stroke="gold" stroke-width="3"
+                marker-end="url(#arrowhead)" />
         </svg>
     </div>
     <!-- Pulsanti centro-sinistra pagina (fuori dall'header per centramento verticale) -->
@@ -71,7 +72,7 @@
 
     <main id="main-area">
         <div id="opponent-shields-area" class="shield-zone">
-            
+
         </div>
 
         <div id="opponent-battlefield-area" class="battlefield-zone">
@@ -83,15 +84,17 @@
         </div>
 
         <div id="player-shields-area" class="shield-zone">
-            
+
         </div>
     </main>
 
     <footer>
         <div id="player-profile" class="profile-container">
             <div id="player-avatar-slot" class="avatar-slot-container box-scroll-content selectable-avatar-image">
-                <img src="assets/avatar-images/mana-shield-avatar-001.jpg" id="player-avatar-img" class="avatar-slot-avatar" alt="">
-                <img src="assets/frame-images/mana-shield-frame-001.png" id="player-avatar-frame" class="avatar-slot-frame" alt="">
+                <img src="assets/avatar-images/mana-shield-avatar-001.jpg" id="player-avatar-img"
+                    class="avatar-slot-avatar" alt="">
+                <img src="assets/frame-images/mana-shield-frame-001.png" id="player-avatar-frame"
+                    class="avatar-slot-frame" alt="">
             </div>
             <div class="user-info">
                 <h2 id="player-username">Username</h2>
