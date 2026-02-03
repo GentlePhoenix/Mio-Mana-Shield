@@ -1,10 +1,13 @@
 import { createMatch, initMatch } from "../game/match.factory.js";
+import { loadDefaultDeck } from "../game/deck.loader.js";
 import { getPlayerView } from "../game/view/playerView.js";
 import { matches } from "../game/matches.store.js";
 
 const queue = [];
 
-export default function registerMatchmaking(io, socket) {
+export default function registerMatchmaking(io, socket, options = {}) {
+  const { dbPath } = options;
+
   socket.on("findMatch", user => {
     queue.push({ socket, user });
 
@@ -12,8 +15,10 @@ export default function registerMatchmaking(io, socket) {
       const p1 = queue.shift();
       const p2 = queue.shift();
 
+      const deckTemplate = loadDefaultDeck(dbPath);
+
       const match = createMatch(p1, p2);
-      initMatch(match);
+      initMatch(match, deckTemplate);
       matches.set(match.id, match);
 
       p1.socket.join(match.roomId);

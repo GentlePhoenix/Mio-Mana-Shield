@@ -9,19 +9,18 @@ import initSockets from "./sockets/index.js";
 
 const app = express();
 const server = http.createServer(app);
-initSockets(server);
 app.use(cors());
 app.use(express.json());
 
 // Impostiamo la cartella di upload
 const storage = multer.diskStorage({
-  destination: (req, file, cb) => cb(null, '../backend/uploads'),
-  filename: (req, file, cb) => {
-    // Manteniamo il nome originale con timestamp per evitare conflitti
-    const ext = path.extname(file.originalname);
-    const name = path.basename(file.originalname, ext);
-    cb(null, name + '-' + Date.now() + ext);
-  }
+    destination: (req, file, cb) => cb(null, '../backend/uploads'),
+    filename: (req, file, cb) => {
+        // Manteniamo il nome originale con timestamp per evitare conflitti
+        const ext = path.extname(file.originalname);
+        const name = path.basename(file.originalname, ext);
+        cb(null, name + '-' + Date.now() + ext);
+    }
 });
 const upload = multer({ storage });
 
@@ -32,6 +31,8 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const dbPath = path.join(__dirname, "data", "db.json");
+
+initSockets(server, { dbPath });
 
 // cartella uploads reale
 const uploadsPath = path.join(__dirname, "../backend/uploads");
@@ -117,7 +118,7 @@ app.post("/decks", (req, res) => {
             db.deckCards.find(entry => entry.deckId === faction && entry.cardId === card.id).quantity += 1;
             fs.writeFileSync(dbPath, JSON.stringify(db, null, 2));
             return res.json({ success: true });
-        }else{
+        } else {
             db.deckCards.push({ deckId: faction, cardId: card.id, quantity: 1 });
             fs.writeFileSync(dbPath, JSON.stringify(db, null, 2));
             res.json({ success: true });
