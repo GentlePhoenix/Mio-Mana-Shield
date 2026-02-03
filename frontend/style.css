@@ -99,7 +99,7 @@ body {
 #username,
 #password {
     font-size: 5vh;
-    color: white;
+    color: black;
     border-radius: 10px;
     width: 100%
 }

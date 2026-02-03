@@ -1,3 +1,18 @@
+// Dati utente loggato (sessionStorage) - coerenza con login
+const currentUser = JSON.parse(sessionStorage.getItem('manaShieldUser') || 'null');
+if (!currentUser) {
+    window.location.href = "index.html";
+} else {
+    const elUsername = document.getElementById('player-username');
+    const elLeague = document.getElementById('player-league');
+    const elRanking = document.getElementById('player-ranking');
+    const elCoinValue = document.getElementById('coin-value');
+    if (elUsername) elUsername.textContent = currentUser.username;
+    if (elLeague) elLeague.textContent = 'League: ' + (currentUser.league || 'Wood');
+    if (elRanking) elRanking.textContent = 'Rank: #' + (Number(currentUser.rank != null ? currentUser.rank : 0).toLocaleString('en-US'));
+    if (elCoinValue) elCoinValue.textContent = (currentUser.goldCoins != null ? currentUser.goldCoins : 0).toLocaleString('en-US');
+}
+
 const wheel = document.getElementById("roulette-wheel");
 const spinBtn = document.getElementById("spin-btn");
 const resultEl = document.getElementById("result-message");

@@ -6,6 +6,20 @@ let playerDeckCards = [];
 let isShuffling = false;
 const CARD_BACK_URL = 'assets/mana-shield-card-back.png';
 const factionId = localStorage.getItem("factionId");
+
+// Dati utente loggato (sessionStorage) - coerenza con login
+const currentUser = JSON.parse(sessionStorage.getItem('manaShieldUser') || 'null');
+if (!currentUser) {
+    window.location.href = "index.html";
+} else {
+    const elUsername = document.getElementById('player-username');
+    const elLeague = document.getElementById('player-league');
+    const elRanking = document.getElementById('player-ranking');
+    if (elUsername) elUsername.textContent = currentUser.username;
+    if (elLeague) elLeague.textContent = 'League: ' + (currentUser.league || 'Wood');
+    if (elRanking) elRanking.textContent = 'Rank: #' + (Number(currentUser.rank != null ? currentUser.rank : 0).toLocaleString('en-US'));
+}
+
 // =====================
 // SELETTORI DOM
 // =====================
