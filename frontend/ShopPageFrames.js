@@ -163,8 +163,19 @@ document.getElementById('close-settings-btn').addEventListener('click', () => {
     closeSettingsBanner();
 });
 
-document.getElementById('logout-btn').addEventListener('click', () => {
+document.getElementById('logout-btn').addEventListener('click', async () => {
+    const user = JSON.parse(sessionStorage.getItem('manaShieldUser') || 'null');
+    if (user && user.username) {
+        try {
+            await fetch('http://localhost:3000/api/logout', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username: user.username })
+            });
+        } catch (_) {}
+    }
     sessionStorage.removeItem('manaShieldUser');
+    sessionStorage.removeItem('manaShieldSessionId');
     window.location.href = 'index.html';
 });
 

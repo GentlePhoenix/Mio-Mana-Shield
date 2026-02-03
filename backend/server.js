@@ -195,7 +195,14 @@ app.get("/decksList", (req, res) => {
     res.json(db.decks);
 });
 
-// Login: verifica username/password contro db.json e restituisce i dati utente (senza password)
+// Sessioni attive: un solo accesso per account (username -> sessionId)
+const activeSessions = {};
+
+function generateSessionId() {
+    return 's_' + Date.now() + '_' + Math.random().toString(36).slice(2, 12);
+}
+
+// Login: verifica username/password, blocca accesso se account già loggato
 app.post("/api/login", (req, res) => {
     try {
         const { username, password } = req.body;
@@ -210,10 +217,35 @@ app.post("/api/login", (req, res) => {
         if (!user) {
             return res.status(401).json({ success: false, error: "Credenziali non valide" });
         }
+        const key = String(user.username).toLowerCase();
+        if (activeSessions[key]) {
+            return res.status(409).json({
+                success: false,
+                error: "Account già in uso. Effettua il logout dall'altra sessione o attendi che la sessione scada."
+            });
+        }
+        const sessionId = generateSessionId();
+        activeSessions[key] = sessionId;
         const { password: _, ...userWithoutPassword } = user;
-        res.json({ success: true, user: userWithoutPassword });
+        res.json({ success: true, user: userWithoutPassword, sessionId });
     } catch (err) {
         console.error("Login error:", err);
+        res.status(500).json({ success: false, error: "Errore server" });
+    }
+});
+
+// Logout: libera la sessione così l'utente può fare login di nuovo da un altro dispositivo
+app.post("/api/logout", (req, res) => {
+    try {
+        const { username } = req.body;
+        if (!username) {
+            return res.status(400).json({ success: false, error: "Username richiesto" });
+        }
+        const key = String(username).toLowerCase();
+        delete activeSessions[key];
+        res.json({ success: true });
+    } catch (err) {
+        console.error("Logout error:", err);
         res.status(500).json({ success: false, error: "Errore server" });
     }
 });

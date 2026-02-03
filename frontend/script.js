@@ -30,6 +30,7 @@ document.getElementById('enterBtn').addEventListener('click', async () => {
 
         if (data.success && data.user) {
             sessionStorage.setItem('manaShieldUser', JSON.stringify(data.user));
+            if (data.sessionId) sessionStorage.setItem('manaShieldSessionId', data.sessionId);
             window.location.href = "MainPage.html";
         } else {
             alert(data.error || 'Credenziali non valide');
