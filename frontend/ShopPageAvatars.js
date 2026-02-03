@@ -486,13 +486,23 @@ function setupAvatarSelection() {
             avatar.classList.add('selected');
             selectedAvatar = avatar;
 
-            // Qui puoi aggiungere la logica per salvare l'avatar selezionato
-            // localStorage.setItem('selectedAvatar', avatar.getAttribute('data-avatar-id'));
+            // Aggiorna lo slot nell'header (avatar sotto + cornice sopra) e salva, come su UserPage
+            const avatarImg = document.getElementById('player-avatar-img');
+            if (avatarImg) {
+                const src = avatar.getAttribute('src') || avatar.src;
+                avatarImg.src = src;
+                localStorage.setItem('selectedAvatarUrl', src);
+            }
         });
     });
 
-    // Seleziona il primo avatar di default
-    if (avatars.length > 0 && avatars[0].getAttribute('data-unlocked') === 'true') {
+    // Evidenzia l'avatar salvato in localStorage, altrimenti il primo sbloccato (coerente con UserPage)
+    const savedUrl = localStorage.getItem('selectedAvatarUrl');
+    const savedAvatar = savedUrl ? Array.from(avatars).find(a => (a.getAttribute('src') || a.src) === savedUrl) : null;
+    if (savedAvatar && savedAvatar.getAttribute('data-unlocked') === 'true') {
+        savedAvatar.classList.add('selected');
+        selectedAvatar = savedAvatar;
+    } else if (avatars.length > 0 && avatars[0].getAttribute('data-unlocked') === 'true') {
         avatars[0].classList.add('selected');
         selectedAvatar = avatars[0];
     }

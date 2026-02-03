@@ -474,14 +474,24 @@ function setupAvatarSelection() {
             // Aggiungi la selezione al nuovo avatar
             avatar.classList.add('selected');
             selectedAvatar = avatar;
-            
-            // Qui puoi aggiungere la logica per salvare l'avatar selezionato
-            // localStorage.setItem('selectedAvatar', avatar.getAttribute('data-avatar-id'));
+
+            // Aggiorna lo slot nell'header: avatar sotto + cornice sopra
+            const avatarImg = document.getElementById('player-avatar-img');
+            if (avatarImg) {
+                const src = avatar.getAttribute('src') || avatar.src;
+                avatarImg.src = src;
+                localStorage.setItem('selectedAvatarUrl', src);
+            }
         });
     });
     
-    // Seleziona il primo avatar di default
-    if (avatars.length > 0 && avatars[0].getAttribute('data-unlocked') === 'true') {
+    // Seleziona l'avatar salvato in localStorage, altrimenti il primo sbloccato
+    const savedUrl = localStorage.getItem('selectedAvatarUrl');
+    const savedAvatar = savedUrl ? Array.from(avatars).find(a => (a.getAttribute('src') || a.src) === savedUrl) : null;
+    if (savedAvatar && savedAvatar.getAttribute('data-unlocked') === 'true') {
+        savedAvatar.classList.add('selected');
+        selectedAvatar = savedAvatar;
+    } else if (avatars.length > 0 && avatars[0].getAttribute('data-unlocked') === 'true') {
         avatars[0].classList.add('selected');
         selectedAvatar = avatars[0];
     }
@@ -513,14 +523,11 @@ function setupFrameSelection() {
             frame.classList.add('selected');
             selectedFrame = frame;
             
-            // Aggiorna anche l'immagine nel player profile
-            const playerAvatarSlot = document.getElementById('player-avatar-slot');
-            if (playerAvatarSlot) {
-                playerAvatarSlot.src = frame.src;
+            // Aggiorna la cornice sovrapposta allo slot (avatar sotto, cornice sopra)
+            const frameOverlay = document.getElementById('player-avatar-frame');
+            if (frameOverlay) {
+                frameOverlay.src = frame.src;
             }
-            
-            // Qui puoi aggiungere la logica per salvare la frame selezionata
-            // localStorage.setItem('selectedFrame', frame.getAttribute('data-frame-id'));
         });
     });
     
