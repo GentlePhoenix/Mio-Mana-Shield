@@ -323,10 +323,10 @@ function animateShuffleDeck() {
 // =====================
 async function startMatch() {
     if (!matchId) return;
-
+    loadDeck(); // Carica il mazzo (puoi anche farlo prima se vuoi)
     // Shuffle visivo prima di ricevere la mano
     await animateShuffleDeck();
-
+    drawFiveCards();
     // Il server invia mano iniziale e scudi
     socket.emit("startMatch", { matchId, userId: currentUser.userId });
 }
@@ -351,3 +351,54 @@ function renderShields(shields, isPlayer = true) {
         area.appendChild(shieldEl);
     });
 }
+
+// Import dei dati (JSON che mi hai fornito)
+async function loadDeck() {
+  const res = await fetch("http://localhost:3000/decks/1");
+  const data = await res.json();
+  deck = shuffle(data.deck);
+  document.getElementById("deckCount").textContent = deck.length;
+}// Assicurati che il path sia corretto
+
+// Funzione per mischiare un array
+function shuffle(array) {
+  const copy = [...array];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+// Inizializza il mazzo 1
+
+
+
+// Stato del gioco
+let hand = [];
+let shields = [];
+
+// Funzione per pescare 5 carte
+function drawFiveCards() {
+  if (deck.length < 5) {
+    console.log("Non ci sono abbastanza carte nel mazzo!");
+    return;
+  }
+
+  const drawn = deck.slice(0, 5);
+  deck = deck.slice(5);
+
+  hand = drawn;
+  shields = drawn; // Le stesse diventano scudi
+
+  console.log("Hai pescato le seguenti carte:");
+  hand.forEach(card => console.log(`- ${card.name}`));
+
+  console.log("Le stesse carte sono diventate scudi:");
+  shields.forEach(card => console.log(`- ${card.name}`));
+
+  console.log(`Carte rimanenti nel mazzo: ${deck.length}`);
+}
+
+// Esempio di uso
+
