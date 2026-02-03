@@ -16,7 +16,8 @@ function createPlayer({ socket, user }) {
     field: [],
     graveyard: [],
     shields: [],
-    deck: []
+    deck: [],
+    manaSacrificedThisPhase: false
   };
 }
 
@@ -50,6 +51,7 @@ export function initMatch(match, deckTemplate) {
 
   match.turn = Math.random() < 0.5 ? "p1" : "p2";
   match.phase = "mana"; /* primo turno: mana-step prima della main (converti una carta in +1 Mana-Level) */
+  match.players[match.turn].manaSacrificedThisPhase = false;
 }
 
 export function createMatch(p1, p2) {

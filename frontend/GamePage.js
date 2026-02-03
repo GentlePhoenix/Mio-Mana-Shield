@@ -114,14 +114,25 @@ const PHASE_LABELS = {
 
 function renderMatchState(state) {
     // Indicatore fase: "main-phase" quando phase è main (giocatore di turno), altrimenti fase reale
-    const phaseKey = state.phase || "main";
-    const phaseLabel = PHASE_LABELS[phaseKey] || phaseKey;
+    const phaseKey = state.phase ?? "main";
+    const phaseLabel = PHASE_LABELS[phaseKey] ?? phaseKey;
     const isMyTurn = state.turn === state.you?.youAre;
+    const isManaPhase = phaseKey === "mana";
     if (phaseIndicatorValue) phaseIndicatorValue.textContent = phaseLabel;
+    const manaHintEl = document.getElementById("phase-indicator-mana-hint");
+    if (manaHintEl) {
+        if (isManaPhase && isMyTurn) manaHintEl.classList.remove("hidden");
+        else manaHintEl.classList.add("hidden");
+    }
     if (phaseIndicatorTurn) phaseIndicatorTurn.textContent = isMyTurn ? "Your turn" : "Opponent's turn";
 
     if (playerManaValueEl) playerManaValueEl.textContent = state.you?.mana ?? 0;
     if (opponentManaValueEl) opponentManaValueEl.textContent = state.enemy?.mana ?? 0;
+
+    const playerDiscardCountEl = document.getElementById('player-discard-count');
+    const opponentDiscardCountEl = document.getElementById('opponent-discard-count');
+    if (playerDiscardCountEl) playerDiscardCountEl.textContent = state.you?.graveyard?.length ?? 0;
+    if (opponentDiscardCountEl) opponentDiscardCountEl.textContent = state.enemy?.graveyardCount ?? 0;
 
     lastMatchState = state;
 
@@ -155,7 +166,7 @@ function renderMatchState(state) {
     // =======================
     // PLAYER
     // =======================
-    const isManaPhaseSacrifice = state.phase === 'mana' && state.turn === state.you?.youAre;
+    const isManaPhaseSacrifice = state.phase === 'mana' && state.turn === state.you?.youAre && !state.you?.manaSacrificedThisPhase;
     state.you.hand.forEach(card => {
         const cardEl = createCardElement(card, true, false, isManaPhaseSacrifice);
         playerHand.appendChild(cardEl);

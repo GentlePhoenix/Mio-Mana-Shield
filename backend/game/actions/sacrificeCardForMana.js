@@ -12,6 +12,10 @@ export function sacrificeCardForMana(match, playerKey, instanceId) {
     throw new Error("You can only sacrifice for mana in mana phase");
   }
 
+  if (player.manaSacrificedThisPhase) {
+    throw new Error("You can sacrifice at most one card per mana phase");
+  }
+
   const index = player.hand.findIndex(c => c.instanceId === instanceId);
   if (index === -1) {
     throw new Error("Card not in hand");
@@ -20,4 +24,5 @@ export function sacrificeCardForMana(match, playerKey, instanceId) {
   const [card] = player.hand.splice(index, 1);
   player.graveyard.push(card);
   player.mana += 1;
+  player.manaSacrificedThisPhase = true;
 }

@@ -24,6 +24,7 @@
     <div id="phase-indicator" class="phase-indicator" aria-live="polite">
         <span class="phase-indicator-label">Phase</span>
         <span id="phase-indicator-value" class="phase-indicator-value">—</span>
+        <span id="phase-indicator-mana-hint" class="phase-indicator-mana-hint hidden">Sacrifice 1 card for +1 Mana or skip</span>
         <span id="phase-indicator-turn" class="phase-indicator-turn">—</span>
         <button type="button" id="next-phase-btn" class="next-phase-btn hidden">Next phase</button>
     </div>
@@ -112,6 +113,16 @@
             </div>
         </div>
     </footer>
+    <!-- Discard pile avversario (in alto a destra) -->
+    <div id="opponent-discard-pile" class="discard-pile opponent-discard-pile" aria-live="polite">
+        <span class="discard-pile-label">Discard</span>
+        <div class="discard-pile-stack"><span id="opponent-discard-count" class="discard-pile-count">0</span></div>
+    </div>
+    <!-- Discard pile giocatore (in basso a destra) -->
+    <div id="player-discard-pile" class="discard-pile player-discard-pile" aria-live="polite">
+        <span class="discard-pile-label">Discard</span>
+        <div class="discard-pile-stack"><span id="player-discard-count" class="discard-pile-count">0</span></div>
+    </div>
     <div id="coin-toss-overlay" class="coin-toss-overlay hidden" aria-hidden="true"></div>
     <div id="coin-toss-banner" class="coin-toss-banner hidden" aria-live="polite">
         <p class="coin-toss-banner-title">Coin toss</p>
