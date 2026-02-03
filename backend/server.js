@@ -1,4 +1,5 @@
 import express from "express";
+import http from "http";
 import fs from "fs";
 import cors from "cors";
 import multer from "multer";
@@ -7,6 +8,8 @@ import bcrypt from "bcryptjs";
 import initSockets from "./sockets/index.js";
 
 const app = express();
+const server = http.createServer(app);
+initSockets(server);
 app.use(cors());
 app.use(express.json());
 
@@ -272,4 +275,4 @@ app.post("/api/logout", (req, res) => {
     }
 });
 
-app.listen(3000, () => console.log("Server running"));
+server.listen(3000, () => console.log("Server running"));
