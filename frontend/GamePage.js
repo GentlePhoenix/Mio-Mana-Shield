@@ -233,11 +233,13 @@ function openSettingsBanner() {
         const v = Math.round(music.volume * 100);
         musicVolumeSlider.value = v;
         musicVolumeValue.textContent = v + '%';
+        musicVolumeSlider.style.setProperty('--volume-percent', v + '%');
     }
     if (sfxVolumeSlider && sfxVolumeValue) {
         const sv = localStorage.getItem('sfxVolume') || 50;
         sfxVolumeSlider.value = sv;
         sfxVolumeValue.textContent = sv + '%';
+        sfxVolumeSlider.style.setProperty('--volume-percent', sv + '%');
     }
 }
 
@@ -264,12 +266,14 @@ if (musicVolumeSlider) {
         const v = parseInt(e.target.value, 10);
         music.volume = v / 100;
         if (musicVolumeValue) musicVolumeValue.textContent = v + '%';
+        musicVolumeSlider.style.setProperty('--volume-percent', v + '%');
     });
 }
 if (sfxVolumeSlider && sfxVolumeValue) {
     sfxVolumeSlider.addEventListener('input', (e) => {
         const v = e.target.value;
         sfxVolumeValue.textContent = v + '%';
+        sfxVolumeSlider.style.setProperty('--volume-percent', v + '%');
     });
 }
 
@@ -281,9 +285,16 @@ document.getElementById('settings-action-btn').addEventListener('click', () => {
 
 document.getElementById('reset-settings-btn').addEventListener('click', () => {
     if (confirm('Ripristinare le impostazioni predefinite?')) {
-        if (musicVolumeSlider) { musicVolumeSlider.value = 35; music.volume = 0.35; }
+        if (musicVolumeSlider) {
+            musicVolumeSlider.value = 35;
+            music.volume = 0.35;
+            musicVolumeSlider.style.setProperty('--volume-percent', '35%');
+        }
         if (musicVolumeValue) musicVolumeValue.textContent = '35%';
-        if (sfxVolumeSlider) sfxVolumeSlider.value = 50;
+        if (sfxVolumeSlider) {
+            sfxVolumeSlider.value = 50;
+            sfxVolumeSlider.style.setProperty('--volume-percent', '50%');
+        }
         if (sfxVolumeValue) sfxVolumeValue.textContent = '50%';
         localStorage.removeItem('musicVolume');
         localStorage.removeItem('sfxVolume');
