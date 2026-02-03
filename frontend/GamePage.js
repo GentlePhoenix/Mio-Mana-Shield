@@ -204,4 +204,105 @@ playerDeck.addEventListener('click', drawCard);
 startGame();
 
 const music = document.getElementById("bg-music");
+const savedMusicVolume = localStorage.getItem('musicVolume');
+music.volume = savedMusicVolume !== null ? savedMusicVolume / 100 : 0.35;
 music.play();
+
+// =====================
+// EXIT MATCH
+// =====================
+document.getElementById('exit-match-btn').addEventListener('click', () => {
+    if (confirm('Sei sicuro di voler uscire dalla partita?')) {
+        window.location.href = 'MainPage.html';
+    }
+});
+
+// =====================
+// SETTINGS BANNER
+// =====================
+function openSettingsBanner() {
+    const overlay = document.getElementById('settings-overlay');
+    const banner = document.getElementById('settings-banner');
+    if (overlay) overlay.classList.remove('hidden');
+    if (banner) banner.classList.remove('hidden');
+    const musicVolumeSlider = document.getElementById('music-volume');
+    const musicVolumeValue = document.getElementById('music-volume-value');
+    const sfxVolumeSlider = document.getElementById('sfx-volume');
+    const sfxVolumeValue = document.getElementById('sfx-volume-value');
+    if (musicVolumeSlider && musicVolumeValue) {
+        const v = Math.round(music.volume * 100);
+        musicVolumeSlider.value = v;
+        musicVolumeValue.textContent = v + '%';
+    }
+    if (sfxVolumeSlider && sfxVolumeValue) {
+        const sv = localStorage.getItem('sfxVolume') || 50;
+        sfxVolumeSlider.value = sv;
+        sfxVolumeValue.textContent = sv + '%';
+    }
+}
+
+function closeSettingsBanner() {
+    const overlay = document.getElementById('settings-overlay');
+    const banner = document.getElementById('settings-banner');
+    if (overlay) overlay.classList.add('hidden');
+    if (banner) banner.classList.add('hidden');
+}
+
+document.getElementById('settings-btn').addEventListener('click', openSettingsBanner);
+document.getElementById('close-settings-btn').addEventListener('click', closeSettingsBanner);
+document.getElementById('settings-overlay').addEventListener('click', (e) => {
+    if (e.target.id === 'settings-overlay') closeSettingsBanner();
+});
+
+const musicVolumeSlider = document.getElementById('music-volume');
+const musicVolumeValue = document.getElementById('music-volume-value');
+const sfxVolumeSlider = document.getElementById('sfx-volume');
+const sfxVolumeValue = document.getElementById('sfx-volume-value');
+
+if (musicVolumeSlider) {
+    musicVolumeSlider.addEventListener('input', (e) => {
+        const v = parseInt(e.target.value, 10);
+        music.volume = v / 100;
+        if (musicVolumeValue) musicVolumeValue.textContent = v + '%';
+    });
+}
+if (sfxVolumeSlider && sfxVolumeValue) {
+    sfxVolumeSlider.addEventListener('input', (e) => {
+        const v = e.target.value;
+        sfxVolumeValue.textContent = v + '%';
+    });
+}
+
+document.getElementById('settings-action-btn').addEventListener('click', () => {
+    if (musicVolumeSlider) localStorage.setItem('musicVolume', musicVolumeSlider.value);
+    if (sfxVolumeSlider) localStorage.setItem('sfxVolume', sfxVolumeSlider.value);
+    alert('Impostazioni salvate!');
+});
+
+document.getElementById('reset-settings-btn').addEventListener('click', () => {
+    if (confirm('Ripristinare le impostazioni predefinite?')) {
+        if (musicVolumeSlider) { musicVolumeSlider.value = 35; music.volume = 0.35; }
+        if (musicVolumeValue) musicVolumeValue.textContent = '35%';
+        if (sfxVolumeSlider) sfxVolumeSlider.value = 50;
+        if (sfxVolumeValue) sfxVolumeValue.textContent = '50%';
+        localStorage.removeItem('musicVolume');
+        localStorage.removeItem('sfxVolume');
+        alert('Impostazioni ripristinate.');
+    }
+});
+
+document.getElementById('logout-btn').addEventListener('click', async () => {
+    const user = JSON.parse(sessionStorage.getItem('manaShieldUser') || 'null');
+    if (user && user.username) {
+        try {
+            await fetch('http://localhost:3000/api/logout', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username: user.username })
+            });
+        } catch (_) {}
+    }
+    sessionStorage.removeItem('manaShieldUser');
+    sessionStorage.removeItem('manaShieldSessionId');
+    window.location.href = 'index.html';
+});
