@@ -110,6 +110,14 @@ header {
     z-index: 1;
 }
 
+/* Lo slot in header resta 14vh come nelle altre pagine shop/sito (non influenzato dalla lista) */
+#player-profile .avatar-slot-container {
+    height: 14vh !important;
+    width: 14vh !important;
+    min-height: 14vh !important;
+    min-width: 14vh !important;
+}
+
 #player-username {
     font-size: 4vh;
     padding-left: 10px;
@@ -913,14 +921,13 @@ header {
     box-shadow: none;
 }
 
-/* Stile base dell'immagine */
-.selectable-avatar-image {
+/* Stile per le immagini avatar nella lista (NON per lo slot in header: quello resta 14vh) */
+.box-scroll-container-1 .selectable-avatar-image {
     height: 25vh;
     border-radius: 10px;
     cursor: pointer;
     transition: all 0.3s ease;
     border: 3px solid transparent;
-    /* Spazio riservato per il bordo */
 }
 
 /* Effetto quando l'immagine ha la classe .selected */
@@ -928,7 +935,8 @@ header {
     filter: brightness(1.2);
 }
 
-.avatar.selected {
+/* Evidenzia l'avatar selezionato nella lista (non lo slot in header) */
+.box-scroll-container-1 .avatar.selected {
     border-width: 4px;
     border-color: cyan;
     box-shadow: 0 0 20px cyan, 0 0 30px rgba(0, 255, 255, 0.6);
