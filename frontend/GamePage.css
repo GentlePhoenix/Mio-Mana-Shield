@@ -610,6 +610,96 @@ footer {
     pointer-events: none;
 }
 
+.phase-indicator .next-phase-btn {
+    pointer-events: auto;
+}
+
+/* Indicatori Mana-Level */
+.mana-indicator {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    font-family: 'Cinzel', serif;
+    color: gold;
+}
+
+.opponent-mana-indicator {
+    position: fixed;
+    left: 20px;
+    top: calc(50% - 140px);
+    transform: translateY(-50%);
+    z-index: 89;
+    padding: 8px 16px;
+    background: rgba(0, 7, 36, 0.85);
+    border: 2px solid rgba(255, 215, 0, 0.5);
+    border-radius: 8px;
+}
+
+.player-mana-indicator {
+    position: fixed;
+    left: 20px;
+    top: calc(50% + 20vh);
+    transform: translateY(-50%);
+    z-index: 89;
+    padding: 8px 16px;
+    background: rgba(0, 7, 36, 0.85);
+    border: 2px solid rgba(255, 215, 0, 0.5);
+    border-radius: 8px;
+}
+
+.mana-indicator-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    opacity: 0.9;
+}
+
+.mana-indicator-value {
+    font-size: clamp(1rem, 2.5vw, 1.35rem);
+    font-weight: 700;
+}
+
+.mana-indicator-suffix {
+    font-size: 0.7rem;
+    opacity: 0.85;
+}
+
+/* Mana step: carte in mano convertibili in +1 Mana-Level */
+.card.convertible-to-mana {
+    outline: 2px solid gold;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+    cursor: pointer;
+}
+
+.card.convertible-to-mana:hover {
+    box-shadow: 0 0 22px rgba(255, 215, 0, 0.9);
+}
+
+/* Animazione: carta si trasforma in mana (shrink + glow + fade) */
+.card.sacrificing-for-mana {
+    animation: sacrificeForManaAnim 0.5s ease-in forwards;
+    pointer-events: none;
+}
+
+@keyframes sacrificeForManaAnim {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+        filter: brightness(1);
+    }
+    40% {
+        transform: scale(1.15);
+        filter: brightness(1.8);
+    }
+    100% {
+        transform: scale(0.3);
+        opacity: 0;
+        filter: brightness(2);
+    }
+}
+
 .phase-indicator-label {
     font-size: 0.85rem;
     font-weight: 600;
@@ -627,6 +717,70 @@ footer {
     font-size: 0.8rem;
     font-weight: 500;
     opacity: 0.85;
+}
+
+.next-phase-btn {
+    margin-top: 10px;
+    padding: 8px 16px;
+    font-family: 'Cinzel', serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: gold;
+    background: rgba(80, 0, 0, 0.9);
+    border: 2px solid gold;
+    border-radius: 8px;
+    cursor: pointer;
+    pointer-events: auto;
+    transition: filter 0.2s, transform 0.1s;
+}
+
+.next-phase-btn:hover {
+    filter: brightness(1.2);
+    transform: scale(1.05);
+}
+
+.next-phase-btn.hidden {
+    display: none;
+}
+
+/* Freccia attacco: da creatura a scudo avversario (combat phase) */
+.attack-arrow-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+    pointer-events: none;
+}
+
+.attack-arrow-overlay.hidden {
+    display: none;
+}
+
+.attack-arrow-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+/* Scudo avversario selezionabile come bersaglio in combat */
+.opponent-shield-targetable {
+    outline: 2px solid gold;
+    outline-offset: 2px;
+    box-shadow: 0 0 12px rgba(255, 215, 0, 0.6);
+    cursor: pointer;
+}
+
+.opponent-shield-targetable:hover {
+    outline-color: #ffd700;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.9);
+}
+
+/* Carta in campo selezionata come attaccante (combat) */
+.card-attacker-selected {
+    outline: 3px solid gold;
+    outline-offset: 2px;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.8);
 }
 
 /* GAME PAGE ACTIONS (Settings + Exit match) - centro-sinistra della pagina, uno sopra l'altro */

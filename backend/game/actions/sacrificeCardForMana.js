@@ -1,0 +1,23 @@
+/**
+ * In mana phase: sacrifice a card from hand to gain +1 Mana-Level.
+ */
+export function sacrificeCardForMana(match, playerKey, instanceId) {
+  const player = match.players[playerKey];
+
+  if (match.turn !== playerKey) {
+    throw new Error("Not your turn");
+  }
+
+  if (match.phase !== "mana") {
+    throw new Error("You can only sacrifice for mana in mana phase");
+  }
+
+  const index = player.hand.findIndex(c => c.instanceId === instanceId);
+  if (index === -1) {
+    throw new Error("Card not in hand");
+  }
+
+  const [card] = player.hand.splice(index, 1);
+  player.graveyard.push(card);
+  player.mana += 1;
+}

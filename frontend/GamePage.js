@@ -27,6 +27,8 @@ const playerHealthEl = document.getElementById('player-health');
 const opponentHealthEl = document.getElementById('opponent-health');
 const phaseIndicatorValue = document.getElementById('phase-indicator-value');
 const phaseIndicatorTurn = document.getElementById('phase-indicator-turn');
+const playerManaValueEl = document.getElementById('player-mana-value');
+const opponentManaValueEl = document.getElementById('opponent-mana-value');
 
 // =====================
 // SOCKET.IO
@@ -34,6 +36,8 @@ const phaseIndicatorTurn = document.getElementById('phase-indicator-turn');
 const socket = io("http://localhost:3000");
 let matchId;
 let coinTossBannerShown = false;
+let lastMatchState = null;
+let selectedAttackerInstanceId = null;
 
 // Richiesta match al server
 socket.emit("findMatch", { user: currentUser });
@@ -102,6 +106,7 @@ function showCoinTossBannerIfNeeded(state) {
 // =====================
 const PHASE_LABELS = {
     draw: "Draw",
+    mana: "Mana",
     main: "main-phase",
     combat: "Combat",
     end: "End"
@@ -115,6 +120,30 @@ function renderMatchState(state) {
     if (phaseIndicatorValue) phaseIndicatorValue.textContent = phaseLabel;
     if (phaseIndicatorTurn) phaseIndicatorTurn.textContent = isMyTurn ? "Your turn" : "Opponent's turn";
 
+    if (playerManaValueEl) playerManaValueEl.textContent = state.you?.mana ?? 0;
+    if (opponentManaValueEl) opponentManaValueEl.textContent = state.enemy?.mana ?? 0;
+
+    lastMatchState = state;
+
+    const nextPhaseBtn = document.getElementById("next-phase-btn");
+    if (nextPhaseBtn) {
+        if (isMyTurn) {
+            nextPhaseBtn.classList.remove("hidden");
+            nextPhaseBtn.onclick = () => {
+                if (!matchId) return;
+                socket.emit("endPhase", { matchId });
+            };
+        } else {
+            nextPhaseBtn.classList.add("hidden");
+        }
+    }
+
+    // Clear attacker selection if card no longer on field
+    if (selectedAttackerInstanceId && !(state.you?.field?.some(c => c.instanceId === selectedAttackerInstanceId))) {
+        selectedAttackerInstanceId = null;
+    }
+    hideAttackArrow();
+
     // Pulizia aree
     playerHand.innerHTML = '';
     playerBattlefield.innerHTML = '';
@@ -126,8 +155,9 @@ function renderMatchState(state) {
     // =======================
     // PLAYER
     // =======================
+    const isManaPhaseSacrifice = state.phase === 'mana' && state.turn === state.you?.youAre;
     state.you.hand.forEach(card => {
-        const cardEl = createCardElement(card, true);
+        const cardEl = createCardElement(card, true, false, isManaPhaseSacrifice);
         playerHand.appendChild(cardEl);
     });
 
@@ -162,13 +192,16 @@ function renderMatchState(state) {
     state.enemy.shields.forEach(card => {
         const shieldEl = document.createElement('div');
         shieldEl.className = 'shield-card';
+        shieldEl.dataset.cardId = card.instanceId;
         const img = document.createElement('img');
         img.src = CARD_BACK_URL;
-        img.alt = 'Scudo avversario';
+        img.alt = 'Opponent shield';
         img.className = 'card-back';
         shieldEl.appendChild(img);
         opponentShieldsArea.appendChild(shieldEl);
     });
+
+    setupCombatPhase(state);
 
     if (opponentDeckCounter) opponentDeckCounter.textContent = state.enemy.deckCount;
     if (opponentHealthEl) opponentHealthEl.textContent = state.enemy.life;
@@ -188,11 +221,97 @@ function renderMatchState(state) {
 }
 
 // =====================
+// COMBAT: select attacker, target shield, arrow
+// =====================
+function hideAttackArrow() {
+    const overlay = document.getElementById("attack-arrow-overlay");
+    if (overlay) overlay.classList.add("hidden");
+}
+
+function updateAttackArrow(fromEl, toEl) {
+    const overlay = document.getElementById("attack-arrow-overlay");
+    const line = document.getElementById("attack-arrow-line");
+    if (!overlay || !line) return;
+    const r1 = fromEl.getBoundingClientRect();
+    const r2 = toEl.getBoundingClientRect();
+    const x1 = r1.left + r1.width / 2;
+    const y1 = r1.top + r1.height / 2;
+    const x2 = r2.left + r2.width / 2;
+    const y2 = r2.top + r2.height / 2;
+    line.setAttribute("x1", x1);
+    line.setAttribute("y1", y1);
+    line.setAttribute("x2", x2);
+    line.setAttribute("y2", y2);
+    overlay.classList.remove("hidden");
+}
+
+function setupCombatPhase(state) {
+    const phase = state?.phase || "";
+    const isMyTurn = state?.turn === state?.you?.youAre;
+    const inCombat = phase === "combat" && isMyTurn;
+
+    const arrowOverlay = document.getElementById("attack-arrow-overlay");
+    if (arrowOverlay && !inCombat) arrowOverlay.classList.add("hidden");
+
+    if (!inCombat) {
+        playerBattlefield.querySelectorAll(".card-attacker-selected").forEach(el => el.classList.remove("card-attacker-selected"));
+        opponentShieldsArea.querySelectorAll(".opponent-shield-targetable").forEach(el => el.classList.remove("opponent-shield-targetable"));
+        return;
+    }
+
+    const myFieldCards = playerBattlefield.querySelectorAll(".card[data-instance-id]");
+    myFieldCards.forEach(cardEl => {
+        const instanceId = cardEl.dataset.instanceId;
+        const card = state.you?.field?.find(c => c.instanceId === instanceId);
+        if (!card || card.tapped) return;
+        cardEl.classList.remove("card-attacker-selected");
+        cardEl.style.cursor = "pointer";
+        cardEl.onclick = (e) => {
+            e.stopPropagation();
+            if (selectedAttackerInstanceId === instanceId) {
+                selectedAttackerInstanceId = null;
+                cardEl.classList.remove("card-attacker-selected");
+                hideAttackArrow();
+            } else {
+                selectedAttackerInstanceId = instanceId;
+                myFieldCards.forEach(c => c.classList.remove("card-attacker-selected"));
+                cardEl.classList.add("card-attacker-selected");
+                hideAttackArrow();
+            }
+        };
+    });
+
+    const opponentShields = opponentShieldsArea.querySelectorAll(".shield-card");
+    opponentShields.forEach(shieldEl => {
+        shieldEl.classList.add("opponent-shield-targetable");
+        const targetShieldId = shieldEl.dataset.cardId;
+        shieldEl.onclick = () => {
+            if (!selectedAttackerInstanceId || !matchId || !targetShieldId) return;
+            socket.emit("attackShield", {
+                matchId,
+                attackerInstanceId: selectedAttackerInstanceId,
+                targetShieldInstanceId: targetShieldId
+            });
+            selectedAttackerInstanceId = null;
+            playerBattlefield.querySelectorAll(".card-attacker-selected").forEach(c => c.classList.remove("card-attacker-selected"));
+            hideAttackArrow();
+        };
+        shieldEl.onmouseenter = () => {
+            if (!selectedAttackerInstanceId) return;
+            const attackerEl = playerBattlefield.querySelector(`.card[data-instance-id="${selectedAttackerInstanceId}"]`);
+            if (attackerEl) updateAttackArrow(attackerEl, shieldEl);
+        };
+        shieldEl.onmouseleave = () => hideAttackArrow();
+    });
+}
+
+// =====================
 // CREA ELEMENTO CARTA
 // =====================
-function createCardElement(card, clickable = false, hidden = false) {
+function createCardElement(card, clickable = false, hidden = false, manaPhaseSacrifice = false) {
     const cardEl = document.createElement('div');
     cardEl.className = 'card' + (clickable ? ' clickable card-in-hand' : '');
+    if (manaPhaseSacrifice) cardEl.classList.add('convertible-to-mana');
     cardEl.dataset.instanceId = card.instanceId;
 
     if (hidden) {
@@ -212,18 +331,32 @@ function createCardElement(card, clickable = false, hidden = false) {
             </div>
         `;
         if (clickable) {
-            cardEl.addEventListener('click', () => playCard(cardEl));
-            cardEl.draggable = true;
-            cardEl.addEventListener('dragstart', (e) => {
-                e.dataTransfer.setData('text/plain', card.instanceId);
-                e.dataTransfer.effectAllowed = 'move';
-                cardEl.classList.add('dragging');
-            });
-            cardEl.addEventListener('dragend', () => cardEl.classList.remove('dragging'));
+            if (manaPhaseSacrifice) {
+                cardEl.addEventListener('click', () => sacrificeCardForManaWithAnimation(cardEl));
+            } else {
+                cardEl.addEventListener('click', () => playCard(cardEl));
+                cardEl.draggable = true;
+                cardEl.addEventListener('dragstart', (e) => {
+                    e.dataTransfer.setData('text/plain', card.instanceId);
+                    e.dataTransfer.effectAllowed = 'move';
+                    cardEl.classList.add('dragging');
+                });
+                cardEl.addEventListener('dragend', () => cardEl.classList.remove('dragging'));
+            }
         }
     }
 
     return cardEl;
+}
+
+function sacrificeCardForManaWithAnimation(cardEl) {
+    const instanceId = cardEl?.dataset?.instanceId;
+    if (!instanceId || !matchId) return;
+    cardEl.classList.add('sacrificing-for-mana');
+    const duration = 500;
+    setTimeout(() => {
+        socket.emit('sacrificeCardForMana', { matchId, instanceId });
+    }, duration);
 }
 
 // =====================

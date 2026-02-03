@@ -12,6 +12,7 @@ export function getPlayerView(match, playerKey) {
     },
     enemy: {
       life: enemy.life,
+      mana: enemy.mana,
       field: [...enemy.field],
       shields: [...enemy.shields],
       deckCount: enemy.deck.length,

@@ -1,5 +1,5 @@
 export function nextPhase(match) {
-  const order = ["draw", "main", "combat", "end"];
+  const order = ["draw", "mana", "main", "combat", "end"];
   const idx = order.indexOf(match.phase);
 
   if (idx < order.length - 1) {

@@ -1,0 +1,36 @@
+/**
+ * Attack a specific opponent shield with one creature.
+ * Taps the creature and removes (breaks) the target shield.
+ */
+export function attackShield(match, playerKey, attackerInstanceId, targetShieldInstanceId) {
+  const player = match.players[playerKey];
+  const enemyKey = playerKey === "p1" ? "p2" : "p1";
+  const enemy = match.players[enemyKey];
+
+  if (match.turn !== playerKey) {
+    throw new Error("Not your turn");
+  }
+
+  if (match.phase !== "combat") {
+    throw new Error("You can only attack in combat phase");
+  }
+
+  const creature = player.field.find(c => c.instanceId === attackerInstanceId);
+  if (!creature) {
+    throw new Error("Creature not found on battlefield");
+  }
+  if (creature.tapped) {
+    throw new Error("Creature already tapped");
+  }
+
+  const shieldIndex = enemy.shields.findIndex(s => s.instanceId === targetShieldInstanceId);
+  if (shieldIndex === -1) {
+    throw new Error("Shield not found");
+  }
+
+  creature.tapped = true;
+  const [brokenShield] = enemy.shields.splice(shieldIndex, 1);
+  if (brokenShield) {
+    enemy.graveyard.push(brokenShield);
+  }
+}

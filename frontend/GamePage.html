@@ -14,11 +14,34 @@
 </head>
 
 <body>
+    <!-- Mana avversario (sopra il riquadro fase) -->
+    <div id="opponent-mana-indicator" class="mana-indicator opponent-mana-indicator" aria-live="polite">
+        <span class="mana-indicator-label">Opponent</span>
+        <span id="opponent-mana-value" class="mana-indicator-value">0</span>
+        <span class="mana-indicator-suffix">Mana-Level</span>
+    </div>
     <!-- Indicatore fase (centro-sinistra) -->
     <div id="phase-indicator" class="phase-indicator" aria-live="polite">
         <span class="phase-indicator-label">Phase</span>
         <span id="phase-indicator-value" class="phase-indicator-value">—</span>
         <span id="phase-indicator-turn" class="phase-indicator-turn">—</span>
+        <button type="button" id="next-phase-btn" class="next-phase-btn hidden">Next phase</button>
+    </div>
+    <!-- Tuo Mana-Level (sotto il riquadro fase) -->
+    <div id="player-mana-indicator" class="mana-indicator player-mana-indicator" aria-live="polite">
+        <span class="mana-indicator-label">Your</span>
+        <span id="player-mana-value" class="mana-indicator-value">0</span>
+        <span class="mana-indicator-suffix">Mana-Level</span>
+    </div>
+    <div id="attack-arrow-overlay" class="attack-arrow-overlay hidden" aria-hidden="true">
+        <svg id="attack-arrow-svg" class="attack-arrow-svg" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                    <polygon points="0 0, 10 3.5, 0 7" fill="gold" stroke="rgba(0,0,0,0.8)" stroke-width="1"/>
+                </marker>
+            </defs>
+            <line id="attack-arrow-line" x1="0" y1="0" x2="0" y2="0" stroke="gold" stroke-width="3" marker-end="url(#arrowhead)"/>
+        </svg>
     </div>
     <!-- Pulsanti centro-sinistra pagina (fuori dall'header per centramento verticale) -->
     <div id="game-header-actions" class="game-header-actions">

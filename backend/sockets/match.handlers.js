@@ -3,6 +3,8 @@ import { getPlayerView } from "../game/view/playerView.js";
 
 import { playCard } from "../game/actions/playCard.js";
 import { attack } from "../game/actions/attack.js";
+import { attackShield } from "../game/actions/attackShield.js";
+import { sacrificeCardForMana } from "../game/actions/sacrificeCardForMana.js";
 import { nextPhase } from "../game/turn.engine.js";
 import { surrender } from "../game/actions/surrender.js";
 
@@ -61,6 +63,36 @@ export default function registerMatchHandlers(io, socket) {
       const { match, playerKey } = getContext(matchId);
 
       attack(match, playerKey, attackers);
+
+      broadcastState(match);
+    } catch (err) {
+      socket.emit("error", { message: String(err) });
+    }
+  });
+
+  /**
+   * ▶ ATTACK SHIELD (one creature targets one opponent shield)
+   */
+  socket.on("attackShield", ({ matchId, attackerInstanceId, targetShieldInstanceId }) => {
+    try {
+      const { match, playerKey } = getContext(matchId);
+
+      attackShield(match, playerKey, attackerInstanceId, targetShieldInstanceId);
+
+      broadcastState(match);
+    } catch (err) {
+      socket.emit("error", { message: String(err) });
+    }
+  });
+
+  /**
+   * ▶ SACRIFICE CARD FOR MANA (mana phase only)
+   */
+  socket.on("sacrificeCardForMana", ({ matchId, instanceId }) => {
+    try {
+      const { match, playerKey } = getContext(matchId);
+
+      sacrificeCardForMana(match, playerKey, instanceId);
 
       broadcastState(match);
     } catch (err) {
