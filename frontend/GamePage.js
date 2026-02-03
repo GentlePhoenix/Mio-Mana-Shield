@@ -49,7 +49,8 @@ socket.on("matchState", (state) => {
 });
 
 socket.on("gameOver", ({ winner }) => {
-    alert(winner === currentUser.userId ? "Hai vinto!" : "Hai perso!");
+    const myId = currentUser.userId ?? currentUser.id;
+    alert(winner === myId ? "Hai vinto!" : "Hai perso!");
     window.location.href = "MainPage.html";
 });
 
@@ -94,8 +95,8 @@ function renderMatchState(state) {
         playerShieldsArea.appendChild(shieldEl);
     });
 
-    playerDeckCounter.textContent = state.you.deckCount;
-    playerHealthEl.textContent = state.you.life;
+    if (playerDeckCounter) playerDeckCounter.textContent = state.you.deckCount;
+    if (playerHealthEl) playerHealthEl.textContent = state.you.life;
 
     // =======================
     // OPPONENT
@@ -116,8 +117,8 @@ function renderMatchState(state) {
         opponentShieldsArea.appendChild(shieldEl);
     });
 
-    opponentDeckCounter.textContent = state.enemy.deckCount;
-    opponentHealthEl.textContent = state.enemy.life;
+    if (opponentDeckCounter) opponentDeckCounter.textContent = state.enemy.deckCount;
+    if (opponentHealthEl) opponentHealthEl.textContent = state.enemy.life;
 
     // Se vuoi, mostra solo il numero di carte in mano avversario
     opponentHand.innerHTML = '';

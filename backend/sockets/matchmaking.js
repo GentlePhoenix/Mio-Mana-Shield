@@ -1,4 +1,5 @@
-import { createMatch } from "../game/match.factory.js";
+import { createMatch, initMatch } from "../game/match.factory.js";
+import { getPlayerView } from "../game/view/playerView.js";
 import { matches } from "../game/matches.store.js";
 
 const queue = [];
@@ -12,12 +13,17 @@ export default function registerMatchmaking(io, socket) {
       const p2 = queue.shift();
 
       const match = createMatch(p1, p2);
+      initMatch(match);
       matches.set(match.id, match);
 
       p1.socket.join(match.roomId);
       p2.socket.join(match.roomId);
 
       io.to(match.roomId).emit("matchFound", match.id);
+
+      // Invia subito lo stato iniziale a entrambi così la partita parte
+      io.to(match.players.p1.socketId).emit("matchState", getPlayerView(match, "p1"));
+      io.to(match.players.p2.socketId).emit("matchState", getPlayerView(match, "p2"));
     }
   });
 }

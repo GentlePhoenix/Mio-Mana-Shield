@@ -1,13 +1,20 @@
 export function getPlayerView(match, playerKey) {
-  const enemy = playerKey === "p1" ? "p2" : "p1";
+  const enemyKey = playerKey === "p1" ? "p2" : "p1";
+  const you = match.players[playerKey];
+  const enemy = match.players[enemyKey];
 
   return {
     matchId: match.id,
-    you: match.players[playerKey],
+    you: {
+      ...you,
+      deckCount: you.deck.length
+    },
     enemy: {
-      life: match.players[enemy].life,
-      field: match.players[enemy].field.length,
-      hand: match.players[enemy].hand.length
+      life: enemy.life,
+      field: [...enemy.field],
+      shields: [...enemy.shields],
+      deckCount: enemy.deck.length,
+      hand: Array(enemy.hand.length).fill({ hidden: true })
     },
     phase: match.phase,
     turn: match.turn
