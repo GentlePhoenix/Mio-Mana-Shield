@@ -37,12 +37,78 @@
     </header>
     <div id="main">
         <div class="box-scroll-container">
-            <img src="assets/mana-shield-card-back.png" id="3"
-                class="card-back box-scroll-content selectable-deck-image">
-            <img src="assets/mana-shield-card-back.png" id="1"
-                class="card-back box-scroll-content selectable-deck-image">
-            <img src="assets/mana-shield-card-back.png" id="2"
-                class="card-back box-scroll-content selectable-deck-image">
+            <!-- Default Deck - guerriero (primo a sinistra) -->
+            <div class="deck-slot-wrapper deck-slot-default">
+                <span class="deck-slot-label">Default Deck</span>
+                <div class="deck-slot-image-wrap">
+                    <img src="assets/card-images/warriors/warrior.png" id="1"
+                        class="deck-warrior-image box-scroll-content selectable-deck-image" alt="Default Deck">
+                </div>
+            </div>
+            <!-- Artic Deck - bloccato -->
+            <div class="deck-slot-wrapper deck-slot-locked" data-deck-id="2" data-deck-name="Artic Deck" data-unlocked="false">
+                <span class="deck-slot-label">Artic Deck</span>
+                <div class="deck-slot-image-wrap">
+                    <img src="assets/card-images/animals/artic-animals/artic-fox.png" class="card-back box-scroll-content deck-slot-image" alt="Artic Deck">
+                    <span class="lock-overlay">🔒</span>
+                </div>
+            </div>
+            <!-- Desert Deck - bloccato -->
+            <div class="deck-slot-wrapper deck-slot-locked" data-deck-id="3" data-deck-name="Desert Deck" data-unlocked="false">
+                <span class="deck-slot-label">Desert Deck</span>
+                <div class="deck-slot-image-wrap">
+                    <img src="assets/card-images/animals/desert-animals/snake.png" class="card-back box-scroll-content deck-slot-image" alt="Desert Deck">
+                    <span class="lock-overlay">🔒</span>
+                </div>
+            </div>
+            <!-- Jungle Deck - bloccato -->
+            <div class="deck-slot-wrapper deck-slot-locked" data-deck-id="4" data-deck-name="Jungle Deck" data-unlocked="false">
+                <span class="deck-slot-label">Jungle Deck</span>
+                <div class="deck-slot-image-wrap">
+                    <img src="assets/card-images/animals/jungle-animals/tiger.png" class="card-back box-scroll-content deck-slot-image" alt="Jungle Deck">
+                    <span class="lock-overlay">🔒</span>
+                </div>
+            </div>
+            <!-- Mountain Deck - bloccato -->
+            <div class="deck-slot-wrapper deck-slot-locked" data-deck-id="5" data-deck-name="Mountain Deck" data-unlocked="false">
+                <span class="deck-slot-label">Mountain Deck</span>
+                <div class="deck-slot-image-wrap">
+                    <img src="assets/card-images/animals/mountain-animals/bear.png" class="card-back box-scroll-content deck-slot-image" alt="Mountain Deck">
+                    <span class="lock-overlay">🔒</span>
+                </div>
+            </div>
+            <!-- Ocean Deck - bloccato -->
+            <div class="deck-slot-wrapper deck-slot-locked" data-deck-id="6" data-deck-name="Ocean Deck" data-unlocked="false">
+                <span class="deck-slot-label">Ocean Deck</span>
+                <div class="deck-slot-image-wrap">
+                    <img src="assets/card-images/animals/ocean-animals/blue-whale.png" class="card-back box-scroll-content deck-slot-image" alt="Ocean Deck">
+                    <span class="lock-overlay">🔒</span>
+                </div>
+            </div>
+            <!-- Savanna Deck - bloccato -->
+            <div class="deck-slot-wrapper deck-slot-locked" data-deck-id="7" data-deck-name="Savanna Deck" data-unlocked="false">
+                <span class="deck-slot-label">Savanna Deck</span>
+                <div class="deck-slot-image-wrap">
+                    <img src="assets/card-images/animals/savanna-animals/lion.png" class="card-back box-scroll-content deck-slot-image" alt="Savanna Deck">
+                    <span class="lock-overlay">🔒</span>
+                </div>
+            </div>
+            <!-- Swamp Deck - bloccato -->
+            <div class="deck-slot-wrapper deck-slot-locked" data-deck-id="8" data-deck-name="Swamp Deck" data-unlocked="false">
+                <span class="deck-slot-label">Swamp Deck</span>
+                <div class="deck-slot-image-wrap">
+                    <img src="assets/card-images/animals/swamp-animals/crocodile.png" class="card-back box-scroll-content deck-slot-image" alt="Swamp Deck">
+                    <span class="lock-overlay">🔒</span>
+                </div>
+            </div>
+            <!-- Mixed Deck - bloccato -->
+            <div class="deck-slot-wrapper deck-slot-locked" data-deck-id="9" data-deck-name="Mixed Deck" data-unlocked="false">
+                <span class="deck-slot-label">Mixed Deck</span>
+                <div class="deck-slot-image-wrap">
+                    <img src="assets/card-images/animals/zzz-mixed-animals/horse.png" class="card-back box-scroll-content deck-slot-image" alt="Mixed Deck">
+                    <span class="lock-overlay">🔒</span>
+                </div>
+            </div>
         </div>
     </div>
     <div id="donate-overlay" class="donate-overlay hidden"></div>

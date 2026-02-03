@@ -34,7 +34,10 @@ document.getElementById('player-avatar-slot').addEventListener('click', () => {
 document.getElementById('shop-btn').addEventListener('click', () => {
     window.location.href = "ShopPage.html";
 });
-document.getElementById("1").classList.add("selected");
+
+// Deck selezionato di default: mostra la selezione luminosa ciano
+const defaultDeckImg = document.getElementById('1');
+if (defaultDeckImg) defaultDeckImg.classList.add('selected');
 
 document.getElementById('play-btn').addEventListener('click', () => {
     let faction= document.querySelectorAll(".selected");
@@ -126,6 +129,17 @@ cards.forEach(card => {
 
         // 2. Aggiungila solo a quella cliccata
         card.classList.add('selected');
+    });
+});
+
+// Deck bloccati: al click mostra messaggio (sbloccabili in futuro con gold coins)
+document.querySelectorAll('.deck-slot-locked').forEach(wrapper => {
+    wrapper.addEventListener('click', () => {
+        const unlocked = wrapper.getAttribute('data-unlocked') === 'true';
+        if (!unlocked) {
+            const deckName = wrapper.getAttribute('data-deck-name') || 'Questo deck';
+            alert(deckName + ' è bloccato. Potrai sbloccarlo in futuro acquistandolo con Gold Coins!');
+        }
     });
 });
 
