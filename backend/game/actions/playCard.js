@@ -12,6 +12,8 @@ export function playCard(match, playerKey, instanceId, targets = []) {
     player.mana -= card.cost;
   }
 
+  player.cardsPlayedThisMainPhase = (player.cardsPlayedThisMainPhase ?? 0) + 1;
+
   // rimuovi dalla mano
   player.hand = player.hand.filter(c => c.instanceId !== instanceId);
 

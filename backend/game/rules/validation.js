@@ -22,5 +22,10 @@ export function validatePlayCard(match, playerKey, instanceId) {
     throw new Error("Not enough mana");
   }
 
+  const maxPlays = player.maxCardsPlayableThisMain ?? player.mana;
+  if ((player.cardsPlayedThisMainPhase ?? 0) >= maxPlays) {
+    throw new Error("Max cards playable this main phase reached (limit = your mana level)");
+  }
+
   return card;
 }

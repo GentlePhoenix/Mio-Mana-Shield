@@ -124,6 +124,18 @@ function renderMatchState(state) {
         if (isManaPhase && isMyTurn) manaHintEl.classList.remove("hidden");
         else manaHintEl.classList.add("hidden");
     }
+    const mainPlaysHintEl = document.getElementById("phase-indicator-main-plays");
+    const isMainPhase = (state.phase ?? "") === "main";
+    if (mainPlaysHintEl) {
+        if (isMainPhase && isMyTurn) {
+            const max = state.you?.maxCardsPlayableThisMain ?? 0;
+            const played = state.you?.cardsPlayedThisMainPhase ?? 0;
+            mainPlaysHintEl.textContent = `Cards this main: ${played}/${max}`;
+            mainPlaysHintEl.classList.remove("hidden");
+        } else {
+            mainPlaysHintEl.classList.add("hidden");
+        }
+    }
     if (phaseIndicatorTurn) phaseIndicatorTurn.textContent = isMyTurn ? "Your turn" : "Opponent's turn";
 
     if (playerManaValueEl) playerManaValueEl.textContent = state.you?.mana ?? 0;

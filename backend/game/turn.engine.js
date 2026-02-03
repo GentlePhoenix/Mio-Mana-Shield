@@ -4,8 +4,13 @@ export function nextPhase(match) {
 
   if (idx < order.length - 1) {
     match.phase = order[idx + 1];
+    const activePlayer = match.players[match.turn];
     if (match.phase === "mana") {
-      match.players[match.turn].manaSacrificedThisPhase = false;
+      activePlayer.manaSacrificedThisPhase = false;
+    }
+    if (match.phase === "main") {
+      activePlayer.maxCardsPlayableThisMain = activePlayer.mana;
+      activePlayer.cardsPlayedThisMainPhase = 0;
     }
   } else {
     match.phase = "draw";

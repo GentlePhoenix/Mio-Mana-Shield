@@ -17,7 +17,9 @@ function createPlayer({ socket, user }) {
     graveyard: [],
     shields: [],
     deck: [],
-    manaSacrificedThisPhase: false
+    manaSacrificedThisPhase: false,
+    maxCardsPlayableThisMain: 0,
+    cardsPlayedThisMainPhase: 0
   };
 }
 

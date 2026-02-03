@@ -8,7 +8,9 @@ export function getPlayerView(match, playerKey) {
     you: {
       ...you,
       youAre: playerKey,
-      deckCount: you.deck.length
+      deckCount: you.deck.length,
+      maxCardsPlayableThisMain: you.maxCardsPlayableThisMain ?? 0,
+      cardsPlayedThisMainPhase: you.cardsPlayedThisMainPhase ?? 0
     },
     enemy: {
       life: enemy.life,
