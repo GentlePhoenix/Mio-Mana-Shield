@@ -202,7 +202,9 @@ function generateSessionId() {
     return 's_' + Date.now() + '_' + Math.random().toString(36).slice(2, 12);
 }
 
-// Login: verifica username/password, blocca accesso se account già loggato
+// Login: verifica username/password.
+// Se lo stesso account si logga di nuovo, la nuova sessione sostituisce la precedente
+// (rimane comunque UNA sola sessione attiva per account).
 app.post("/api/login", (req, res) => {
     try {
         const { username, password } = req.body;
@@ -218,12 +220,7 @@ app.post("/api/login", (req, res) => {
             return res.status(401).json({ success: false, error: "Credenziali non valide" });
         }
         const key = String(user.username).toLowerCase();
-        if (activeSessions[key]) {
-            return res.status(409).json({
-                success: false,
-                error: "Account già in uso. Effettua il logout dall'altra sessione o attendi che la sessione scada."
-            });
-        }
+        // Ultimo login vince: sovrascriviamo l'eventuale sessione precedente
         const sessionId = generateSessionId();
         activeSessions[key] = sessionId;
         const { password: _, ...userWithoutPassword } = user;
