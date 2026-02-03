@@ -182,6 +182,14 @@ if (closeSettingsBtn) {
     });
 }
 
+const logoutBtn = document.getElementById('logout-btn');
+if (logoutBtn) {
+    logoutBtn.addEventListener('click', () => {
+        sessionStorage.removeItem('manaShieldUser');
+        window.location.href = 'index.html';
+    });
+}
+
 // Chiudi anche cliccando sull'overlay
 const settingsOverlay = document.getElementById('settings-overlay');
 if (settingsOverlay) {

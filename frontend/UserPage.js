@@ -82,6 +82,11 @@ document.getElementById('close-settings-btn').addEventListener('click', () => {
     closeSettingsBanner();
 });
 
+document.getElementById('logout-btn').addEventListener('click', () => {
+    sessionStorage.removeItem('manaShieldUser');
+    window.location.href = 'index.html';
+});
+
 // Chiudi anche cliccando sull'overlay
 document.getElementById('settings-overlay').addEventListener('click', (e) => {
     if (e.target.id === 'settings-overlay') {

@@ -194,4 +194,28 @@ app.get("/decksList", (req, res) => {
     const db = JSON.parse(fs.readFileSync(dbPath, 'utf-8'));
     res.json(db.decks);
 });
+
+// Login: verifica username/password contro db.json e restituisce i dati utente (senza password)
+app.post("/api/login", (req, res) => {
+    try {
+        const { username, password } = req.body;
+        if (!username || !password) {
+            return res.status(400).json({ success: false, error: "Username e password richiesti" });
+        }
+        const db = JSON.parse(fs.readFileSync(dbPath, "utf-8"));
+        const users = db.users || [];
+        const user = users.find(
+            (u) => String(u.username).toLowerCase() === String(username).toLowerCase() && u.password === password
+        );
+        if (!user) {
+            return res.status(401).json({ success: false, error: "Credenziali non valide" });
+        }
+        const { password: _, ...userWithoutPassword } = user;
+        res.json({ success: true, user: userWithoutPassword });
+    } catch (err) {
+        console.error("Login error:", err);
+        res.status(500).json({ success: false, error: "Errore server" });
+    }
+});
+
 app.listen(3000, () => console.log("Server running"));

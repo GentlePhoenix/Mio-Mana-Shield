@@ -1,4 +1,22 @@
 {
+  "users": [
+    {
+      "id": 1,
+      "username": "Player1",
+      "password": "pass1",
+      "league": "Wood",
+      "rank": 12450,
+      "goldCoins": 15000
+    },
+    {
+      "id": 2,
+      "username": "Player2",
+      "password": "pass2",
+      "league": "Silver",
+      "rank": 3200,
+      "goldCoins": 85000
+    }
+  ],
   "decks": [
     {
       "name": "Default Deck",

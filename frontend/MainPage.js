@@ -1,3 +1,21 @@
+// Utente loggato: da sessionStorage (impostato da index dopo login)
+const currentUser = JSON.parse(sessionStorage.getItem('manaShieldUser') || 'null');
+if (!currentUser) {
+    window.location.href = "index.html";
+} else {
+    document.getElementById('player-username').textContent = currentUser.username;
+    document.getElementById('player-league').textContent = 'League: ' + (currentUser.league || 'Wood');
+    document.getElementById('player-ranking').textContent = 'Rank: #' + formatNumber(currentUser.rank != null ? currentUser.rank : 0);
+    const coinValueEl = document.getElementById('coin-value');
+    if (coinValueEl) {
+        const gold = currentUser.goldCoins != null ? currentUser.goldCoins : 0;
+        coinValueEl.textContent = formatNumber(gold);
+    }
+}
+function formatNumber(n) {
+    return Number(n).toLocaleString('en-US');
+}
+
 // navigation buttons
 /*
 document.getElementById('profile-btn').addEventListener('click', () => {
@@ -243,6 +261,11 @@ document.getElementById('settings-btn').addEventListener('click', () => {
 // Chiudi il banner
 document.getElementById('close-settings-btn').addEventListener('click', () => {
     closeSettingsBanner();
+});
+
+document.getElementById('logout-btn').addEventListener('click', () => {
+    sessionStorage.removeItem('manaShieldUser');
+    window.location.href = 'index.html';
 });
 
 // Chiudi anche cliccando sull'overlay
