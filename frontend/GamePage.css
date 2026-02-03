@@ -537,7 +537,7 @@ footer {
 /* Centro-sinistra dell'intera pagina: fissato a sinistra, centrato in altezza (50vh) */
 .game-header-actions {
     position: fixed;
-    left: 20px;
+    right: 20px;
     top: 50vh;
     transform: translateY(-50%);
     display: flex;
@@ -563,7 +563,6 @@ footer {
 
 .exit-match-btn {
     padding: 8px 16px;
-    margin-top: 20vh;
     margin-left: 8vh;
     font-family: 'Cinzel', serif;
     font-size: 2vh;
