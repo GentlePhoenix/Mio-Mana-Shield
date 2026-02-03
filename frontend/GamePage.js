@@ -48,7 +48,7 @@ socket.emit("findMatch", { user: currentUser });
 socket.on("matchFound", (id) => {
     matchId = id;
     console.log("Match trovato! ID:", matchId);
-    alert("Match trovato! Inizia il gioco.");
+    
 });
 
 socket.on("matchState", (state) => {
