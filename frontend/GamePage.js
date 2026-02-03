@@ -25,12 +25,15 @@ const opponentDeckCounter = document.querySelector('#opponent-deck .deck-count')
 
 const playerHealthEl = document.getElementById('player-health');
 const opponentHealthEl = document.getElementById('opponent-health');
+const phaseIndicatorValue = document.getElementById('phase-indicator-value');
+const phaseIndicatorTurn = document.getElementById('phase-indicator-turn');
 
 // =====================
 // SOCKET.IO
 // =====================
 const socket = io("http://localhost:3000");
 let matchId;
+let coinTossBannerShown = false;
 
 // Richiesta match al server
 socket.emit("findMatch", { user: currentUser });
@@ -46,6 +49,7 @@ socket.on("matchFound", (id) => {
 
 socket.on("matchState", (state) => {
     renderMatchState(state);
+    showCoinTossBannerIfNeeded(state);
 });
 
 socket.on("gameOver", ({ winner }) => {
@@ -58,10 +62,59 @@ socket.on("opponentDisconnected", () => {
     alert("Il tuo avversario si è disconnesso!");
 });
 
+socket.on("error", ({ message }) => {
+    console.error("Server error:", message);
+    if (message) alert("Errore: " + message);
+});
+
+// =====================
+// BANNER COIN TOSS (chi inizia)
+// =====================
+function showCoinTossBannerIfNeeded(state) {
+    if (coinTossBannerShown) return;
+    const turn = state.turn;
+    const youAre = state.you?.youAre;
+    if (turn == null || youAre == null) return;
+
+    const overlayEl = document.getElementById("coin-toss-overlay");
+    const bannerEl = document.getElementById("coin-toss-banner");
+    const messageEl = document.getElementById("coin-toss-banner-message");
+    const closeBtn = document.getElementById("coin-toss-banner-close");
+    if (!bannerEl || !messageEl || !closeBtn) return;
+
+    const youStart = turn === youAre;
+    messageEl.textContent = youStart
+        ? "Hai vinto il lancio: sei tu a iniziare la partita."
+        : "L'avversario ha vinto il lancio: inizia lui la partita.";
+
+    if (overlayEl) overlayEl.classList.remove("hidden");
+    bannerEl.classList.remove("hidden");
+    coinTossBannerShown = true;
+
+    closeBtn.onclick = () => {
+        bannerEl.classList.add("hidden");
+        if (overlayEl) overlayEl.classList.add("hidden");
+    };
+}
+
 // =====================
 // RENDER STATO MATCH
 // =====================
+const PHASE_LABELS = {
+    draw: "Pesca",
+    main: "main-phase",
+    combat: "Combattimento",
+    end: "Fine"
+};
+
 function renderMatchState(state) {
+    // Indicatore fase: "main-phase" quando phase è main (giocatore di turno), altrimenti fase reale
+    const phaseKey = state.phase || "main";
+    const phaseLabel = PHASE_LABELS[phaseKey] || phaseKey;
+    const isMyTurn = state.turn === state.you?.youAre;
+    if (phaseIndicatorValue) phaseIndicatorValue.textContent = phaseLabel;
+    if (phaseIndicatorTurn) phaseIndicatorTurn.textContent = isMyTurn ? "Tu sei di turno" : "Turno avversario";
+
     // Pulizia aree
     playerHand.innerHTML = '';
     playerBattlefield.innerHTML = '';
@@ -160,6 +213,13 @@ function createCardElement(card, clickable = false, hidden = false) {
         `;
         if (clickable) {
             cardEl.addEventListener('click', () => playCard(cardEl));
+            cardEl.draggable = true;
+            cardEl.addEventListener('dragstart', (e) => {
+                e.dataTransfer.setData('text/plain', card.instanceId);
+                e.dataTransfer.effectAllowed = 'move';
+                cardEl.classList.add('dragging');
+            });
+            cardEl.addEventListener('dragend', () => cardEl.classList.remove('dragging'));
         }
     }
 
@@ -167,12 +227,35 @@ function createCardElement(card, clickable = false, hidden = false) {
 }
 
 // =====================
-// GIOCA CARTA
+// GIOCA CARTA (click o drop in campo)
 // =====================
-function playCard(cardElement) {
-    const instanceId = cardElement.dataset.instanceId;
+function playCard(cardElementOrInstanceId) {
+    const instanceId = typeof cardElementOrInstanceId === 'string'
+        ? cardElementOrInstanceId
+        : cardElementOrInstanceId.dataset.instanceId;
+    if (!instanceId || !matchId) return;
     socket.emit("playCard", { matchId, instanceId, targets: [] });
 }
+
+// Zona campo giocatore: drop per giocare la carta (centrata sopra gli scudi)
+function setupBattlefieldDropZone() {
+    if (!playerBattlefield) return;
+    playerBattlefield.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        e.dataTransfer.dropEffect = 'move';
+        playerBattlefield.classList.add('drop-target');
+    });
+    playerBattlefield.addEventListener('dragleave', () => {
+        playerBattlefield.classList.remove('drop-target');
+    });
+    playerBattlefield.addEventListener('drop', (e) => {
+        e.preventDefault();
+        playerBattlefield.classList.remove('drop-target');
+        const instanceId = e.dataTransfer.getData('text/plain');
+        if (instanceId) playCard(instanceId);
+    });
+}
+setupBattlefieldDropZone();
 
 // =====================
 // ATTACCO

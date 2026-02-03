@@ -7,6 +7,7 @@ export function getPlayerView(match, playerKey) {
     matchId: match.id,
     you: {
       ...you,
+      youAre: playerKey,
       deckCount: you.deck.length
     },
     enemy: {

@@ -49,6 +49,7 @@ export function initMatch(match, deckTemplate) {
   }
 
   match.turn = Math.random() < 0.5 ? "p1" : "p2";
+  match.phase = "main"; /* fase in cui si possono giocare carte (validation richiede phase === "main") */
 }
 
 export function createMatch(p1, p2) {

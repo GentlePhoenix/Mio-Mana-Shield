@@ -363,11 +363,23 @@ footer {
     transition: transform 0.15s ease-out;
 }
 
-/* Carte giocate: stesse proporzioni della mano ma ingrandite x2; hover x2 */
+/* Zona campo giocatore: centrata sopra gli scudi, zona di drop per le carte */
 #player-battlefield-area {
-    align-items: flex-end;
+    align-items: center;
+    justify-content: center;
     padding-bottom: 2px;
     overflow: visible;
+    min-height: 24vh;
+}
+
+#player-battlefield-area.drop-target {
+    outline: 2px dashed rgba(255, 215, 0, 0.7);
+    background: rgba(255, 215, 0, 0.08);
+    border-radius: 8px;
+}
+
+.card-in-hand.dragging {
+    opacity: 0.6;
 }
 
 #player-battlefield-area .card {
@@ -574,9 +586,137 @@ footer {
     height: 100%;
 }
 
+/* Indicatore fase (centro-sinistra del body, aggiornato in tempo reale) */
+.phase-indicator {
+    position: fixed;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 90;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 12px 20px;
+    background: rgba(0, 7, 36, 0.85);
+    border: 2px solid rgba(255, 215, 0, 0.6);
+    border-radius: 10px;
+    font-family: 'Cinzel', serif;
+    color: gold;
+    pointer-events: none;
+}
+
+.phase-indicator-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    opacity: 0.9;
+}
+
+.phase-indicator-value {
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    font-weight: 700;
+}
+
+.phase-indicator-turn {
+    font-size: 0.8rem;
+    font-weight: 500;
+    opacity: 0.85;
+}
+
 /* GAME PAGE ACTIONS (Settings + Exit match) - centro-sinistra della pagina, uno sopra l'altro */
 .hidden {
     display: none;
+}
+
+/* Overlay dietro il banner coin toss (rende il banner ben visibile) */
+.coin-toss-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: rgba(0, 0, 0, 0.75);
+    pointer-events: auto;
+}
+
+.coin-toss-overlay.hidden {
+    display: none;
+}
+
+/* Banner "chi inizia" dopo coin toss (setup partita) */
+.coin-toss-banner {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10001;
+    padding: 28px 56px 24px;
+    background: rgba(0, 7, 36, 0.98);
+    border: 3px solid gold;
+    border-radius: 16px;
+    box-shadow: 0 0 40px rgba(255, 215, 0, 0.5);
+    font-family: 'Cinzel', serif;
+    color: gold;
+    text-align: center;
+    pointer-events: auto;
+    animation: coinTossBannerIn 0.4s ease-out;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    max-width: 90vw;
+}
+
+.coin-toss-banner-title {
+    margin: 0;
+    font-size: clamp(1.1rem, 3vw, 1.5rem);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    border-bottom: 1px solid rgba(255, 215, 0, 0.5);
+    padding-bottom: 8px;
+    width: 100%;
+}
+
+.coin-toss-banner-message {
+    margin: 0;
+    font-size: clamp(1rem, 2.8vw, 1.35rem);
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.coin-toss-banner-btn {
+    margin-top: 8px;
+    padding: 10px 28px;
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: gold;
+    background: rgba(80, 0, 0, 0.9);
+    border: 2px solid gold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: filter 0.2s, transform 0.1s;
+}
+
+.coin-toss-banner-btn:hover {
+    filter: brightness(1.2);
+    transform: scale(1.05);
+}
+
+.coin-toss-banner.hidden {
+    display: none;
+}
+
+@keyframes coinTossBannerIn {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
 }
 
 /* Centro-sinistra dell'intera pagina: fissato a sinistra, centrato in altezza (50vh) */
