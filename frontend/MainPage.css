@@ -322,6 +322,11 @@ header {
 }
 
 /* COINS BUTTON */
+#coins-div {
+    height: auto;
+    width: 17vw;
+}
+
 #coin {
     height: 10vh;
     border-radius: 100%;
