@@ -120,11 +120,16 @@ function renderMatchState(state) {
     if (opponentDeckCounter) opponentDeckCounter.textContent = state.enemy.deckCount;
     if (opponentHealthEl) opponentHealthEl.textContent = state.enemy.life;
 
-    // Se vuoi, mostra solo il numero di carte in mano avversario
+    // Carte in mano avversario: coperte con dorso Mana Shield
     opponentHand.innerHTML = '';
     for (let i = 0; i < state.enemy.hand.length; i++) {
         const cardEl = document.createElement('div');
-        cardEl.className = 'card card-in-hand card-back';
+        cardEl.className = 'card card-in-hand';
+        const img = document.createElement('img');
+        img.src = CARD_BACK_URL;
+        img.alt = 'Carta avversario coperta';
+        img.className = 'card-back';
+        cardEl.appendChild(img);
         opponentHand.appendChild(cardEl);
     }
 }

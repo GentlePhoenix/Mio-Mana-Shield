@@ -31,6 +31,7 @@ footer {
     min-height: 15vh;
     display: flex;
     justify-content: space-between;
+    position: relative;
     align-items: center;
     padding: 0 20px;
     background: rgba(0, 7, 36, 0.7);
@@ -122,7 +123,12 @@ footer {
     justify-content: flex-end;
 }
 
-/* Zona mano: centrata rispetto agli scudi (centro schermo), gap 20px */
+/* Mazzo avversario in alto a destra nell'header (la mano è position: absolute, fuori dal flusso) */
+#opponent-game-container {
+    justify-content: flex-end;
+}
+
+/* Zona mano: centrata rispetto agli scudi (centro schermo), gap 50px */
 #player-hand {
     position: absolute;
     left: 50%;
@@ -136,6 +142,35 @@ footer {
     min-height: 11vh;
     min-width: 120px;
     overflow: visible;
+}
+
+/* Mano avversario: stessa centratura rispetto agli scudi e stesso gap della mano del giocatore */
+#opponent-hand {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 50px;
+    flex-wrap: nowrap;
+    height: 11vh;
+    min-height: 11vh;
+    min-width: 120px;
+    overflow: visible;
+}
+
+/* Carte avversario: non cliccabili, nessun effetto hover di ingrandimento */
+#opponent-hand .card,
+#opponent-hand .card * {
+    pointer-events: none;
+    cursor: default;
+}
+
+#opponent-hand .card:hover,
+#opponent-hand .card-in-hand:hover {
+    transform: none;
+    z-index: 1;
 }
 
 .card-hand {
