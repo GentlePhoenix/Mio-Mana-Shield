@@ -14,6 +14,11 @@
 </head>
 
 <body>
+    <!-- Pulsanti centro-sinistra pagina (fuori dall'header per centramento verticale) -->
+    <div id="game-header-actions" class="game-header-actions">
+        <img src="assets/mana-shield-settings-logo.png" id="settings-btn" alt="Settings">
+        <button type="button" id="exit-match-btn" class="exit-match-btn">Exit match</button>
+    </div>
     <header>
         <div id="opponent-profile" class="profile-container">
             <img src="assets/frame-images/mana-shield-frame-001.png" id="opponent-avatar-slot" class="frame"
@@ -73,6 +78,34 @@
             </div>
         </div>
     </footer>
+    <div id="settings-overlay" class="settings-overlay hidden"></div>
+    <div id="settings-banner" class="settings-banner hidden">
+        <div class="settings-content">
+            <p id="settings-text">Game Settings<br></p>
+            <div class="volume-controls">
+                <div class="volume-control-item">
+                    <label for="music-volume" class="volume-label">Music Volume</label>
+                    <div class="volume-slider-container">
+                        <input type="range" id="music-volume" min="0" max="100" value="35" class="volume-slider">
+                        <span id="music-volume-value" class="volume-value">35%</span>
+                    </div>
+                </div>
+                <div class="volume-control-item">
+                    <label for="sfx-volume" class="volume-label">Sound Effects</label>
+                    <div class="volume-slider-container">
+                        <input type="range" id="sfx-volume" min="0" max="100" value="50" class="volume-slider">
+                        <span id="sfx-volume-value" class="volume-value">50%</span>
+                    </div>
+                </div>
+            </div>
+            <div class="settings-buttons">
+                <button id="settings-action-btn" type="button" class="settings-btn-primary">SAVE</button>
+                <button id="reset-settings-btn" type="button" class="settings-btn-secondary">RESET</button>
+            </div>
+            <button id="logout-btn" type="button" class="settings-btn-logout">LOGOUT</button>
+            <button id="close-settings-btn" type="button" class="settings-btn-close">CLOSE</button>
+        </div>
+    </div>
     <audio id="bg-music" src="assets/audio/mana-shield-battleground-soundtrack.mpeg" loop></audio>
     <script src="GamePage.js"></script>
 </body>
