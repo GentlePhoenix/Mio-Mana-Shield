@@ -209,7 +209,8 @@ function generateSessionId() {
 // (rimane comunque UNA sola sessione attiva per account).
 app.post("/api/login", async (req, res) => {
     try {
-        const { username, password } = req.body;
+        const username = req.body.username != null ? String(req.body.username).trim() : "";
+        const password = req.body.password != null ? String(req.body.password) : "";
         if (!username || !password) {
             return res.status(400).json({ success: false, error: "Username e password richiesti" });
         }
@@ -221,12 +222,29 @@ app.post("/api/login", async (req, res) => {
         if (!user || !user.password) {
             return res.status(401).json({ success: false, error: "Credenziali non valide" });
         }
-        // Confronto sicuro: l'hash nel db non viene mai decifrato
-        const passwordMatch = bcrypt.compareSync(password, user.password);
+        const userKey = String(user.username).toLowerCase();
+        const storedPassword = user.password;
+        const isHash = typeof storedPassword === "string" && /^\$2[ab]\$\d{2}\$/.test(storedPassword);
+        let passwordMatch = false;
+        if (isHash) {
+            passwordMatch = bcrypt.compareSync(password, storedPassword);
+        } else {
+            // Compatibilità: password ancora in chiaro nel db (migrazione)
+            passwordMatch = password === storedPassword;
+            if (passwordMatch) {
+                // Salva l'hash nel db così la prossima volta useremo solo bcrypt
+                const hashed = bcrypt.hashSync(password, 10);
+                const idx = db.users.findIndex((u) => String(u.username).toLowerCase() === userKey);
+                if (idx !== -1) {
+                    db.users[idx].password = hashed;
+                    fs.writeFileSync(dbPath, JSON.stringify(db, null, 2));
+                }
+            }
+        }
         if (!passwordMatch) {
             return res.status(401).json({ success: false, error: "Credenziali non valide" });
         }
-        const key = String(user.username).toLowerCase();
+        const key = userKey;
         // Ultimo login vince: sovrascriviamo l'eventuale sessione precedente
         const sessionId = generateSessionId();
         activeSessions[key] = sessionId;

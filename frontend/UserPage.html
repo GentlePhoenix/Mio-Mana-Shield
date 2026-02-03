@@ -17,7 +17,10 @@
 <body>
     <header>
         <div id="player-profile">
-            <img src="assets/frame-images/mana-shield-frame-001.png" id="player-avatar-slot" class="frame">
+            <div id="player-avatar-slot" class="avatar-slot-container">
+                <img src="assets/avatar-images/mana-shield-avatar-001.jpg" id="player-avatar-img" class="avatar-slot-avatar" alt="">
+                <img src="assets/frame-images/mana-shield-frame-001.png" id="player-avatar-frame" class="avatar-slot-frame" alt="">
+            </div>
             <div id="player-info">
                 <h1 id="player-username">Username</h1>
                 <h3 id="player-league">League: Wood</h3>
@@ -298,6 +301,7 @@
         <img src="assets/mana-shield-user-back-to-menu-btn.png" id="user-back-to-menu-btn">
     </footer>
     <audio id="bg-music" src="assets/audio/mana-shield-soundtrack.mpeg" loop></audio>
+    <script src="avatar-slot.js"></script>
     <script src="UserPage.js"></script>
 </body>
 

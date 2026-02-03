@@ -55,9 +55,32 @@ footer {
     /* Non collassa ma non occupa troppo spazio */
 }
 
-#player-avatar-slot {
+/* Slot avatar: contenitore con avatar sotto e cornice sopra (stesse dimensioni) */
+.avatar-slot-container {
+    position: relative;
     height: 9vh;
-    width: auto;
+    width: 9vh;
+    min-width: 9vh;
+    min-height: 9vh;
+    overflow: hidden;
+}
+
+.avatar-slot-avatar {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.avatar-slot-frame {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+    z-index: 1;
 }
 
 #opponent-avatar-slot {

@@ -23,8 +23,10 @@
     </div>
     <header>
         <div id="player-profile">
-            <img src="assets/frame-images/mana-shield-frame-001.png" id="player-avatar-slot" class="frame"
-                class="box-scroll-content selectable-avatar-image">
+            <div id="player-avatar-slot" class="avatar-slot-container box-scroll-content selectable-avatar-image">
+                <img src="assets/avatar-images/mana-shield-avatar-001.jpg" id="player-avatar-img" class="avatar-slot-avatar" alt="">
+                <img src="assets/frame-images/mana-shield-frame-001.png" id="player-avatar-frame" class="avatar-slot-frame" alt="">
+            </div>
             <div id="player-info">
                 <h1 id="player-username">Username</h1>
                 <h3 id="player-league">League: Wood</h3>
@@ -35,7 +37,10 @@
         <div id="shop-logo-container">
             <img src="assets/mana-shield-shop-logo.png" id="shop-logo">
         </div>
-        <label id="coin-num"><img id="coin" src="assets/mana-shield-coin.png"><span id="coin-value">000,000,000</span></label>
+        <div id="coins-div">
+            <label id="coin-num"><img id="coin" src="assets/mana-shield-coin.png"><span
+                    id="coin-value">000,000,000</span></label>
+        </div>
         <img src="assets/mana-shield-settings-logo.png" id="settings-btn" href="#settings">
     </header>
     <div id="shop-nav-bar-container">
@@ -142,6 +147,7 @@
         <img src="assets/mana-shield-shop-back-to-menu-button.png" id="shop-back-to-menu-btn">
     </footer>
     <audio id="bg-music" src="assets/audio/mana-shield-soundtrack.mpeg" loop></audio>
+    <script src="avatar-slot.js"></script>
     <script src="ShopPage.js"></script>
 </body>
 

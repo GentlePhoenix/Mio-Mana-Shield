@@ -4,17 +4,17 @@
       "id": 1,
       "username": "Player1",
       "password": "$2b$10$CiST06rkWfxicnOKRORMyeIuK/A8/vfur33rWgrz13C2TOiayVHRC",
-      "league": "Wood",
-      "rank": 12450,
-      "goldCoins": 15000
+      "league": "Platinum",
+      "rank": 1205,
+      "goldCoins": 999999999
     },
     {
       "id": 2,
       "username": "Player2",
       "password": "$2b$10$iFhyLLL369v/OS0xJJ0C0OtTnbVWjrDppMjUr7FoprC8pDnxfE5fq",
-      "league": "Silver",
-      "rank": 3200,
-      "goldCoins": 85000
+      "league": "Bronze",
+      "rank": 70299,
+      "goldCoins": 999999
     }
   ],
   "decks": [
