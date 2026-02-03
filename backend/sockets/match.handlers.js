@@ -149,16 +149,3 @@ export default function registerMatchHandlers(io, socket) {
     }
   });
 }
-import { attack } from "../game/actions/attack.js";
-
-socket.on("attack", ({ matchId, attackers }) => {
-  try {
-    const { match, playerKey } = getContext(matchId);
-
-    attack(match, playerKey, attackers);  // chiama il file che abbiamo appena fatto
-
-    broadcastState(match);  // aggiorna entrambi i client
-  } catch (err) {
-    socket.emit("error", { message: String(err) });
-  }
-});

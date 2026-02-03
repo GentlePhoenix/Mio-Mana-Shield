@@ -2,22 +2,12 @@
 // CONFIGURAZIONE
 // =====================
 const DECK_SIZE = 50;
-let playerDeckCards = [];
-let isShuffling = false;
 const CARD_BACK_URL = 'assets/mana-shield-card-back.png';
-const factionId = localStorage.getItem("factionId");
 
-// Dati utente loggato (sessionStorage) - coerenza con login
+// Dati utente loggato (sessionStorage)
 const currentUser = JSON.parse(sessionStorage.getItem('manaShieldUser') || 'null');
 if (!currentUser) {
     window.location.href = "index.html";
-} else {
-    const elUsername = document.getElementById('player-username');
-    const elLeague = document.getElementById('player-league');
-    const elRanking = document.getElementById('player-ranking');
-    if (elUsername) elUsername.textContent = currentUser.username;
-    if (elLeague) elLeague.textContent = 'League: ' + (currentUser.league || 'Wood');
-    if (elRanking) elRanking.textContent = 'Rank: #' + (Number(currentUser.rank != null ? currentUser.rank : 0).toLocaleString('en-US'));
 }
 
 // =====================
@@ -26,187 +16,186 @@ if (!currentUser) {
 const playerHand = document.getElementById('player-hand');
 const playerBattlefield = document.getElementById('player-battlefield-area');
 const playerShieldsArea = document.getElementById('player-shields-area');
-const playerDeck = document.getElementById('player-deck');
+const playerDeckCounter = document.querySelector('#player-deck .deck-count');
+
+const opponentBattlefield = document.getElementById('opponent-battlefield-area');
+const opponentHand = document.getElementById('opponent-hand');
+const opponentShieldsArea = document.getElementById('opponent-shields-area');
+const opponentDeckCounter = document.querySelector('#opponent-deck .deck-count');
+
+const playerHealthEl = document.getElementById('player-health');
+const opponentHealthEl = document.getElementById('opponent-health');
 
 // =====================
-// SHUFFLE LOGICO (Fisher-Yates, ripetuto per mescolata migliore)
+// SOCKET.IO
 // =====================
-function shuffleDeck(deck) {
-    for (let pass = 0; pass < 3; pass++) {
-        for (let i = deck.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [deck[i], deck[j]] = [deck[j], deck[i]];
-        }
-    }
-}
+const socket = io("http://localhost:3000");
+let matchId;
+
+// Richiesta match al server
+socket.emit("findMatch", { user: currentUser });
 
 // =====================
-// SHUFFLE VISIVO
+// SOCKET LISTENERS
 // =====================
-function animateShuffleDeck() {
-    return new Promise((resolve) => {
-        const deckImg = playerDeck.querySelector("img");
-        isShuffling = true;
-        let times = 6;
-        const interval = setInterval(() => {
-            deckImg.classList.add("shuffling");
-            setTimeout(() => deckImg.classList.remove("shuffling"), 300);
-            times--;
-            if (times === 0) {
-                clearInterval(interval);
-                isShuffling = false;
-                resolve();
-            }
-        }, 350);
+socket.on("matchFound", (id) => {
+    matchId = id;
+    console.log("Match trovato! ID:", matchId);
+    alert("Match trovato! Inizia il gioco.");
+});
+
+socket.on("matchState", (state) => {
+    renderMatchState(state);
+});
+
+socket.on("gameOver", ({ winner }) => {
+    alert(winner === currentUser.userId ? "Hai vinto!" : "Hai perso!");
+    window.location.href = "MainPage.html";
+});
+
+socket.on("opponentDisconnected", () => {
+    alert("Il tuo avversario si è disconnesso!");
+});
+
+// =====================
+// RENDER STATO MATCH
+// =====================
+function renderMatchState(state) {
+    // Pulizia aree
+    playerHand.innerHTML = '';
+    playerBattlefield.innerHTML = '';
+    playerShieldsArea.innerHTML = '';
+    opponentHand.innerHTML = '';
+    opponentBattlefield.innerHTML = '';
+    opponentShieldsArea.innerHTML = '';
+
+    // =======================
+    // PLAYER
+    // =======================
+    state.you.hand.forEach(card => {
+        const cardEl = createCardElement(card, true);
+        playerHand.appendChild(cardEl);
     });
-}
 
-// =====================
-// PESCA 5 SCUDI (coperte)
-// =====================
-function drawShields() {
-    const count = Math.min(5, playerDeckCards.length);
-    for (let i = 0; i < count; i++) {
-        const card = playerDeckCards.pop();
+    state.you.field.forEach(card => {
+        const cardEl = createCardElement(card, false);
+        playerBattlefield.appendChild(cardEl);
+    });
+
+    state.you.shields.forEach(card => {
         const shieldEl = document.createElement('div');
         shieldEl.className = 'shield-card';
-        shieldEl.dataset.cardId = card.id || i;
+        shieldEl.dataset.cardId = card.instanceId;
         const img = document.createElement('img');
         img.src = CARD_BACK_URL;
         img.alt = 'Scudo coperto';
         img.className = 'card-back';
         shieldEl.appendChild(img);
         playerShieldsArea.appendChild(shieldEl);
+    });
+
+    playerDeckCounter.textContent = state.you.deckCount;
+    playerHealthEl.textContent = state.you.life;
+
+    // =======================
+    // OPPONENT
+    // =======================
+    state.enemy.field.forEach(card => {
+        const cardEl = createCardElement(card, false, true);
+        opponentBattlefield.appendChild(cardEl);
+    });
+
+    state.enemy.shields.forEach(card => {
+        const shieldEl = document.createElement('div');
+        shieldEl.className = 'shield-card';
+        const img = document.createElement('img');
+        img.src = CARD_BACK_URL;
+        img.alt = 'Scudo avversario';
+        img.className = 'card-back';
+        shieldEl.appendChild(img);
+        opponentShieldsArea.appendChild(shieldEl);
+    });
+
+    opponentDeckCounter.textContent = state.enemy.deckCount;
+    opponentHealthEl.textContent = state.enemy.life;
+
+    // Se vuoi, mostra solo il numero di carte in mano avversario
+    opponentHand.innerHTML = '';
+    for (let i = 0; i < state.enemy.hand.length; i++) {
+        const cardEl = document.createElement('div');
+        cardEl.className = 'card card-in-hand card-back';
+        opponentHand.appendChild(cardEl);
     }
-    updateDeckCounter();
 }
 
 // =====================
-// AVVIO PARTITA
+// CREA ELEMENTO CARTA
 // =====================
-async function startGame() {
-    try {
-        await loadPlayerDeck();  // espande quantità e verifica che siano esattamente DECK_SIZE (50)
-        shuffleDeck(playerDeckCards);
-        await animateShuffleDeck();
-        drawShields();           // 5 carte coperte negli scudi
-        drawStartingHand();     // 7 carte scoperte in mano
-        updateDeckCounter();
-    } catch (err) {
-        console.error(err);
-        alert(err.message || "Errore nel caricamento del mazzo.");
-    }
-}
-
-// =====================
-// PESCA CARTA (scoperta, in mano)
-// =====================
-function drawCard() {
-    if (isShuffling) return;
-    if (playerDeckCards.length === 0) return;
-    const card = playerDeckCards.pop();
-    updateDeckCounter();
-
+function createCardElement(card, clickable = false, hidden = false) {
     const cardEl = document.createElement('div');
-    cardEl.className = 'card card-in-hand';
-    cardEl.style.backgroundImage = card.background ? `url(${card.background})` : '';
-    cardEl.innerHTML = `
-        <div class='cardContent'>
-            <h3 class='cardTitle'>${card.name || ''}</h3>
-            <img class="cardImage" src="${card.image || ''}" alt="${card.name || ''}" />
-            <p class='cardDescription'>${card.effect || ''}</p>
-            <div class='cardAttributes'>
-                <p>${card.power || ''}</p>
-                <p>${card.life || ''}</p>
+    cardEl.className = 'card' + (clickable ? ' clickable card-in-hand' : '');
+    cardEl.dataset.instanceId = card.instanceId;
+
+    if (hidden) {
+        // carte avversario coperte
+        cardEl.innerHTML = `<img src="${CARD_BACK_URL}" alt="Carta avversario" class="card-back">`;
+    } else {
+        cardEl.style.backgroundImage = card.background ? `url(${card.background})` : '';
+        cardEl.innerHTML = `
+            <div class='cardContent'>
+                <h3 class='cardTitle'>${card.name}</h3>
+                <img class="cardImage" src="${card.image || ''}" alt="${card.name}" />
+                <p class='cardDescription'>${card.effect || ''}</p>
+                <div class='cardAttributes'>
+                    <p>${card.power || ''}</p>
+                    <p>${card.life || ''}</p>
+                </div>
             </div>
-        </div>
-    `;
-    cardEl.classList.add('clickable');
-    const playHandler = () => playCard(cardEl);
-    cardEl.addEventListener('click', playHandler);
-    cardEl._playHandler = playHandler;
-    playerHand.appendChild(cardEl);
-}
-
-// =====================
-// CONTATORE MAZZO
-// =====================
-function updateDeckCounter() {
-    const counter = playerDeck.querySelector(".deck-count");
-    counter.textContent = playerDeckCards.length;
-}
-
-// =====================
-// MANO INIZIALE
-// =====================
-function drawStartingHand() {
-    for (let i = 0; i < 7; i++) {
-        drawCard();
-    }
-}
-
-// =====================
-// CARICAMENTO MAZZO BACKEND
-// =====================
-/**
- * Espande le voci del mazzo (card + quantity) in un array di singole carte.
- * Ogni carta ripetuta tante volte quanto indicato in quantity.
- */
-function expandDeckByQuantity(deckCards) {
-    const expanded = [];
-    for (const entry of deckCards) {
-        const qty = Math.max(0, parseInt(entry.quantity, 10) || 0);
-        const cardCopy = { ...entry };
-        delete cardCopy.quantity;
-        for (let i = 0; i < qty; i++) {
-            expanded.push({ ...cardCopy });
+        `;
+        if (clickable) {
+            cardEl.addEventListener('click', () => playCard(cardEl));
         }
     }
-    return expanded;
-}
 
-async function loadPlayerDeck() {
-    const res = await fetch(`http://localhost:3000/decks/${factionId}`);
-    if (!res.ok) throw new Error("Mazzo non caricabile");
-    const deckCards = await res.json();
-    const list = Array.isArray(deckCards) ? deckCards : [];
-
-    // Espande le quantità: ogni carta ripetuta N volte → array di carte singole
-    playerDeckCards = expandDeckByQuantity(list);
-
-    const total = playerDeckCards.length;
-    if (total !== DECK_SIZE) {
-        console.error(`Il mazzo ha ${total} carte, richieste ${DECK_SIZE}. Controlla le quantità nel deck.`);
-        throw new Error(`Il mazzo deve avere esattamente ${DECK_SIZE} carte (attualmente: ${total}). Modifica il mazzo nel Deck Creator.`);
-    }
+    return cardEl;
 }
 
 // =====================
-// GIOCA CARTA (dalla mano al campo di combattimento, davanti agli scudi)
+// GIOCA CARTA
 // =====================
 function playCard(cardElement) {
-    if (!cardElement.classList.contains('clickable')) return;
-    cardElement.classList.remove('clickable', 'card-in-hand');
-    if (cardElement._playHandler) cardElement.removeEventListener('click', cardElement._playHandler);
-    playerBattlefield.appendChild(cardElement);
-    cardElement.style.transform = 'scale(1.1)';
-    setTimeout(() => { cardElement.style.transform = 'scale(1)'; }, 200);
+    const instanceId = cardElement.dataset.instanceId;
+    socket.emit("playCard", { matchId, instanceId, targets: [] });
 }
 
 // =====================
-// EVENTI
+// ATTACCO
 // =====================
-playerDeck.addEventListener('click', drawCard);
+function attackWithSelected(attackersInstanceIds) {
+    socket.emit("attack", { matchId, attackers: attackersInstanceIds });
+}
 
 // =====================
-// START
+// EXIT MATCH
 // =====================
-startGame();
+document.getElementById('exit-match-btn').addEventListener('click', () => {
+    if (confirm('Sei sicuro di voler uscire dalla partita?')) {
+        window.location.href = 'MainPage.html';
+    }
+});
 
+// =====================
+// START MUSICA
+// =====================
 const music = document.getElementById("bg-music");
 const savedMusicVolume = localStorage.getItem('musicVolume');
 music.volume = savedMusicVolume !== null ? savedMusicVolume / 100 : 0.35;
 music.play();
+
+// =====================
+// SETTINGS / VOLUME
+// =====================
+// Qui puoi riusare il codice già presente in GamePage.js originaleconst music = document.getElementById("bg-music");
 
 // =====================
 // EXIT MATCH
@@ -233,13 +222,11 @@ function openSettingsBanner() {
         const v = Math.round(music.volume * 100);
         musicVolumeSlider.value = v;
         musicVolumeValue.textContent = v + '%';
-        musicVolumeSlider.style.setProperty('--volume-percent', v + '%');
     }
     if (sfxVolumeSlider && sfxVolumeValue) {
         const sv = localStorage.getItem('sfxVolume') || 50;
         sfxVolumeSlider.value = sv;
         sfxVolumeValue.textContent = sv + '%';
-        sfxVolumeSlider.style.setProperty('--volume-percent', sv + '%');
     }
 }
 
@@ -255,6 +242,12 @@ document.getElementById('close-settings-btn').addEventListener('click', closeSet
 document.getElementById('settings-overlay').addEventListener('click', (e) => {
     if (e.target.id === 'settings-overlay') closeSettingsBanner();
 });
+function attackWithSelected(cardsInstanceIds) {
+    socket.emit("attack", {
+        matchId,
+        attackers: cardsInstanceIds
+    });
+}
 
 const musicVolumeSlider = document.getElementById('music-volume');
 const musicVolumeValue = document.getElementById('music-volume-value');
@@ -266,16 +259,9 @@ if (musicVolumeSlider) {
         const v = parseInt(e.target.value, 10);
         music.volume = v / 100;
         if (musicVolumeValue) musicVolumeValue.textContent = v + '%';
-        musicVolumeSlider.style.setProperty('--volume-percent', v + '%');
     });
 }
-if (sfxVolumeSlider && sfxVolumeValue) {
-    sfxVolumeSlider.addEventListener('input', (e) => {
-        const v = e.target.value;
-        sfxVolumeValue.textContent = v + '%';
-        sfxVolumeSlider.style.setProperty('--volume-percent', v + '%');
-    });
-}
+
 
 document.getElementById('settings-action-btn').addEventListener('click', () => {
     if (musicVolumeSlider) localStorage.setItem('musicVolume', musicVolumeSlider.value);
@@ -285,16 +271,9 @@ document.getElementById('settings-action-btn').addEventListener('click', () => {
 
 document.getElementById('reset-settings-btn').addEventListener('click', () => {
     if (confirm('Ripristinare le impostazioni predefinite?')) {
-        if (musicVolumeSlider) {
-            musicVolumeSlider.value = 35;
-            music.volume = 0.35;
-            musicVolumeSlider.style.setProperty('--volume-percent', '35%');
-        }
+        if (musicVolumeSlider) { musicVolumeSlider.value = 35; music.volume = 0.35; }
         if (musicVolumeValue) musicVolumeValue.textContent = '35%';
-        if (sfxVolumeSlider) {
-            sfxVolumeSlider.value = 50;
-            sfxVolumeSlider.style.setProperty('--volume-percent', '50%');
-        }
+        if (sfxVolumeSlider) sfxVolumeSlider.value = 50;
         if (sfxVolumeValue) sfxVolumeValue.textContent = '50%';
         localStorage.removeItem('musicVolume');
         localStorage.removeItem('sfxVolume');
@@ -317,3 +296,58 @@ document.getElementById('logout-btn').addEventListener('click', async () => {
     sessionStorage.removeItem('manaShieldSessionId');
     window.location.href = 'index.html';
 });
+// =====================
+// ANIMATE SHUFFLE VISIVO
+// =====================
+function animateShuffleDeck() {
+    return new Promise((resolve) => {
+        const deckImg = playerDeckCounter.parentElement.querySelector("img");
+        if (!deckImg) return resolve();
+
+        let times = 6;
+        deckImg.classList.add("shuffling");
+        const interval = setInterval(() => {
+            deckImg.classList.toggle("shuffling");
+            times--;
+            if (times <= 0) {
+                clearInterval(interval);
+                deckImg.classList.remove("shuffling");
+                resolve();
+            }
+        }, 300);
+    });
+}
+
+// =====================
+// CHIEDI AL SERVER DI INIZIARE IL MATCH
+// =====================
+async function startMatch() {
+    if (!matchId) return;
+
+    // Shuffle visivo prima di ricevere la mano
+    await animateShuffleDeck();
+
+    // Il server invia mano iniziale e scudi
+    socket.emit("startMatch", { matchId, userId: currentUser.userId });
+}
+
+// =====================
+// RENDER CARTE SCUDI
+// =====================
+function renderShields(shields, isPlayer = true) {
+    const area = isPlayer ? playerShieldsArea : opponentShieldsArea;
+    area.innerHTML = '';
+    shields.forEach((card, index) => {
+        const shieldEl = document.createElement('div');
+        shieldEl.className = 'shield-card';
+        shieldEl.dataset.cardId = card.instanceId || index;
+
+        const img = document.createElement('img');
+        img.src = CARD_BACK_URL;
+        img.alt = 'Scudo coperto';
+        img.className = 'card-back';
+        shieldEl.appendChild(img);
+
+        area.appendChild(shieldEl);
+    });
+}
