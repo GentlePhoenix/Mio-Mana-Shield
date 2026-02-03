@@ -3,6 +3,7 @@ import fs from "fs";
 import cors from "cors";
 import multer from "multer";
 import path from "path";
+import bcrypt from "bcryptjs";
 import initSockets from "./sockets/index.js";
 
 const app = express();
@@ -203,10 +204,10 @@ function generateSessionId() {
     return 's_' + Date.now() + '_' + Math.random().toString(36).slice(2, 12);
 }
 
-// Login: verifica username/password.
+// Login: verifica username/password (le password nel db sono salvate come hash bcrypt).
 // Se lo stesso account si logga di nuovo, la nuova sessione sostituisce la precedente
 // (rimane comunque UNA sola sessione attiva per account).
-app.post("/api/login", (req, res) => {
+app.post("/api/login", async (req, res) => {
     try {
         const { username, password } = req.body;
         if (!username || !password) {
@@ -215,9 +216,14 @@ app.post("/api/login", (req, res) => {
         const db = JSON.parse(fs.readFileSync(dbPath, "utf-8"));
         const users = db.users || [];
         const user = users.find(
-            (u) => String(u.username).toLowerCase() === String(username).toLowerCase() && u.password === password
+            (u) => String(u.username).toLowerCase() === String(username).toLowerCase()
         );
-        if (!user) {
+        if (!user || !user.password) {
+            return res.status(401).json({ success: false, error: "Credenziali non valide" });
+        }
+        // Confronto sicuro: l'hash nel db non viene mai decifrato
+        const passwordMatch = bcrypt.compareSync(password, user.password);
+        if (!passwordMatch) {
             return res.status(401).json({ success: false, error: "Credenziali non valide" });
         }
         const key = String(user.username).toLowerCase();
