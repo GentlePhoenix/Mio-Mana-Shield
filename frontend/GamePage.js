@@ -84,8 +84,8 @@ function showCoinTossBannerIfNeeded(state) {
 
     const youStart = turn === youAre;
     messageEl.textContent = youStart
-        ? "Hai vinto il lancio: sei tu a iniziare la partita."
-        : "L'avversario ha vinto il lancio: inizia lui la partita.";
+        ? "You won the coin toss: you start the game."
+        : "The opponent won the coin toss: they start the game.";
 
     if (overlayEl) overlayEl.classList.remove("hidden");
     bannerEl.classList.remove("hidden");
@@ -101,10 +101,10 @@ function showCoinTossBannerIfNeeded(state) {
 // RENDER STATO MATCH
 // =====================
 const PHASE_LABELS = {
-    draw: "Pesca",
+    draw: "Draw",
     main: "main-phase",
-    combat: "Combattimento",
-    end: "Fine"
+    combat: "Combat",
+    end: "End"
 };
 
 function renderMatchState(state) {
@@ -113,7 +113,7 @@ function renderMatchState(state) {
     const phaseLabel = PHASE_LABELS[phaseKey] || phaseKey;
     const isMyTurn = state.turn === state.you?.youAre;
     if (phaseIndicatorValue) phaseIndicatorValue.textContent = phaseLabel;
-    if (phaseIndicatorTurn) phaseIndicatorTurn.textContent = isMyTurn ? "Tu sei di turno" : "Turno avversario";
+    if (phaseIndicatorTurn) phaseIndicatorTurn.textContent = isMyTurn ? "Your turn" : "Opponent's turn";
 
     // Pulizia aree
     playerHand.innerHTML = '';

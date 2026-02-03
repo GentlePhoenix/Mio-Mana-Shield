@@ -382,7 +382,9 @@ footer {
     opacity: 0.6;
 }
 
-#player-battlefield-area .card {
+/* Carte in campo: 20% più piccole, hover = doppio (2x la dimensione ridotta) */
+#player-battlefield-area .card,
+#opponent-battlefield-area .card {
     height: 22vh;
     max-height: 85%;
     aspect-ratio: 2 / 3;
@@ -393,18 +395,20 @@ footer {
     font-size: 1.8vh;
     display: flex;
     flex-direction: column;
-    overflow: hidden;
+    overflow: visible;
     position: relative;
     z-index: 1;
     transform-origin: center bottom;
     transition: transform 0.25s ease-out;
     cursor: pointer;
+    transform: scale(0.8) translateY(-20%);
+    overflow: hidden;
 }
 
-/* Hover x2 sulle carte già in campo */
-#player-battlefield-area .card:hover {
+#player-battlefield-area .card:hover,
+#opponent-battlefield-area .card:hover {
     z-index: 100;
-    transform: scale(2);
+    transform: scale(1.6) translateY(-25%);
 }
 
 /* Contenuto carte in campo: stesse proporzioni della mano (em e %) */
