@@ -341,8 +341,11 @@ function setupCombatPhase(state) {
     myFieldCards.forEach(cardEl => {
         const instanceId = cardEl.dataset.instanceId;
         const card = state.you?.field?.find(c => c.instanceId === instanceId);
-        // Summoning sickness: tappata = evocata questo turno; può attaccare solo se ha Agility
-        const canAttack = card && (!card.tapped || hasAgility(card));
+        // Può attaccare solo se NON è tappata e non ha summoning sickness (a meno che non abbia Agility)
+        const canAttack =
+            card &&
+            !card.tapped &&
+            (!card.summoningSickness || hasAgility(card));
         if (!canAttack) return;
         cardEl.classList.remove("card-attacker-selected");
         cardEl.style.cursor = "pointer";
@@ -390,7 +393,17 @@ function setupCombatPhase(state) {
 // =====================
 function createCardElement(card, clickable = false, hidden = false, manaPhaseSacrifice = false) {
     const cardEl = document.createElement('div');
-    cardEl.className = 'card' + (clickable ? ' clickable card-in-hand' : '');
+    // Base class per tutte le carte
+    let baseClass = 'card';
+    if (clickable) {
+        baseClass += ' clickable card-in-hand';
+    }
+    cardEl.className = baseClass;
+    // Se la carta è tappata (stato fornito dal server), aggiungi una classe
+    // che la farà ruotare di 90° sul campo di battaglia.
+    if (!clickable && card.tapped) {
+        cardEl.classList.add('card-tapped');
+    }
     if (manaPhaseSacrifice) cardEl.classList.add('convertible-to-mana');
     cardEl.dataset.instanceId = card.instanceId;
 

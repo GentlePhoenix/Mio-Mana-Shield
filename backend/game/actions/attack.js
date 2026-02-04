@@ -16,7 +16,7 @@ export function attack(match, playerKey, attackers) {
     throw new Error("You can only attack in combat phase");
   }
 
-  // validazione: le creature devono essere in campo; non tappate (o con Agility)
+  // validazione: le creature devono essere in campo
   const attackingCreatures = player.field.filter(
     c => attackers.includes(c.instanceId)
   );
@@ -27,9 +27,14 @@ export function attack(match, playerKey, attackers) {
 
   attackingCreatures.forEach(c => {
     // Summoning sickness: evocata questo turno non può attaccare, a meno che non abbia Agility
-    if (c.tapped && !hasAgility(c)) {
+    if (c.summoningSickness && !hasAgility(c)) {
       throw new Error("Creature cannot attack the turn it was played (summoning sickness). Agility allows attacking immediately.");
     }
+    // Una creatura già tappata non può essere dichiarata nuovamente come attaccante
+    if (c.tapped) {
+      throw new Error("Creature is tapped and cannot attack.");
+    }
+    // DICHIARAZIONE ATTACCANTE: la creatura viene tappata
     c.tapped = true;
   });
 

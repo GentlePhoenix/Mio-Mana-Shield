@@ -18,8 +18,11 @@ export function nextPhase(match) {
     match.turn = match.turn === "p1" ? "p2" : "p1";
     match.turnCount++;
     const activePlayer = match.players[match.turn];
-    // Untap tutte le creature del nuovo giocatore di turno
-    (activePlayer.field ?? []).forEach(c => { c.tapped = false; });
+    // Nuovo turno: STAPpa le creature e rimuove la summoning sickness
+    (activePlayer.field ?? []).forEach(c => {
+      c.tapped = false;
+      c.summoningSickness = false;
+    });
     // Pesca automatica all'inizio del turno
     if (activePlayer.deck.length > 0) {
       activePlayer.hand.push(activePlayer.deck.shift());

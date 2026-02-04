@@ -22,8 +22,12 @@ export function attackShield(match, playerKey, attackerInstanceId, targetShieldI
     throw new Error("Creature not found on battlefield");
   }
   // Summoning sickness: non può attaccare il turno in cui è stata evocata, a meno che non abbia Agility
-  if (creature.tapped && !hasAgility(creature)) {
+  if (creature.summoningSickness && !hasAgility(creature)) {
     throw new Error("Creature cannot attack the turn it was played (summoning sickness). Agility allows attacking immediately.");
+  }
+  // Una creatura già tappata non può essere dichiarata nuovamente come attaccante
+  if (creature.tapped) {
+    throw new Error("Creature is tapped and cannot attack.");
   }
 
   const shieldIndex = enemy.shields.findIndex(s => s.instanceId === targetShieldInstanceId);
@@ -31,6 +35,7 @@ export function attackShield(match, playerKey, attackerInstanceId, targetShieldI
     throw new Error("Shield not found");
   }
 
+  // DICHIARAZIONE ATTACCANTE SU SCUDO: la creatura viene tappata
   creature.tapped = true;
   const [brokenShield] = enemy.shields.splice(shieldIndex, 1);
   if (brokenShield) {
