@@ -947,6 +947,7 @@ footer {
     display: flex;
     justify-content: center;
     align-items: center;
+    padding-bottom: 3.5vh;
     margin-left: 1.5vh;
     /* Sfuma dal trasparente in basso al nero 40% in alto */
     background: linear-gradient(to top,

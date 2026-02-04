@@ -724,7 +724,7 @@ footer {
     justify-content: center;
     align-items: center;
     margin-top: 12vh;
-    padding: 20px 0;
+    padding: 3.5vh 0;
     margin-left: 1.5vh;
     /* Sfuma dal trasparente in basso al nero 40% in alto */
     background: linear-gradient(to top,
