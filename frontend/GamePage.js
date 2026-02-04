@@ -5,6 +5,8 @@ const DECK_SIZE = 50;
 const CARD_BACK_URL = 'assets/mana-shield-card-back.png';
 
 // Dati utente loggato (sessionStorage)
+// SECURITY: sessionStorage is fully client-controlled. The backend must not trust
+// userId/username from here and should authenticate the socket with a server-issued token.
 const currentUser = JSON.parse(sessionStorage.getItem('manaShieldUser') || 'null');
 if (!currentUser) {
     window.location.href = "index.html";
@@ -53,6 +55,7 @@ let selectedAttackerInstanceId = null;
 let pendingRemovalTargeting = null;
 
 // Richiesta match al server
+// SECURITY: backend must authenticate the socket/user; never trust the client payload alone.
 socket.emit("findMatch", { user: currentUser });
 
 // =====================
@@ -77,6 +80,8 @@ socket.on("gameOver", ({ winner }) => {
 
 socket.on("opponentDisconnected", () => {
     alert("Il tuo avversario si è disconnesso!");
+    match.winner = playerKey;
+    match.status = "finished";
 });
 
 socket.on("error", ({ message }) => {
@@ -655,6 +660,8 @@ function createCardElement(card, clickable = false, hidden = false, manaPhaseSac
         cardEl.innerHTML = `<img src="${CARD_BACK_URL}" alt="Carta avversario" class="card-back">`;
     } else {
         cardEl.style.backgroundImage = card.background ? `url(${card.background})` : '';
+        // SECURITY: Using innerHTML with card fields can enable XSS if card data is not sanitized.
+        // Prefer DOM node creation + textContent, or sanitize on the server.
         cardEl.innerHTML = `
             <div class='cardContent'>
                 <h3 class='cardTitle'>${card.name}</h3>
@@ -708,6 +715,7 @@ function playCard(cardElementOrInstanceId, targets = []) {
         ? cardElementOrInstanceId
         : cardElementOrInstanceId?.dataset?.instanceId;
     if (!instanceId || !matchId) return;
+    // SECURITY: server must validate turn, mana, costs, targets, and card ownership.
     socket.emit("playCard", { matchId, instanceId, targets: targets || [] });
 }
 
@@ -716,6 +724,7 @@ function playCard(cardElementOrInstanceId, targets = []) {
 // =====================
 function playCounter(instanceId) {
     if (!instanceId || !matchId) return;
+    // SECURITY: server must validate counter timing, mana, and stack state.
     socket.emit("playCounter", { matchId, instanceId });
 }
 
@@ -836,6 +845,7 @@ setupBattlefieldDropZone();
 // ATTACCO
 // =====================
 function attackWithSelected(attackersInstanceIds) {
+    // SECURITY: server must validate attackers are eligible (untapped, summoning sickness, etc).
     socket.emit("attack", { matchId, attackers: attackersInstanceIds });
 }
 
@@ -950,6 +960,7 @@ document.getElementById('settings-overlay').addEventListener('click', (e) => {
     if (e.target.id === 'settings-overlay') closeSettingsBanner();
 });
 function attackWithSelected(cardsInstanceIds) {
+    // SECURITY: server must validate attackers are eligible (untapped, summoning sickness, etc).
     socket.emit("attack", {
         matchId,
         attackers: cardsInstanceIds
@@ -1054,6 +1065,7 @@ function animateShuffleDeck() {
 // =====================
 async function startMatch() {
     if (!matchId) return;
+    // SECURITY: deck load/shuffle/draw should be server-side to prevent client tampering.
     loadDeck(); // Carica il mazzo (puoi anche farlo prima se vuoi)
     // Shuffle visivo prima di ricevere la mano
     await animateShuffleDeck();
@@ -1084,6 +1096,8 @@ function renderShields(shields, isPlayer = true) {
 }
 
 // Import dei dati (JSON che mi hai fornito)
+// SECURITY: loading decks client-side allows cheating (deck swaps).
+// This should be fetched and validated server-side per user/match.
 async function loadDeck() {
   const res = await fetch("http://localhost:3000/decks/1");
   const data = await res.json();
@@ -1092,6 +1106,7 @@ async function loadDeck() {
 }// Assicurati che il path sia corretto
 
 // Funzione per mischiare un array
+// SECURITY: shuffling client-side allows manipulation of draw order.
 function shuffle(array) {
   const copy = [...array];
   for (let i = copy.length - 1; i > 0; i--) {
@@ -1110,6 +1125,7 @@ let hand = [];
 let shields = [];
 
 // Funzione per pescare 5 carte
+// SECURITY: drawing cards client-side allows manipulation of starting hand/shields.
 function drawFiveCards() {
   if (deck.length < 5) {
     console.log("Non ci sono abbastanza carte nel mazzo!");
