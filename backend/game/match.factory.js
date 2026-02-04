@@ -1,7 +1,7 @@
 import { uuid } from "../utils/uuid.js";
 import { shuffle } from "../utils/shuffle.js";
 
-const INITIAL_LIFE = 20;
+const INITIAL_LIFE = 1;
 const INITIAL_HAND_SIZE = 7;
 const SHIELDS_COUNT = 5;
 
@@ -10,6 +10,10 @@ function createPlayer({ socket, user }) {
     socketId: socket.id,
     userId: user?.id ?? user?.userId ?? null,
     username: user?.username ?? "Player",
+    league: user?.league ?? "Wood",
+    rank: user?.rank != null ? user.rank : 0,
+    avatarUrl: user?.avatarUrl ?? null,
+    frameUrl: user?.frameUrl ?? null,
     life: INITIAL_LIFE,
     mana: 0,
     hand: [],

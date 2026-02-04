@@ -47,4 +47,11 @@ export function playCard(match, playerKey, instanceId, targets = []) {
 
   // Metti sulla pila di risoluzione (stack): l'avversario può controbattere o lasciare risolvere
   match.stack.push({ card, playerKey, targets: targets || [] });
+
+  // Se il difensore (avversario) ha mana accumulato 0, salta la priorità e risolvi subito
+  const enemyKey = playerKey === "p1" ? "p2" : "p1";
+  const defender = match.players[enemyKey];
+  if ((defender.floatingMana ?? 0) <= 0) {
+    resolveStackTop(match);
+  }
 }

@@ -22,6 +22,8 @@ export function nextPhase(match) {
     match.turn = match.turn === "p1" ? "p2" : "p1";
     match.turnCount++;
     const activePlayer = match.players[match.turn];
+    // All'inizio del proprio turno il mana accumulato si azzera
+    activePlayer.floatingMana = 0;
     // Nuovo turno: STAPpa le creature e rimuove la summoning sickness
     (activePlayer.field ?? []).forEach(c => {
       c.tapped = false;

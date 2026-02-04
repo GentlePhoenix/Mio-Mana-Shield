@@ -5,11 +5,34 @@ const DECK_SIZE = 50;
 const CARD_BACK_URL = 'assets/mana-shield-card-back.png';
 
 // Dati utente loggato (sessionStorage)
-// SECURITY: sessionStorage is fully client-controlled. The backend must not trust
-// userId/username from here and should authenticate the socket with a server-issued token.
 const currentUser = JSON.parse(sessionStorage.getItem('manaShieldUser') || 'null');
 if (!currentUser) {
     window.location.href = "index.html";
+} else {
+    // Stesso formato delle altre pagine: username, League, Rank
+    function updatePlayerProfileUI() {
+        const u = JSON.parse(sessionStorage.getItem('manaShieldUser') || 'null') || currentUser;
+        const elUsername = document.getElementById('player-username');
+        const elLeague = document.getElementById('player-league');
+        const elRanking = document.getElementById('player-ranking');
+        if (elUsername) elUsername.textContent = u.username || '';
+        if (elLeague) elLeague.textContent = 'League: ' + (u.league || 'Wood');
+        if (elRanking) elRanking.textContent = 'Rank: #' + (Number(u.rank != null ? u.rank : 0).toLocaleString('en-US'));
+    }
+    updatePlayerProfileUI();
+    // Refresh dati utente dal server per league/rank aggiornati (coerenza con resto del sito)
+    (async function refreshUserProfile() {
+        if (!currentUser.id) return;
+        try {
+            const res = await fetch('http://localhost:3000/api/users/' + encodeURIComponent(currentUser.id));
+            const data = await res.json();
+            if (data && data.success && data.user) {
+                Object.assign(currentUser, data.user);
+                sessionStorage.setItem('manaShieldUser', JSON.stringify(currentUser));
+                updatePlayerProfileUI();
+            }
+        } catch (_) { /* usa dati da sessionStorage */ }
+    })();
 }
 
 /** True se la carta ha l'abilità Agility (può attaccare il turno in cui è evocata). */
@@ -55,7 +78,6 @@ let selectedAttackerInstanceId = null;
 let pendingRemovalTargeting = null;
 
 // Richiesta match al server
-// SECURITY: backend must authenticate the socket/user; never trust the client payload alone.
 socket.emit("findMatch", { user: currentUser });
 
 // =====================
@@ -130,7 +152,24 @@ const PHASE_LABELS = {
     end: "End"
 };
 
+/** Aggiorna il profilo avversario (username, league, rank, avatar, frame) dai dati del match */
+function updateOpponentProfile(enemy) {
+    if (!enemy) return;
+    const elName = document.getElementById('opponent-username');
+    const elLeague = document.getElementById('opponent-league');
+    const elRank = document.getElementById('opponent-ranking');
+    const elAvatar = document.getElementById('opponent-avatar-img');
+    const elFrame = document.getElementById('opponent-avatar-frame');
+    if (elName) elName.textContent = enemy.username || 'Opponent';
+    if (elLeague) elLeague.textContent = 'League: ' + (enemy.league || 'Wood');
+    if (elRank) elRank.textContent = 'Rank: #' + (Number(enemy.rank != null ? enemy.rank : 0).toLocaleString('en-US'));
+    if (elAvatar && enemy.avatarUrl) elAvatar.src = enemy.avatarUrl;
+    if (elFrame && enemy.frameUrl) elFrame.src = enemy.frameUrl;
+}
+
 function renderMatchState(state) {
+    updateOpponentProfile(state.enemy);
+
     // Indicatore fase: "main-phase" quando phase è main (giocatore di turno), altrimenti fase reale
     const phaseKey = state.phase ?? "main";
     const phaseLabel = PHASE_LABELS[phaseKey] ?? phaseKey;
@@ -171,8 +210,9 @@ function renderMatchState(state) {
 
     const nextPhaseBtn = document.getElementById("next-phase-btn");
     const hasStack = (state.stack || []).length > 0;
+    const blockEndPhase = state.you?.blockEndPhase === true;
     if (nextPhaseBtn) {
-        if (isMyTurn && !hasStack) {
+        if (isMyTurn && !hasStack && !blockEndPhase) {
             nextPhaseBtn.classList.remove("hidden");
             nextPhaseBtn.onclick = () => {
                 if (!matchId) return;
@@ -269,7 +309,8 @@ function renderMatchState(state) {
     });
 
     if (playerDeckCounter) playerDeckCounter.textContent = state.you.deckCount;
-    if (playerHealthEl) playerHealthEl.textContent = state.you.life;
+    // Vita non mostrata (1 per giocatore, vittoria per attacco diretto)
+    if (playerHealthEl) { playerHealthEl.textContent = ""; playerHealthEl.classList.add("hidden"); }
 
     // =======================
     // OPPONENT
@@ -295,7 +336,7 @@ function renderMatchState(state) {
     setupCombatPhase(state);
 
     if (opponentDeckCounter) opponentDeckCounter.textContent = state.enemy.deckCount;
-    if (opponentHealthEl) opponentHealthEl.textContent = state.enemy.life;
+    if (opponentHealthEl) { opponentHealthEl.textContent = ""; opponentHealthEl.classList.add("hidden"); }
 
     // Carte in mano avversario: coperte con dorso Mana Shield
     opponentHand.innerHTML = '';
@@ -423,11 +464,18 @@ function setupCombatPhase(state) {
     if (!inCombat) {
         playerBattlefield.querySelectorAll(".card-attacker-selected").forEach(el => el.classList.remove("card-attacker-selected"));
         opponentShieldsArea.querySelectorAll(".opponent-shield-targetable").forEach(el => el.classList.remove("opponent-shield-targetable"));
+        const oppProfile = document.getElementById("opponent-profile");
+        if (oppProfile) {
+            oppProfile.classList.remove("opponent-direct-attack-target");
+            oppProfile.style.cursor = "";
+            oppProfile.onclick = null;
+        }
         return;
     }
 
     const myFieldCards = playerBattlefield.querySelectorAll(".card[data-instance-id]");
     const opponentShields = opponentShieldsArea.querySelectorAll(".shield-card");
+    const opponentProfileEl = document.getElementById("opponent-profile");
     const updateShieldsTargetable = () => {
         opponentShields.forEach(shieldEl => {
             if (selectedAttackerInstanceId) {
@@ -438,6 +486,25 @@ function setupCombatPhase(state) {
                 shieldEl.style.cursor = "";
             }
         });
+        // Bersaglio attacco diretto alla vita (avversario)
+        if (opponentProfileEl) {
+            if (selectedAttackerInstanceId) {
+                opponentProfileEl.classList.add("opponent-direct-attack-target");
+                opponentProfileEl.style.cursor = "pointer";
+                opponentProfileEl.onclick = () => {
+                    if (!matchId || !selectedAttackerInstanceId) return;
+                    attackWithSelected([selectedAttackerInstanceId]);
+                    selectedAttackerInstanceId = null;
+                    playerBattlefield.querySelectorAll(".card-attacker-selected").forEach(c => c.classList.remove("card-attacker-selected"));
+                    updateShieldsTargetable();
+                    hideAttackArrow();
+                };
+            } else {
+                opponentProfileEl.classList.remove("opponent-direct-attack-target");
+                opponentProfileEl.style.cursor = "";
+                opponentProfileEl.onclick = null;
+            }
+        }
     };
     opponentShields.forEach(shieldEl => {
         const targetShieldId = shieldEl.dataset.cardId;
@@ -461,8 +528,8 @@ function setupCombatPhase(state) {
         shieldEl.onmouseleave = () => hideAttackArrow();
     });
     myFieldCards.forEach(cardEl => {
-        const instanceId = cardEl.dataset.instanceId;
-        const card = state.you?.field?.find(c => c.instanceId === instanceId);
+        const instanceId = cardEl.getAttribute("data-instance-id") || cardEl.dataset.instanceId;
+        const card = state.you?.field?.find(c => String(c.instanceId) === String(instanceId));
         // Può attaccare solo se NON è tappata e non ha summoning sickness (a meno che non abbia Agility)
         const canAttack = card && !card.tapped && (!card.summoningSickness || hasAgility(card));
         if (!canAttack) return;
@@ -960,7 +1027,6 @@ document.getElementById('settings-overlay').addEventListener('click', (e) => {
     if (e.target.id === 'settings-overlay') closeSettingsBanner();
 });
 function attackWithSelected(cardsInstanceIds) {
-    // SECURITY: server must validate attackers are eligible (untapped, summoning sickness, etc).
     socket.emit("attack", {
         matchId,
         attackers: cardsInstanceIds

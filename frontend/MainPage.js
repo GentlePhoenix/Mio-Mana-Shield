@@ -1,19 +1,36 @@
-// Utente loggato: da sessionStorage (impostato da index dopo login)
+// Utente loggato: da sessionStorage (impostato da index dopo login) - coerenza con GamePage e altre pagine
 const currentUser = JSON.parse(sessionStorage.getItem('manaShieldUser') || 'null');
 if (!currentUser) {
     window.location.href = "index.html";
 } else {
-    document.getElementById('player-username').textContent = currentUser.username;
-    document.getElementById('player-league').textContent = 'League: ' + (currentUser.league || 'Wood');
-    document.getElementById('player-ranking').textContent = 'Rank: #' + formatNumber(currentUser.rank != null ? currentUser.rank : 0);
-    const coinValueEl = document.getElementById('coin-value');
-    if (coinValueEl) {
-        const gold = currentUser.goldCoins != null ? currentUser.goldCoins : 0;
-        coinValueEl.textContent = formatNumber(gold);
+    function formatNumber(n) {
+        return Number(n).toLocaleString('en-US');
     }
-}
-function formatNumber(n) {
-    return Number(n).toLocaleString('en-US');
+    function updatePlayerProfileUI() {
+        const u = JSON.parse(sessionStorage.getItem('manaShieldUser') || 'null') || currentUser;
+        document.getElementById('player-username').textContent = u.username || '';
+        document.getElementById('player-league').textContent = 'League: ' + (u.league || 'Wood');
+        document.getElementById('player-ranking').textContent = 'Rank: #' + formatNumber(u.rank != null ? u.rank : 0);
+        const coinValueEl = document.getElementById('coin-value');
+        if (coinValueEl) {
+            const gold = u.goldCoins != null ? u.goldCoins : 0;
+            coinValueEl.textContent = formatNumber(gold);
+        }
+    }
+    updatePlayerProfileUI();
+    // Refresh dati utente dal server per league/rank/coins aggiornati (coerenza con GamePage e resto del sito)
+    (async function refreshUserProfile() {
+        if (!currentUser.id) return;
+        try {
+            const res = await fetch('http://localhost:3000/api/users/' + encodeURIComponent(currentUser.id));
+            const data = await res.json();
+            if (data && data.success && data.user) {
+                Object.assign(currentUser, data.user);
+                sessionStorage.setItem('manaShieldUser', JSON.stringify(currentUser));
+                updatePlayerProfileUI();
+            }
+        } catch (_) { /* usa dati da sessionStorage */ }
+    })();
 }
 
 // navigation buttons
