@@ -117,12 +117,25 @@
     <!-- Discard pile avversario (in alto a destra) -->
     <div id="opponent-discard-pile" class="discard-pile opponent-discard-pile" aria-live="polite">
         <span class="discard-pile-label">Discard</span>
-        <div class="discard-pile-stack"><span id="opponent-discard-count" class="discard-pile-count">0</span></div>
+        <div class="discard-pile-stack">
+            <span id="opponent-discard-count" class="discard-pile-count">0</span>
+        </div>
     </div>
     <!-- Discard pile giocatore (in basso a destra) -->
     <div id="player-discard-pile" class="discard-pile player-discard-pile" aria-live="polite">
         <span class="discard-pile-label">Discard</span>
-        <div class="discard-pile-stack"><span id="player-discard-count" class="discard-pile-count">0</span></div>
+        <div class="discard-pile-stack">
+            <span id="player-discard-count" class="discard-pile-count">0</span>
+        </div>
+    </div>
+    <!-- Banner popup per visualizzare le carte nelle discard piles -->
+    <div id="discard-overlay" class="discard-overlay hidden" aria-hidden="true"></div>
+    <div id="discard-banner" class="discard-banner hidden" aria-live="polite">
+        <div class="discard-content">
+            <p id="discard-title" class="discard-title">Discard pile</p>
+            <div id="discard-cards-container" class="discard-cards-container"></div>
+            <button type="button" id="discard-close-btn" class="discard-close-btn">CLOSE</button>
+        </div>
     </div>
     <div id="coin-toss-overlay" class="coin-toss-overlay hidden" aria-hidden="true"></div>
     <div id="coin-toss-banner" class="coin-toss-banner hidden" aria-live="polite">
