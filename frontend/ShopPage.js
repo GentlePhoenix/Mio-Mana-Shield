@@ -393,24 +393,178 @@ document.getElementById('coin-overlay').addEventListener('click', (e) => {
     }
 });
 
-// Azioni dei gold packs nel coin banner
-const coinPackMessages = {
-    'coin-pack-1': "You've bought a Pile of Gold Coins!",
-    'coin-pack-2': "You've bought a Pouch Full of Gold Coins!",
-    'coin-pack-3': "You've bought a Small Chest Full of Gold Coins!",
-    'coin-pack-4': "You've bought a Medium Chest Full of Gold Coins!",
-    'coin-pack-5': "You've bought a Large Chest Full of Gold Coins!",
-    'coin-pack-6': "You've bought a Supreme Chest Full of Gold Coins!"
+// CONFIGURAZIONE PACCHETTI: gold coins e prezzi
+const PACK_CONFIG = {
+    'gold-pack-1': { packId: 'coin-pack-1', coins: '1,000', price: '0.99' },
+    'gold-pack-2': { packId: 'coin-pack-2', coins: '6,000', price: '4.99' },
+    'gold-pack-3': { packId: 'coin-pack-3', coins: '14,000', price: '9.99' },
+    'gold-pack-4': { packId: 'coin-pack-4', coins: '40,000', price: '24.99' },
+    'gold-pack-5': { packId: 'coin-pack-5', coins: '90,000', price: '49.99' },
+    'gold-pack-6': { packId: 'coin-pack-6', coins: '200,000', price: '99.99' },
+    'coin-pack-1': { packId: 'coin-pack-1', coins: '1,000', price: '0.99' },
+    'coin-pack-2': { packId: 'coin-pack-2', coins: '6,000', price: '4.99' },
+    'coin-pack-3': { packId: 'coin-pack-3', coins: '14,000', price: '9.99' },
+    'coin-pack-4': { packId: 'coin-pack-4', coins: '40,000', price: '24.99' },
+    'coin-pack-5': { packId: 'coin-pack-5', coins: '90,000', price: '49.99' },
+    'coin-pack-6': { packId: 'coin-pack-6', coins: '200,000', price: '99.99' }
 };
 
+let currentSelectedPackId = null;
+
+// PURCHASE BANNER (con scelta PayPal / Carta di credito)
+function openPurchaseBanner(clickedElementId) {
+    const config = PACK_CONFIG[clickedElementId];
+    if (!config) {
+        console.warn('No PACK_CONFIG for', clickedElementId);
+        return;
+    }
+
+    currentSelectedPackId = config.packId;
+
+    const overlay = document.getElementById('purchase-overlay');
+    const banner = document.getElementById('purchase-banner');
+    const coinsSpan = document.getElementById('purchase-pack-coins');
+    const priceSpan = document.getElementById('purchase-pack-price');
+
+    if (coinsSpan) coinsSpan.textContent = config.coins;
+    if (priceSpan) priceSpan.textContent = `$${config.price}`;
+
+    if (overlay) overlay.classList.remove('hidden');
+    if (banner) banner.classList.remove('hidden');
+}
+
+function closePurchaseBanner() {
+    const overlay = document.getElementById('purchase-overlay');
+    const banner = document.getElementById('purchase-banner');
+    const paypalContainer = document.getElementById('paypal-buttons-container');
+
+    if (overlay) overlay.classList.add('hidden');
+    if (banner) banner.classList.add('hidden');
+    if (paypalContainer) {
+        paypalContainer.classList.add('hidden');
+        paypalContainer.innerHTML = '';
+    }
+
+    currentSelectedPackId = null;
+}
+
+const purchaseCloseBtn = document.getElementById('purchase-close-btn');
+if (purchaseCloseBtn) {
+    purchaseCloseBtn.addEventListener('click', closePurchaseBanner);
+}
+
+const purchaseOverlay = document.getElementById('purchase-overlay');
+if (purchaseOverlay) {
+    purchaseOverlay.addEventListener('click', (e) => {
+        if (e.target.id === 'purchase-overlay') {
+            closePurchaseBanner();
+        }
+    });
+}
+async function startPayPalCheckout(packId) {
+    if (!currentUser || !currentUser.id) {
+        alert("You must be logged in.");
+        return;
+    }
+
+    const container = document.getElementById("paypal-buttons-container");
+    if (!container) {
+        alert("PayPal container not found.");
+        return;
+    }
+    container.classList.remove("hidden");
+    container.innerHTML = ""; // pulisci
+
+    paypal.Buttons({
+        createOrder: async function() {
+            const res = await fetch("http://localhost:3000/api/paypal/create-order", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ packId })
+            });
+            const data = await res.json();
+            return data.id; // orderId
+        },
+        onApprove: async function(data) {
+            const res = await fetch("http://localhost:3000/api/paypal/capture-order", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    orderId: data.orderID,
+                    userId: currentUser.id,
+                    packId
+                })
+            });
+            const result = await res.json();
+            if (result && result.success && result.user) {
+                Object.assign(currentUser, result.user);
+                sessionStorage.setItem("manaShieldUser", JSON.stringify(currentUser));
+                const elCoinValue = document.getElementById('coin-value');
+                if (elCoinValue) {
+                    elCoinValue.textContent = (currentUser.goldCoins || 0).toLocaleString('en-US');
+                }
+                alert("Payment completed! Coins added to your account.");
+            } else {
+                alert("Payment completed but user update failed.");
+            }
+            container.classList.add("hidden");
+        },
+        onCancel: function() {
+            alert("Payment cancelled.");
+            container.classList.add("hidden");
+        },
+        onError: function(err) {
+            console.error("PayPal error:", err);
+            alert("There was an error with PayPal.");
+            container.classList.add("hidden");
+        }
+    }).render("#paypal-buttons-container");
+}
+
+// BOTTONI METODO DI PAGAMENTO NEL BANNER
+const purchasePaypalBtn = document.getElementById('purchase-paypal-btn');
+if (purchasePaypalBtn) {
+    purchasePaypalBtn.addEventListener('click', () => {
+        if (!currentSelectedPackId) {
+            alert('No pack selected.');
+            return;
+        }
+        // Avvia direttamente il checkout PayPal per il pacchetto selezionato
+        startPayPalCheckout(currentSelectedPackId);
+    });
+}
+
+const purchaseCardBtn = document.getElementById('purchase-card-btn');
+if (purchaseCardBtn) {
+    purchaseCardBtn.addEventListener('click', () => {
+        if (!currentSelectedPackId) {
+            alert('No pack selected.');
+            return;
+        }
+        // Per ora la carta di credito può usare lo stesso flusso (PayPal gestisce anche le carte)
+        startPayPalCheckout(currentSelectedPackId);
+    });
+}
+
+// Quando clicco sui pacchetti principali della ShopPage apro il banner di acquisto
 for (let i = 1; i <= 6; i++) {
-    const packId = `coin-pack-${i}`;
-    const packElement = document.getElementById(packId);
-    if (packElement) {
-        packElement.addEventListener('click', () => {
-            // Qui puoi aggiungere la logica per l'acquisto
-            alert(coinPackMessages[packId]);
-            // closeCoinBanner(); // Opzionale: chiudi il banner dopo l'acquisto
+    const mainPackId = `gold-pack-${i}`;
+    const mainPackElement = document.getElementById(mainPackId);
+    if (mainPackElement) {
+        mainPackElement.addEventListener('click', () => {
+            openPurchaseBanner(mainPackId);
+        });
+    }
+}
+
+// Quando clicco sui pacchetti all'interno del coin-banner apro lo stesso banner di acquisto
+for (let i = 1; i <= 6; i++) {
+    const modalPackId = `coin-pack-${i}`;
+    const modalPackElement = document.getElementById(modalPackId);
+    if (modalPackElement) {
+        modalPackElement.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openPurchaseBanner(modalPackId);
         });
     }
 }

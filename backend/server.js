@@ -6,6 +6,7 @@ import multer from "multer";
 import path from "path";
 import bcrypt from "bcryptjs";
 import initSockets from "./sockets/index.js";
+import fetch from "node-fetch"; 
 
 const app = express();
 const server = http.createServer(app);
@@ -315,5 +316,143 @@ app.post("/api/logout", (req, res) => {
         res.status(500).json({ success: false, error: "Errore server" });
     }
 });
+// dopo aver installato: npm install node-fetch
 
+// Mappa ID pacchetto -> prezzo
+const PACK_PRICES = {
+  "coin-pack-1": "0.99",
+  "coin-pack-2": "4.99",
+  "coin-pack-3": "9.99",
+  "coin-pack-4": "24.99",
+  "coin-pack-5": "49.99",
+  "coin-pack-6": "99.99",
+};
+
+// Ottieni access token PayPal
+async function getPayPalAccessToken() {
+  const auth = Buffer.from(
+    process.env.PAYPAL_CLIENT_ID + ":" + process.env.PAYPAL_CLIENT_SECRET
+  ).toString("base64");
+
+  const res = await fetch("https://api-m.sandbox.paypal.com/v1/oauth2/token", {
+    method: "POST",
+    headers: {
+      "Authorization": `Basic ${auth}`,
+      "Content-Type": "application/x-www-form-urlencoded",
+    },
+    body: "grant_type=client_credentials",
+  });
+
+  const data = await res.json();
+  if (!res.ok) {
+    console.error("PayPal token error:", data);
+    throw new Error("PayPal token error");
+  }
+  return data.access_token;
+}
+
+// Crea ordine
+app.post("/api/paypal/create-order", async (req, res) => {
+  try {
+    const { packId } = req.body;
+
+    if (!PACK_PRICES[packId]) {
+      return res.status(400).json({ error: "Invalid packId" });
+    }
+
+    const accessToken = await getPayPalAccessToken();
+
+    const orderRes = await fetch("https://api-m.sandbox.paypal.com/v2/checkout/orders", {
+      method: "POST",
+      headers: {
+        "Authorization": `Bearer ${accessToken}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        intent: "CAPTURE",
+        purchase_units: [
+          {
+            amount: {
+              currency_code: "USD",
+              value: PACK_PRICES[packId],
+            },
+          },
+        ],
+      }),
+    });
+
+    const orderData = await orderRes.json();
+    if (!orderRes.ok) {
+      console.error("PayPal create order error:", orderData);
+      return res.status(500).json({ error: "Error creating PayPal order" });
+    }
+
+    res.json({ id: orderData.id });
+  } catch (err) {
+    console.error("create-order error:", err);
+    res.status(500).json({ error: "Server error" });
+  }
+});
+
+// Cattura pagamento + aggiungi coins
+app.post("/api/paypal/capture-order", async (req, res) => {
+  try {
+    const { orderId, userId, packId } = req.body;
+
+    if (!PACK_PRICES[packId]) {
+      return res.status(400).json({ error: "Invalid packId" });
+    }
+
+    const accessToken = await getPayPalAccessToken();
+
+    const captureRes = await fetch(
+      `https://api-m.sandbox.paypal.com/v2/checkout/orders/${orderId}/capture`,
+      {
+        method: "POST",
+        headers: {
+          "Authorization": `Bearer ${accessToken}`,
+          "Content-Type": "application/json",
+        },
+      }
+    );
+
+    const captureData = await captureRes.json();
+    if (!captureRes.ok) {
+      console.error("PayPal capture error:", captureData);
+      return res.status(500).json({ error: "Error capturing PayPal order" });
+    }
+
+    // Se arrivo qui, pagamento OK → aggiorno goldCoins utente
+    const db = JSON.parse(fs.readFileSync(dbPath, "utf-8"));
+    const users = db.users || [];
+    const idx = users.findIndex(u => Number(u.id) === Number(userId));
+    if (idx === -1) {
+      return res.status(404).json({ error: "User not found" });
+    }
+
+    const user = users[idx];
+
+    // Decidi quante monete dare per ogni pacchetto
+    const coinsByPack = {
+      "coin-pack-1": 100,
+      "coin-pack-2": 600,
+      "coin-pack-3": 1400,
+      "coin-pack-4": 4000,
+      "coin-pack-5": 9000,
+      "coin-pack-6": 20000,
+    };
+
+    const addCoins = coinsByPack[packId] || 0;
+    user.goldCoins = (user.goldCoins || 0) + addCoins;
+
+    db.users[idx] = user;
+    fs.writeFileSync(dbPath, JSON.stringify(db, null, 2));
+
+    const { password, ...userWithoutPassword } = user;
+    res.json({ success: true, user: userWithoutPassword });
+  } catch (err) {
+    console.error("capture-order error:", err);
+    res.status(500).json({ error: "Server error" });
+  }
+});
 server.listen(3000, () => console.log("Server running"));
