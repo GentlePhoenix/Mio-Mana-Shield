@@ -84,9 +84,9 @@ footer {
     z-index: 1;
 }
 
-#opponent-avatar-slot {
+#opponent-avatar-slot.avatar-slot-container {
     height: 9vh;
-    width: auto;
+    width: 9vh;
 }
 
 .user-info h2 {

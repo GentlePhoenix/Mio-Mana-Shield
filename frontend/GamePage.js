@@ -4,10 +4,35 @@
 const DECK_SIZE = 50;
 const CARD_BACK_URL = 'assets/mana-shield-card-back.png';
 
-// Dati utente loggato (sessionStorage)
+// Dati utente loggato (sessionStorage) - coerenza con MainPage, UserPage, Shop
 const currentUser = JSON.parse(sessionStorage.getItem('manaShieldUser') || 'null');
 if (!currentUser) {
     window.location.href = "index.html";
+} else {
+    // Stesso formato delle altre pagine: username, League, Rank
+    function updatePlayerProfileUI() {
+        const u = JSON.parse(sessionStorage.getItem('manaShieldUser') || 'null') || currentUser;
+        const elUsername = document.getElementById('player-username');
+        const elLeague = document.getElementById('player-league');
+        const elRanking = document.getElementById('player-ranking');
+        if (elUsername) elUsername.textContent = u.username || '';
+        if (elLeague) elLeague.textContent = 'League: ' + (u.league || 'Wood');
+        if (elRanking) elRanking.textContent = 'Rank: #' + (Number(u.rank != null ? u.rank : 0).toLocaleString('en-US'));
+    }
+    updatePlayerProfileUI();
+    // Refresh dati utente dal server per league/rank aggiornati (coerenza con resto del sito)
+    (async function refreshUserProfile() {
+        if (!currentUser.id) return;
+        try {
+            const res = await fetch('http://localhost:3000/api/users/' + encodeURIComponent(currentUser.id));
+            const data = await res.json();
+            if (data && data.success && data.user) {
+                Object.assign(currentUser, data.user);
+                sessionStorage.setItem('manaShieldUser', JSON.stringify(currentUser));
+                updatePlayerProfileUI();
+            }
+        } catch (_) { /* usa dati da sessionStorage */ }
+    })();
 }
 
 /** True se la carta ha l'abilità Agility (può attaccare il turno in cui è evocata). */
@@ -52,8 +77,13 @@ let selectedAttackerInstanceId = null;
 /** Modalità selezione bersaglio per Removal/Double-Removal: { instanceId, type, selectedTargets[] } o null */
 let pendingRemovalTargeting = null;
 
-// Richiesta match al server
-socket.emit("findMatch", { user: currentUser });
+// Richiesta match al server (invia anche avatar/frame per mostrare l'avversario correttamente)
+const userForMatch = {
+    ...currentUser,
+    avatarUrl: localStorage.getItem('selectedAvatarUrl') || currentUser.avatarUrl || '',
+    frameUrl: localStorage.getItem('selectedFrameUrl') || currentUser.frameUrl || 'assets/frame-images/mana-shield-frame-001.png'
+};
+socket.emit("findMatch", { user: userForMatch });
 
 // =====================
 // SOCKET LISTENERS
@@ -125,7 +155,24 @@ const PHASE_LABELS = {
     end: "End"
 };
 
+/** Aggiorna il profilo avversario (username, league, rank, avatar, frame) dai dati del match */
+function updateOpponentProfile(enemy) {
+    if (!enemy) return;
+    const elName = document.getElementById('opponent-username');
+    const elLeague = document.getElementById('opponent-league');
+    const elRank = document.getElementById('opponent-ranking');
+    const elAvatar = document.getElementById('opponent-avatar-img');
+    const elFrame = document.getElementById('opponent-avatar-frame');
+    if (elName) elName.textContent = enemy.username || 'Opponent';
+    if (elLeague) elLeague.textContent = 'League: ' + (enemy.league || 'Wood');
+    if (elRank) elRank.textContent = 'Rank: #' + (Number(enemy.rank != null ? enemy.rank : 0).toLocaleString('en-US'));
+    if (elAvatar && enemy.avatarUrl) elAvatar.src = enemy.avatarUrl;
+    if (elFrame && enemy.frameUrl) elFrame.src = enemy.frameUrl;
+}
+
 function renderMatchState(state) {
+    updateOpponentProfile(state.enemy);
+
     // Indicatore fase: "main-phase" quando phase è main (giocatore di turno), altrimenti fase reale
     const phaseKey = state.phase ?? "main";
     const phaseLabel = PHASE_LABELS[phaseKey] ?? phaseKey;
@@ -484,8 +531,8 @@ function setupCombatPhase(state) {
         shieldEl.onmouseleave = () => hideAttackArrow();
     });
     myFieldCards.forEach(cardEl => {
-        const instanceId = cardEl.dataset.instanceId;
-        const card = state.you?.field?.find(c => c.instanceId === instanceId);
+        const instanceId = cardEl.getAttribute("data-instance-id") || cardEl.dataset.instanceId;
+        const card = state.you?.field?.find(c => String(c.instanceId) === String(instanceId));
         // Può attaccare solo se NON è tappata e non ha summoning sickness (a meno che non abbia Agility)
         const canAttack = card && !card.tapped && (!card.summoningSickness || hasAgility(card));
         if (!canAttack) return;

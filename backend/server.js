@@ -202,6 +202,27 @@ app.get("/decksList", (req, res) => {
     res.json(db.decks);
 });
 
+// Leggi profilo utente (username, league, rank, goldCoins, ecc.) per coerenza tra pagine
+app.get("/api/users/:id", (req, res) => {
+    try {
+        const userId = Number(req.params.id);
+        if (!Number.isFinite(userId)) {
+            return res.status(400).json({ success: false, error: "Invalid user id" });
+        }
+        const db = JSON.parse(fs.readFileSync(dbPath, "utf-8"));
+        const users = db.users || [];
+        const user = users.find(u => Number(u.id) === userId);
+        if (!user) {
+            return res.status(404).json({ success: false, error: "User not found" });
+        }
+        const { password, ...userWithoutPassword } = user;
+        res.json({ success: true, user: userWithoutPassword });
+    } catch (err) {
+        console.error("Get user error:", err);
+        res.status(500).json({ success: false, error: "Errore server" });
+    }
+});
+
 // Aggiorna progressi utente (avatar, frame, deck, gold, ecc.)
 app.patch("/api/users/:id", (req, res) => {
     try {

@@ -53,6 +53,11 @@ export function getPlayerView(match, playerKey) {
       blockEndPhase
     },
     enemy: {
+      username: enemy.username,
+      league: enemy.league,
+      rank: enemy.rank,
+      avatarUrl: enemy.avatarUrl,
+      frameUrl: enemy.frameUrl,
       life: enemy.life,
       mana: enemy.mana,
       field: [...enemy.field],

@@ -561,11 +561,11 @@ function setupFrameSelection() {
             frame.classList.add('selected');
             selectedFrame = frame;
             
-            // Aggiorna la cornice sovrapposta allo slot (avatar sotto, cornice sopra)
+            // Aggiorna la cornice sovrapposta allo slot (avatar sotto, cornice sopra) e persisti per GamePage/altre pagine
             const frameOverlay = document.getElementById('player-avatar-frame');
-            if (frameOverlay) {
-                frameOverlay.src = frame.src;
-            }
+            const frameSrc = frame.getAttribute('src') || frame.src;
+            if (frameOverlay) frameOverlay.src = frameSrc;
+            localStorage.setItem('selectedFrameUrl', frameSrc);
         });
     });
     

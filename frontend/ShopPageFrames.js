@@ -573,14 +573,11 @@ function setupFrameSelection() {
             frame.classList.add('selected');
             selectedFrame = frame;
 
-            // Aggiorna anche l'immagine nel player profile
-            const playerAvatarSlot = document.getElementById('player-avatar-slot');
-            if (playerAvatarSlot) {
-                playerAvatarSlot.src = frame.src;
-            }
-
-            // Qui puoi aggiungere la logica per salvare la frame selezionata
-            // localStorage.setItem('selectedFrame', frame.getAttribute('data-frame-id'));
+            // Aggiorna la cornice nello slot e persisti per GamePage/altre pagine
+            const frameSrc = frame.getAttribute('src') || frame.src;
+            const frameOverlay = document.getElementById('player-avatar-frame');
+            if (frameOverlay) frameOverlay.src = frameSrc;
+            localStorage.setItem('selectedFrameUrl', frameSrc);
         });
     });
 
@@ -593,11 +590,10 @@ function setupFrameSelection() {
         firstUnlockedFrame.classList.add('selected');
         selectedFrame = firstUnlockedFrame;
 
-        // Aggiorna anche l'immagine nel player profile
-        const playerAvatarSlot = document.getElementById('player-avatar-slot');
-        if (playerAvatarSlot) {
-            playerAvatarSlot.src = firstUnlockedFrame.src;
-        }
+        const frameSrc = firstUnlockedFrame.getAttribute('src') || firstUnlockedFrame.src;
+        const frameOverlay = document.getElementById('player-avatar-frame');
+        if (frameOverlay) frameOverlay.src = frameSrc;
+        localStorage.setItem('selectedFrameUrl', frameSrc);
     }
 }
 
