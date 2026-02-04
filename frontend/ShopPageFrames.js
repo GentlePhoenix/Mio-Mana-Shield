@@ -412,7 +412,32 @@ for (let i = 1; i <= 6; i++) {
     }
 }
 
-// Funzione per sbloccare una frame
+// --------- LOGICA COINS / COSTO SBLOCCO FRAME ---------
+const FRAME_UNLOCK_COST = 500;
+
+function trySpendCoins(cost) {
+    if (!currentUser) return false;
+
+    const currentCoins = Number(currentUser.goldCoins || 0);
+    if (currentCoins < cost) {
+        showAlert(`Not enough gold coins. You need ${cost.toLocaleString('en-US')} coins.`);
+        return false;
+    }
+
+    const newAmount = currentCoins - cost;
+    currentUser.goldCoins = newAmount;
+
+    const elCoinValue = document.getElementById('coin-value');
+    if (elCoinValue) {
+        elCoinValue.textContent = newAmount.toLocaleString('en-US');
+    }
+
+    // Salva solo l'oro qui; le frame sbloccate vengono salvate in unlockFrame
+    saveUserProgress({ goldCoins: newAmount });
+    return true;
+}
+
+// Funzione per sbloccare una frame (solo effetti visivi + salvataggio frame)
 function unlockFrame(frameElement) {
     if (!frameElement || frameElement.getAttribute('data-unlocked') === 'true') {
         return;
@@ -525,9 +550,17 @@ function setupFrameSelection() {
             const isUnlocked = frame.getAttribute('data-unlocked') === 'true';
 
             if (!isUnlocked) {
-                // Mostra un messaggio che la frame è bloccata
-                // In futuro, qui si può aprire un dialog per l'acquisto
-                alert('This frame is locked! Unlock it with gold coins.');
+                // Se la frame è bloccata, prova ad acquistarla con le coins
+                const confirmed = confirm(`Do you want to unlock this frame for ${FRAME_UNLOCK_COST.toLocaleString('en-US')} gold coins?`);
+                if (!confirmed) return;
+
+                if (!trySpendCoins(FRAME_UNLOCK_COST)) {
+                    // Coins insufficienti
+                    return;
+                }
+
+                unlockFrame(frame);
+                showAlert('Frame unlocked successfully!');
                 return;
             }
 

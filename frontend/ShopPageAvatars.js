@@ -414,7 +414,32 @@ for (let i = 1; i <= 6; i++) {
     }
 }
 
-// Funzione per sbloccare un avatar
+// --------- LOGICA COINS / COSTO SBLOCCO AVATAR ---------
+const AVATAR_UNLOCK_COST = 500;
+
+function trySpendCoins(cost) {
+    if (!currentUser) return false;
+
+    const currentCoins = Number(currentUser.goldCoins || 0);
+    if (currentCoins < cost) {
+        showAlert(`Not enough gold coins. You need ${cost.toLocaleString('en-US')} coins.`);
+        return false;
+    }
+
+    const newAmount = currentCoins - cost;
+    currentUser.goldCoins = newAmount;
+
+    const elCoinValue = document.getElementById('coin-value');
+    if (elCoinValue) {
+        elCoinValue.textContent = newAmount.toLocaleString('en-US');
+    }
+
+    // Salva solo l'oro qui; gli avatar sbloccati vengono salvati in unlockAvatar
+    saveUserProgress({ goldCoins: newAmount });
+    return true;
+}
+
+// Funzione per sbloccare un avatar (solo effetti visivi + salvataggio avatar)
 function unlockAvatar(avatarElement) {
     if (!avatarElement || avatarElement.getAttribute('data-unlocked') === 'true') {
         return;
@@ -500,9 +525,17 @@ function setupAvatarSelection() {
             const isUnlocked = avatar.getAttribute('data-unlocked') === 'true';
 
             if (!isUnlocked) {
-                // Mostra un messaggio che l'avatar è bloccato
-                // In futuro, qui si può aprire un dialog per l'acquisto
-                alert('This avatar is locked! Unlock it with gold coins.');
+                // Se l'avatar è bloccato, prova ad acquistarlo con le coins
+                const confirmed = confirm(`Do you want to unlock this avatar for ${AVATAR_UNLOCK_COST.toLocaleString('en-US')} gold coins?`);
+                if (!confirmed) return;
+
+                if (!trySpendCoins(AVATAR_UNLOCK_COST)) {
+                    // Coins insufficienti
+                    return;
+                }
+
+                unlockAvatar(avatar);
+                showAlert('Avatar unlocked successfully!');
                 return;
             }
 

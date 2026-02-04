@@ -482,9 +482,43 @@ for (let i = 1; i <= 6; i++) {
     }
 }
 
+// --------- LOGICA COINS / COSTO SBLOCCO DECK ---------
+const DECK_UNLOCK_COST = 3500;
+
+function trySpendCoins(cost) {
+    if (!currentUser) return false;
+
+    const currentCoins = Number(currentUser.goldCoins || 0);
+    if (currentCoins < cost) {
+        showAlert(`Not enough gold coins. You need ${cost.toLocaleString('en-US')} coins.`);
+        return false;
+    }
+
+    const newAmount = currentCoins - cost;
+    currentUser.goldCoins = newAmount;
+
+    const elCoinValue = document.getElementById('coin-value');
+    if (elCoinValue) {
+        elCoinValue.textContent = newAmount.toLocaleString('en-US');
+    }
+
+    // Salva solo l'oro qui; i deck sbloccati vengono salvati in unlockDeck
+    saveUserProgress({ goldCoins: newAmount });
+    return true;
+}
+
 // Funzione per sbloccare un deck (skin / iDeck)
 function unlockDeck(deckElement) {
     if (!deckElement || deckElement.getAttribute('data-unlocked') === 'true') {
+        return;
+    }
+
+    // Chiedi conferma e prova ad addebitare le coins
+    const confirmed = confirm(`Do you want to unlock this deck for ${DECK_UNLOCK_COST.toLocaleString('en-US')} gold coins?`);
+    if (!confirmed) return;
+
+    if (!trySpendCoins(DECK_UNLOCK_COST)) {
+        // Coins insufficienti
         return;
     }
 
