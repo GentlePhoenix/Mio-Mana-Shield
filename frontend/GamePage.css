@@ -438,10 +438,10 @@ footer {
     overflow: hidden;
 }
 
-/* Creatura tappata: ruota di 90° verso destra, mantenendo lo stesso slot */
+/* Creatura tappata: ruota di 90° verso destra, allineata orizzontalmente alla zona di combattimento */
 #player-battlefield-area .card.card-tapped,
 #opponent-battlefield-area .card.card-tapped {
-    transform-origin: center center;
+    transform-origin: center bottom;
     transform: rotate(90deg) scale(0.8);
     cursor: default;
 }
@@ -449,7 +449,7 @@ footer {
 /* Evita che l'hover sposti/ingrandisca la carta tappata */
 #player-battlefield-area .card.card-tapped:hover,
 #opponent-battlefield-area .card.card-tapped:hover {
-    transform-origin: center center;
+    transform-origin: center bottom;
     transform: rotate(90deg) scale(0.8);
     z-index: 1;
 }

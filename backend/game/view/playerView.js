@@ -26,10 +26,14 @@ export function getPlayerView(match, playerKey) {
     }
   }
 
+  // Invia il campo con ogni carta esplicitamente (incluso tapped) per il combat
+  const youField = (you.field || []).map((c) => ({ ...c, tapped: !!c.tapped }));
+
   return {
     matchId: match.id,
     you: {
       ...you,
+      field: youField,
       youAre: playerKey,
       deckCount: you.deck.length,
       maxCardsPlayableThisMain: you.maxCardsPlayableThisMain ?? 0,

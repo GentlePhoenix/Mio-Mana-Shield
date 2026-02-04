@@ -59,9 +59,16 @@ export function resolveSpell(match, playerKey, card, targets = []) {
     }
 
     case "board_wipe": {
-      const toGraveyard = [...(enemy.field || [])];
+      // Uccide tutte le creature in tutti i campi: sia del giocatore che dell'avversario
+      const playerToGY = [...(player.field || [])];
+      player.field = [];
+      playerToGY.forEach(c => {
+        c.zone = "graveyard";
+        player.graveyard.push(c);
+      });
+      const enemyToGY = [...(enemy.field || [])];
       enemy.field = [];
-      toGraveyard.forEach(c => {
+      enemyToGY.forEach(c => {
         c.zone = "graveyard";
         enemy.graveyard.push(c);
       });

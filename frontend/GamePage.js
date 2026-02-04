@@ -380,14 +380,44 @@ function setupCombatPhase(state) {
     }
 
     const myFieldCards = playerBattlefield.querySelectorAll(".card[data-instance-id]");
+    const opponentShields = opponentShieldsArea.querySelectorAll(".shield-card");
+    const updateShieldsTargetable = () => {
+        opponentShields.forEach(shieldEl => {
+            if (selectedAttackerInstanceId) {
+                shieldEl.classList.add("opponent-shield-targetable");
+                shieldEl.style.cursor = "pointer";
+            } else {
+                shieldEl.classList.remove("opponent-shield-targetable");
+                shieldEl.style.cursor = "";
+            }
+        });
+    };
+    opponentShields.forEach(shieldEl => {
+        const targetShieldId = shieldEl.dataset.cardId;
+        shieldEl.onclick = () => {
+            if (!selectedAttackerInstanceId || !matchId || !targetShieldId) return;
+            socket.emit("attackShield", {
+                matchId,
+                attackerInstanceId: selectedAttackerInstanceId,
+                targetShieldInstanceId: targetShieldId
+            });
+            selectedAttackerInstanceId = null;
+            playerBattlefield.querySelectorAll(".card-attacker-selected").forEach(c => c.classList.remove("card-attacker-selected"));
+            updateShieldsTargetable();
+            hideAttackArrow();
+        };
+        shieldEl.onmouseenter = () => {
+            if (!selectedAttackerInstanceId) return;
+            const attackerEl = playerBattlefield.querySelector(`.card[data-instance-id="${selectedAttackerInstanceId}"]`);
+            if (attackerEl) updateAttackArrow(attackerEl, shieldEl);
+        };
+        shieldEl.onmouseleave = () => hideAttackArrow();
+    });
     myFieldCards.forEach(cardEl => {
         const instanceId = cardEl.dataset.instanceId;
         const card = state.you?.field?.find(c => c.instanceId === instanceId);
         // Può attaccare solo se NON è tappata e non ha summoning sickness (a meno che non abbia Agility)
-        const canAttack =
-            card &&
-            !card.tapped &&
-            (!card.summoningSickness || hasAgility(card));
+        const canAttack = card && !card.tapped && (!card.summoningSickness || hasAgility(card));
         if (!canAttack) return;
         cardEl.classList.remove("card-attacker-selected");
         cardEl.style.cursor = "pointer";
@@ -403,31 +433,10 @@ function setupCombatPhase(state) {
                 cardEl.classList.add("card-attacker-selected");
                 hideAttackArrow();
             }
+            updateShieldsTargetable();
         };
     });
-
-    const opponentShields = opponentShieldsArea.querySelectorAll(".shield-card");
-    opponentShields.forEach(shieldEl => {
-        shieldEl.classList.add("opponent-shield-targetable");
-        const targetShieldId = shieldEl.dataset.cardId;
-        shieldEl.onclick = () => {
-            if (!selectedAttackerInstanceId || !matchId || !targetShieldId) return;
-            socket.emit("attackShield", {
-                matchId,
-                attackerInstanceId: selectedAttackerInstanceId,
-                targetShieldInstanceId: targetShieldId
-            });
-            selectedAttackerInstanceId = null;
-            playerBattlefield.querySelectorAll(".card-attacker-selected").forEach(c => c.classList.remove("card-attacker-selected"));
-            hideAttackArrow();
-        };
-        shieldEl.onmouseenter = () => {
-            if (!selectedAttackerInstanceId) return;
-            const attackerEl = playerBattlefield.querySelector(`.card[data-instance-id="${selectedAttackerInstanceId}"]`);
-            if (attackerEl) updateAttackArrow(attackerEl, shieldEl);
-        };
-        shieldEl.onmouseleave = () => hideAttackArrow();
-    });
+    updateShieldsTargetable();
 }
 
 // =====================
