@@ -49,6 +49,9 @@ let coinTossBannerShown = false;
 let lastMatchState = null;
 let selectedAttackerInstanceId = null;
 
+/** Modalità selezione bersaglio per Removal/Double-Removal: { instanceId, type, selectedTargets[] } o null */
+let pendingRemovalTargeting = null;
+
 // Richiesta match al server
 socket.emit("findMatch", { user: currentUser });
 
@@ -266,6 +269,15 @@ function renderMatchState(state) {
     } else {
         hideBrokenShieldModal();
     }
+
+    // Removal targeting: annulla se non è il nostro turno; altrimenti riattacca listener alle creature avversarie
+    if (!isMyTurn && pendingRemovalTargeting) cancelRemovalTargeting();
+    if (pendingRemovalTargeting) {
+        setupOpponentCreaturesForRemovalTargeting();
+        showRemovalTargetingBanner();
+    } else {
+        hideRemovalTargetingBanner();
+    }
 }
 
 // =====================
@@ -424,7 +436,9 @@ function showBrokenShieldModal(pending, enemyField) {
     const card = pending?.card;
     const canPlayForFree = pending?.canPlayForFree === true;
     const needsTargets = canPlayForFree && card && ["single-removals", "double-removals"].includes(card.type);
-    const requiredTargetCount = card?.type === "double-removals" ? 2 : 1;
+    const isDoubleRemoval = card?.type === "double-removals";
+    const requiredTargetCount = isDoubleRemoval ? 2 : 1; // double = "up to 2" (0–2), single = exactly 1
+    const maxTargetCount = isDoubleRemoval ? 2 : 1;
 
     cardContainer.innerHTML = "";
     if (card) {
@@ -440,8 +454,8 @@ function showBrokenShieldModal(pending, enemyField) {
     if (needsTargets && enemyField && enemyField.length > 0) {
         if (targetsWrap) targetsWrap.classList.remove("hidden");
         const label = document.querySelector(".broken-shield-target-label");
-        if (label) label.textContent = requiredTargetCount === 2
-            ? "Select 2 opponent creatures to target:"
+        if (label) label.textContent = isDoubleRemoval
+            ? "Select 1 or 2 opponent creatures to target:"
             : "Select 1 opponent creature to target:";
         targetList.innerHTML = "";
         enemyField.forEach(c => {
@@ -455,7 +469,7 @@ function showBrokenShieldModal(pending, enemyField) {
                 if (idx >= 0) {
                     brokenShieldSelectedTargets.splice(idx, 1);
                     wrap.classList.remove("selected");
-                } else if (brokenShieldSelectedTargets.length < requiredTargetCount) {
+                } else if (brokenShieldSelectedTargets.length < maxTargetCount) {
                     brokenShieldSelectedTargets.push(c.instanceId);
                     wrap.classList.add("selected");
                 }
@@ -469,9 +483,16 @@ function showBrokenShieldModal(pending, enemyField) {
     playBtn.onclick = () => {
         if (!matchId) return;
         if (canPlayForFree) {
-            if (needsTargets && brokenShieldSelectedTargets.length !== requiredTargetCount) {
-                alert(requiredTargetCount === 2 ? "Select 2 opponent creatures." : "Select 1 opponent creature.");
-                return;
+            const n = (brokenShieldSelectedTargets || []).length;
+            if (needsTargets) {
+                if (isDoubleRemoval && (n < 1 || n > 2)) {
+                    alert("Select 1 or 2 opponent creatures.");
+                    return;
+                }
+                if (!isDoubleRemoval && n !== 1) {
+                    alert("Select 1 opponent creature.");
+                    return;
+                }
             }
             const targets = (brokenShieldSelectedTargets || []).map(id => ({ id, instanceId: id }));
             socket.emit("resolveBrokenShield", { matchId, choice: "play", targets });
@@ -534,6 +555,9 @@ function createCardElement(card, clickable = false, hidden = false, manaPhaseSac
         if (clickable) {
             if (manaPhaseSacrifice) {
                 cardEl.addEventListener('click', () => sacrificeCardForManaWithAnimation(cardEl));
+            } else if (card.type === 'single-removals' || card.type === 'double-removals') {
+                cardEl.addEventListener('click', () => startRemovalTargeting(card));
+                cardEl.draggable = false;
             } else {
                 cardEl.addEventListener('click', () => playCard(cardEl));
                 cardEl.draggable = true;
@@ -563,12 +587,105 @@ function sacrificeCardForManaWithAnimation(cardEl) {
 // =====================
 // GIOCA CARTA (click o drop in campo)
 // =====================
-function playCard(cardElementOrInstanceId) {
+function playCard(cardElementOrInstanceId, targets = []) {
     const instanceId = typeof cardElementOrInstanceId === 'string'
         ? cardElementOrInstanceId
-        : cardElementOrInstanceId.dataset.instanceId;
+        : cardElementOrInstanceId?.dataset?.instanceId;
     if (!instanceId || !matchId) return;
-    socket.emit("playCard", { matchId, instanceId, targets: [] });
+    socket.emit("playCard", { matchId, instanceId, targets: targets || [] });
+}
+
+// =====================
+// REMOVAL / DOUBLE-REMOVAL: selezione bersaglio (clicca una creatura avversaria)
+// =====================
+function startRemovalTargeting(card) {
+    if (!lastMatchState || !matchId) return;
+    const enemyField = lastMatchState.enemy?.field ?? [];
+    const isDoubleRemoval = card.type === 'double-removals';
+    if (enemyField.length < 1) {
+        alert("L'avversario non ha creature da bersagliare.");
+        return;
+    }
+    pendingRemovalTargeting = { instanceId: card.instanceId, type: card.type, selectedTargets: [] };
+    setupOpponentCreaturesForRemovalTargeting();
+    showRemovalTargetingBanner();
+}
+
+function setupOpponentCreaturesForRemovalTargeting() {
+    if (!pendingRemovalTargeting || !opponentBattlefield) return;
+    const isDoubleRemoval = pendingRemovalTargeting.type === 'double-removals';
+    const maxTargets = isDoubleRemoval ? 2 : 1;
+    const children = opponentBattlefield.querySelectorAll('.card[data-instance-id]');
+    children.forEach(el => {
+        el.classList.add('removal-targetable');
+        el.style.cursor = 'pointer';
+        const instanceId = el.dataset.instanceId;
+        el.onclick = (e) => {
+            e.stopPropagation();
+            if (!pendingRemovalTargeting) return;
+            if (pendingRemovalTargeting.selectedTargets.includes(instanceId)) {
+                pendingRemovalTargeting.selectedTargets = pendingRemovalTargeting.selectedTargets.filter(id => id !== instanceId);
+                el.classList.remove('removal-target-selected');
+            } else if (pendingRemovalTargeting.selectedTargets.length < maxTargets) {
+                pendingRemovalTargeting.selectedTargets.push(instanceId);
+                el.classList.add('removal-target-selected');
+            }
+            // Entrambe removal e double-removal richiedono Conferma (non si può giocare con 0 bersagli)
+        };
+    });
+}
+
+function showRemovalTargetingBanner() {
+    const banner = document.getElementById('removal-targeting-banner');
+    const textEl = document.getElementById('removal-targeting-text');
+    const cancelBtn = document.getElementById('removal-targeting-cancel-btn');
+    const confirmBtn = document.getElementById('removal-targeting-confirm-btn');
+    if (!banner || !textEl) return;
+    const isDoubleRemoval = pendingRemovalTargeting?.type === 'double-removals';
+    textEl.textContent = isDoubleRemoval
+        ? "Seleziona 1 o 2 creature avversarie da bersagliare (poi Conferma)"
+        : "Seleziona 1 creatura avversaria da bersagliare (poi Conferma)";
+    banner.classList.remove('hidden');
+    if (confirmBtn) {
+        confirmBtn.classList.remove('hidden');
+        confirmBtn.onclick = confirmRemovalTargeting;
+    }
+    if (cancelBtn) cancelBtn.onclick = cancelRemovalTargeting;
+}
+
+function confirmRemovalTargeting() {
+    if (!pendingRemovalTargeting || !matchId) return;
+    const selected = pendingRemovalTargeting.selectedTargets || [];
+    const isDoubleRemoval = pendingRemovalTargeting.type === 'double-removals';
+    const minTargets = 1;
+    const maxTargets = isDoubleRemoval ? 2 : 1;
+    if (selected.length < minTargets || selected.length > maxTargets) {
+        alert(isDoubleRemoval
+            ? "Seleziona 1 o 2 creature avversarie (non puoi giocarla con 0 bersagli)."
+            : "Seleziona 1 creatura avversaria (non puoi giocarla con 0 bersagli).");
+        return;
+    }
+    const targets = selected.map(id => ({ id, instanceId: id }));
+    socket.emit('playCard', { matchId, instanceId: pendingRemovalTargeting.instanceId, targets });
+    cancelRemovalTargeting();
+}
+
+function hideRemovalTargetingBanner() {
+    const banner = document.getElementById('removal-targeting-banner');
+    if (banner) banner.classList.add('hidden');
+}
+
+function cancelRemovalTargeting() {
+    pendingRemovalTargeting = null;
+    hideRemovalTargetingBanner();
+    if (opponentBattlefield) {
+        const children = opponentBattlefield.querySelectorAll('.card');
+        children.forEach(el => {
+            el.classList.remove('removal-targetable', 'removal-target-selected');
+            el.onclick = null;
+            el.style.cursor = '';
+        });
+    }
 }
 
 // Zona campo giocatore: drop per giocare la carta (centrata sopra gli scudi)

@@ -794,7 +794,7 @@
       "id": "074",
       "name": "Double Removal",
       "type": "double-removals",
-      "effect": "Kill two creatures",
+      "effect": "Kill up to two creatures",
       "image": "../backend/uploads/double-removal-1769763113635.png",
       "background": "../backend/uploads/mana-shield-front-card-background-red-1769769217496.png"
     },

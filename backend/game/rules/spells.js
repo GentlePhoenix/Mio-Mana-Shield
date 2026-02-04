@@ -6,7 +6,7 @@ export function getSpellEffect(card) {
   const type = (card.type || "").toLowerCase();
   if (eff.includes("draw") || type === "cards-draw") return "draw_cards";
   if (eff.includes("kill all") || type === "board-wipes") return "board_wipe";
-  if (eff.includes("kill two") || type === "double-removals") return "damage_creature"; // 2 targets
+  if (eff.includes("kill up to two") || eff.includes("kill two") || type === "double-removals") return "damage_creature"; // up to 2 targets
   if (eff.includes("kill a creature") || eff.includes("damage") || type === "single-removals") return "damage_creature";
   if (eff.includes("damage_player") || eff.includes("player")) return "damage_player";
   return card.effect || null;
@@ -34,12 +34,16 @@ export function resolveSpell(match, playerKey, card, targets = []) {
     }
 
     case "damage_creature": {
-      const count = (card.type === "double-removals" || (card.effect || "").toLowerCase().includes("two")) ? 2 : 1;
-      const toUse = targets.slice(0, count);
-      if (toUse.length < count) {
-        throw new Error(`This spell requires ${count} creature target(s)`);
+      const effLower = (card.effect || "").toLowerCase();
+      const isUpToTwo = card.type === "double-removals" || effLower.includes("up to two");
+      const maxCount = (card.type === "double-removals" || effLower.includes("two")) ? 2 : 1;
+      const minCount = isUpToTwo ? 1 : maxCount; // double-removal: 1 o 2 bersagli (non 0)
+      const toUse = targets.slice(0, maxCount);
+      if (toUse.length < minCount) {
+        throw new Error(`This spell requires ${minCount} to ${maxCount} creature target(s)`);
       }
-      const value = card.value ?? 0;
+      const isKill = effLower.includes("kill") || card.type === "single-removals" || card.type === "double-removals";
+      const value = card.value ?? (isKill ? 9999 : 0); // removal "Kill" = danno letale se value non impostato
       for (const t of toUse) {
         const targetId = t?.id ?? t?.instanceId;
         const creature = enemy.field.find(c => c.instanceId === targetId);

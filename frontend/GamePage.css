@@ -1116,6 +1116,86 @@ footer {
     min-width: 160px;
 }
 
+/* Banner selezione bersaglio Removal / Double-Removal */
+.removal-targeting-banner {
+    position: fixed;
+    bottom: 18vh;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5000;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 24px;
+    background: rgba(0, 7, 36, 0.95);
+    border: 2px solid gold;
+    border-radius: 12px;
+    box-shadow: 0 0 24px rgba(255, 215, 0, 0.4);
+    pointer-events: auto;
+}
+
+.removal-targeting-banner.hidden {
+    display: none;
+}
+
+.removal-targeting-text {
+    margin: 0;
+    font-size: 0.95rem;
+    color: gold;
+}
+
+.removal-targeting-confirm-btn {
+    padding: 8px 16px;
+    font-family: 'Cinzel', serif;
+    font-weight: 600;
+    color: rgba(0, 7, 36, 1);
+    background: #2d8a4e;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.removal-targeting-confirm-btn:hover {
+    background: #3ba35e;
+}
+
+.removal-targeting-confirm-btn.hidden {
+    display: none;
+}
+
+.removal-targeting-cancel-btn {
+    padding: 8px 16px;
+    font-family: 'Cinzel', serif;
+    font-weight: 600;
+    color: rgba(0, 7, 36, 1);
+    background: gold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.removal-targeting-cancel-btn:hover {
+    background: #ffdd44;
+}
+
+/* Creature avversarie selezionabili come bersaglio removal */
+.card.removal-targetable {
+    outline: 2px solid rgba(255, 215, 0, 0.6);
+    outline-offset: 2px;
+    transition: outline 0.2s, box-shadow 0.2s;
+}
+
+.card.removal-targetable:hover {
+    outline-color: gold;
+    box-shadow: 0 0 16px rgba(255, 215, 0, 0.6);
+}
+
+.card.removal-target-selected {
+    outline: 3px solid gold;
+    outline-offset: 2px;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.9);
+}
+
 .discard-empty-text {
     font-size: 0.9rem;
     opacity: 0.85;
