@@ -29,6 +29,10 @@ export function getPlayerView(match, playerKey) {
   // Invia il campo con ogni carta esplicitamente (incluso tapped) per il combat
   const youField = (you.field || []).map((c) => ({ ...c, tapped: !!c.tapped }));
 
+  const stack = match.stack || [];
+  const canRespond = stack.length > 0 && match.turn !== playerKey;
+  const floatingMana = you.floatingMana ?? 0;
+
   return {
     matchId: match.id,
     you: {
@@ -38,9 +42,11 @@ export function getPlayerView(match, playerKey) {
       deckCount: you.deck.length,
       maxCardsPlayableThisMain: you.maxCardsPlayableThisMain ?? 0,
       cardsPlayedThisMainPhase: you.cardsPlayedThisMainPhase ?? 0,
+      floatingMana,
       pendingBrokenShield,
       pendingBlockerChoice,
-      waitingForBlocker
+      waitingForBlocker,
+      canRespond
     },
     enemy: {
       life: enemy.life,
@@ -52,6 +58,7 @@ export function getPlayerView(match, playerKey) {
       hand: Array(enemy.hand.length).fill({ hidden: true })
     },
     phase: match.phase,
-    turn: match.turn
+    turn: match.turn,
+    stack: stack.map((item) => ({ card: item.card, playerKey: item.playerKey }))
   };
 }

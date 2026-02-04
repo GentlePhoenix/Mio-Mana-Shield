@@ -814,6 +814,7 @@
       "name": "Counter",
       "type": "counters",
       "effect": "Counter a spell",
+      "cost": 1,
       "image": "../backend/uploads/counter-1769763342466.png",
       "background": "../backend/uploads/mana-shield-front-card-background-blue-1769769137032.png"
     },

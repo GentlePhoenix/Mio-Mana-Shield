@@ -9,6 +9,7 @@ export function getSpellEffect(card) {
   if (eff.includes("kill up to two") || eff.includes("kill two") || type === "double-removals") return "damage_creature"; // up to 2 targets
   if (eff.includes("kill a creature") || eff.includes("damage") || type === "single-removals") return "damage_creature";
   if (eff.includes("damage_player") || eff.includes("player")) return "damage_player";
+  if (eff.includes("counter") || type === "counters") return "counter_spell";
   return card.effect || null;
 }
 
@@ -84,6 +85,10 @@ export function resolveSpell(match, playerKey, card, targets = []) {
       }
       break;
     }
+
+    case "counter_spell":
+      // Le carte Counter si usano solo come risposta (playCounter), non si risolvono qui
+      break;
 
     default:
       throw new Error("Unknown spell effect: " + (effect || card.effect));

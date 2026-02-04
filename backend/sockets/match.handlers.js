@@ -7,6 +7,8 @@ import { attackShield } from "../game/actions/attackShield.js";
 import { chooseBlocker } from "../game/actions/chooseBlocker.js";
 import { resolveBrokenShield } from "../game/actions/resolveBrokenShield.js";
 import { sacrificeCardForMana } from "../game/actions/sacrificeCardForMana.js";
+import { playCounter } from "../game/actions/playCounter.js";
+import { resolveStack } from "../game/actions/resolveStack.js";
 import { nextPhase } from "../game/turn.engine.js";
 import { surrender } from "../game/actions/surrender.js";
 
@@ -133,6 +135,36 @@ export default function registerMatchHandlers(io, socket) {
   });
 
   /**
+   * ▶ PLAY COUNTER (nel turno avversario, con mana accumulato)
+   */
+  socket.on("playCounter", ({ matchId, instanceId }) => {
+    try {
+      const { match, playerKey } = getContext(matchId);
+
+      playCounter(match, playerKey, instanceId);
+
+      broadcastState(match);
+    } catch (err) {
+      socket.emit("error", { message: String(err) });
+    }
+  });
+
+  /**
+   * ▶ RESOLVE STACK (passa priorità: risolvi la carta sullo stack)
+   */
+  socket.on("resolveStack", ({ matchId }) => {
+    try {
+      const { match, playerKey } = getContext(matchId);
+
+      resolveStack(match, playerKey);
+
+      broadcastState(match);
+    } catch (err) {
+      socket.emit("error", { message: String(err) });
+    }
+  });
+
+  /**
    * ▶ END PHASE
    */
   socket.on("endPhase", ({ matchId }) => {
@@ -149,6 +181,10 @@ export default function registerMatchHandlers(io, socket) {
 
       if (match.pendingBlockerChoice) {
         throw new Error("The defender must choose a blocker or pass first.");
+      }
+
+      if (match.stack && match.stack.length > 0) {
+        throw new Error("L'avversario deve prima rispondere allo stack (contro o risolvi).");
       }
 
       nextPhase(match);

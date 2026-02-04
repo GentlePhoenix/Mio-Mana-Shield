@@ -19,7 +19,8 @@ function createPlayer({ socket, user }) {
     deck: [],
     manaSacrificedThisPhase: false,
     maxCardsPlayableThisMain: 0,
-    cardsPlayedThisMainPhase: 0
+    cardsPlayedThisMainPhase: 0,
+    floatingMana: 0
   };
 }
 

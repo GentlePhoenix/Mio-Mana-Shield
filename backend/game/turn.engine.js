@@ -3,8 +3,12 @@ export function nextPhase(match) {
   const idx = order.indexOf(match.phase);
 
   if (idx < order.length - 1) {
-    match.phase = order[idx + 1];
     const activePlayer = match.players[match.turn];
+    // Passando dalla main senza spendere tutto il mana: accumula come "floating" per controbattere nel turno avversario
+    if (match.phase === "main") {
+      activePlayer.floatingMana = activePlayer.mana ?? 0;
+    }
+    match.phase = order[idx + 1];
     if (match.phase === "mana") {
       activePlayer.manaSacrificedThisPhase = false;
     }

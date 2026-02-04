@@ -152,6 +152,12 @@ function renderMatchState(state) {
     if (phaseIndicatorTurn) phaseIndicatorTurn.textContent = isMyTurn ? "Your turn" : "Opponent's turn";
 
     if (playerManaValueEl) playerManaValueEl.textContent = state.you?.mana ?? 0;
+    const playerFloatingEl = document.getElementById('player-floating-mana');
+    if (playerFloatingEl) {
+        const fm = state.you?.floatingMana ?? 0;
+        playerFloatingEl.textContent = fm > 0 ? ` (accumulato: ${fm})` : '';
+        playerFloatingEl.classList.toggle('hidden', fm <= 0);
+    }
     if (opponentManaValueEl) opponentManaValueEl.textContent = state.enemy?.mana ?? 0;
 
     updateDiscardPiles(state);
@@ -159,8 +165,9 @@ function renderMatchState(state) {
     lastMatchState = state;
 
     const nextPhaseBtn = document.getElementById("next-phase-btn");
+    const hasStack = (state.stack || []).length > 0;
     if (nextPhaseBtn) {
-        if (isMyTurn) {
+        if (isMyTurn && !hasStack) {
             nextPhaseBtn.classList.remove("hidden");
             nextPhaseBtn.onclick = () => {
                 if (!matchId) return;
@@ -193,9 +200,22 @@ function renderMatchState(state) {
     // =======================
     // PLAYER
     // =======================
+    const canRespond = state.you?.canRespond === true;
+    const floatingMana = state.you?.floatingMana ?? 0;
     const isManaPhaseSacrifice = state.phase === 'mana' && state.turn === state.you?.youAre && !state.you?.manaSacrificedThisPhase;
     (state.you?.hand ?? []).forEach((card, index) => {
-        const cardEl = createCardElement(card, true, false, isManaPhaseSacrifice);
+        let clickable = false;
+        let responseCounter = false;
+        if (canRespond) {
+            const counterCost = card.cost ?? 1;
+            const canPlayCounter = (card.type || '').toLowerCase() === 'counters' && floatingMana >= counterCost;
+            clickable = canPlayCounter;
+            responseCounter = true;
+        } else {
+            clickable = true;
+            responseCounter = false;
+        }
+        const cardEl = createCardElement(card, clickable, false, isManaPhaseSacrifice && !canRespond, responseCounter);
         const isNewlyDrawn = index >= firstNewCardIndex && newCardsCount > 0;
         if (isNewlyDrawn) {
             cardEl.classList.add('card-just-drawn');
@@ -203,6 +223,28 @@ function renderMatchState(state) {
         }
         playerHand.appendChild(cardEl);
     });
+
+    // Banner stack: controbattere o lasciare risolvere (solo se tocca a te rispondere)
+    const stackResponseBanner = document.getElementById('stack-response-banner');
+    const stackResponseText = document.getElementById('stack-response-text');
+    const stackResponseHint = document.getElementById('stack-response-hint');
+    const stackResolveBtn = document.getElementById('stack-resolve-btn');
+    if (stackResponseBanner) {
+        if (canRespond && (state.stack || []).length > 0) {
+            stackResponseBanner.classList.remove('hidden');
+            const top = state.stack[state.stack.length - 1];
+            if (stackResponseText) stackResponseText.textContent = top?.card?.name ? `Sullo stack: "${top.card.name}"` : 'L\'avversario ha giocato una carta sullo stack.';
+            if (stackResponseHint) stackResponseHint.textContent = `Usa una carta Counter (hai ${floatingMana} mana accumulato) per neutralizzarla, oppure lascia risolvere.`;
+            if (stackResolveBtn) {
+                stackResolveBtn.onclick = () => {
+                    if (!matchId) return;
+                    socket.emit('resolveStack', { matchId });
+                };
+            }
+        } else {
+            stackResponseBanner.classList.add('hidden');
+        }
+    }
 
     state.you.field.forEach(card => {
         const cardEl = createCardElement(card, false);
@@ -592,7 +634,7 @@ function hideBrokenShieldModal() {
 // =====================
 // CREA ELEMENTO CARTA
 // =====================
-function createCardElement(card, clickable = false, hidden = false, manaPhaseSacrifice = false) {
+function createCardElement(card, clickable = false, hidden = false, manaPhaseSacrifice = false, responseCounter = false) {
     const cardEl = document.createElement('div');
     // Base class per tutte le carte
     let baseClass = 'card';
@@ -625,7 +667,9 @@ function createCardElement(card, clickable = false, hidden = false, manaPhaseSac
             </div>
         `;
         if (clickable) {
-            if (manaPhaseSacrifice) {
+            if (responseCounter) {
+                cardEl.addEventListener('click', () => playCounter(card.instanceId));
+            } else if (manaPhaseSacrifice) {
                 cardEl.addEventListener('click', () => sacrificeCardForManaWithAnimation(cardEl));
             } else if (card.type === 'single-removals' || card.type === 'double-removals') {
                 cardEl.addEventListener('click', () => startRemovalTargeting(card));
@@ -665,6 +709,14 @@ function playCard(cardElementOrInstanceId, targets = []) {
         : cardElementOrInstanceId?.dataset?.instanceId;
     if (!instanceId || !matchId) return;
     socket.emit("playCard", { matchId, instanceId, targets: targets || [] });
+}
+
+// =====================
+// CONTROBATTI (nel turno avversario, con mana accumulato)
+// =====================
+function playCounter(instanceId) {
+    if (!instanceId || !matchId) return;
+    socket.emit("playCounter", { matchId, instanceId });
 }
 
 // =====================

@@ -1,9 +1,37 @@
 import { validatePlayCard } from "../rules/validation.js";
 import { resolveSpell } from "../rules/spells.js";
 
+/**
+ * Risolve l'elemento in cima allo stack (creatura in campo, spell effetto + cimitero).
+ */
+export function resolveStackTop(match) {
+  const item = match.stack.pop();
+  if (!item) return;
+  const { card, playerKey, targets } = item;
+  const player = match.players[playerKey];
+
+  if (card.type === "creatures") {
+    card.zone = "field";
+    card.tapped = false;
+    card.summoningSickness = true;
+    card.damage = 0;
+    player.field.push(card);
+    return;
+  }
+
+  // SPELL
+  resolveSpell(match, playerKey, card, targets || []);
+  card.zone = "graveyard";
+  player.graveyard.push(card);
+}
+
 export function playCard(match, playerKey, instanceId, targets = []) {
   const player = match.players[playerKey];
-  const enemyKey = playerKey === "p1" ? "p2" : "p1";
+
+  if (!match.stack) match.stack = [];
+  if (match.stack.length > 0) {
+    throw new Error("Attendi che l'avversario risponda (contro o risolvi)");
+  }
 
   const card = validatePlayCard(match, playerKey, instanceId);
 
@@ -17,27 +45,6 @@ export function playCard(match, playerKey, instanceId, targets = []) {
   // rimuovi dalla mano
   player.hand = player.hand.filter(c => c.instanceId !== instanceId);
 
-  // CREATURE
-  if (card.type === "creatures") {
-    card.zone = "field";
-    // Entra STAPpata ma con summoning sickness: non potrà attaccare
-    // finché non passerà un turno (a meno che non abbia Agility).
-    card.tapped = false;
-    card.summoningSickness = true;
-    card.damage = 0;
-
-    player.field.push(card);
-    return;
-  }
-
-  // SPELL (inclusi single-removals, double-removals, board-wipes, cards-draw, ecc.)
-  if (card.type !== "creatures") {
-    resolveSpell(match, playerKey, card, targets);
-    card.zone = "graveyard";
-    player.graveyard.push(card);
-    return;
-  }
-
-  throw new Error("Unknown card type");
+  // Metti sulla pila di risoluzione (stack): l'avversario può controbattere o lasciare risolvere
+  match.stack.push({ card, playerKey, targets: targets || [] });
 }
-

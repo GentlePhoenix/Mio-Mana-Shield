@@ -33,6 +33,7 @@
     <div id="player-mana-indicator" class="mana-indicator player-mana-indicator" aria-live="polite">
         <span class="mana-indicator-label">Mana Level</span>
         <span id="player-mana-value" class="mana-indicator-value">0</span>
+        <span id="player-floating-mana" class="player-floating-mana hidden" aria-hidden="true"></span>
         <span class="mana-indicator-suffix">YOU</span>
     </div>
     <div id="attack-arrow-overlay" class="attack-arrow-overlay hidden" aria-hidden="true">
@@ -157,6 +158,12 @@
             <button type="button" id="broken-shield-play-btn" class="coin-toss-banner-btn broken-shield-btn">Play for free (reveal)</button>
             <button type="button" id="broken-shield-hand-btn" class="coin-toss-banner-btn broken-shield-btn">Add to hand</button>
         </div>
+    </div>
+    <!-- Banner stack: avversario ha giocato una carta, puoi controbattere o lasciare risolvere -->
+    <div id="stack-response-banner" class="stack-response-banner hidden" aria-live="polite">
+        <p id="stack-response-text" class="stack-response-text">L'avversario ha giocato una carta sullo stack.</p>
+        <p id="stack-response-hint" class="stack-response-hint">Usa una carta Counter (mana accumulato) per neutralizzarla, oppure lascia risolvere.</p>
+        <button type="button" id="stack-resolve-btn" class="stack-resolve-btn">Lascia risolvere</button>
     </div>
     <!-- Banner selezione bersaglio per Removal / Double-Removal -->
     <div id="removal-targeting-banner" class="removal-targeting-banner hidden" aria-live="polite">

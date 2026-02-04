@@ -811,6 +811,12 @@ footer {
     transform: scale(1.05);
 }
 
+.player-floating-mana {
+    font-size: 0.85em;
+    color: rgba(255, 255, 255, 0.85);
+    margin-left: 4px;
+}
+
 .next-phase-btn.hidden {
     display: none;
 }
@@ -1176,6 +1182,56 @@ footer {
 
 .removal-targeting-cancel-btn:hover {
     background: #ffdd44;
+}
+
+/* Banner stack: controbattere o lasciare risolvere */
+.stack-response-banner {
+    position: fixed;
+    bottom: 18vh;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 24px;
+    background: rgba(0, 7, 36, 0.95);
+    border: 2px solid #4a9eff;
+    border-radius: 12px;
+    box-shadow: 0 0 24px rgba(74, 158, 255, 0.4);
+    pointer-events: auto;
+}
+
+.stack-response-banner.hidden {
+    display: none;
+}
+
+.stack-response-text {
+    margin: 0;
+    font-size: 1rem;
+    color: #8ecaff;
+}
+
+.stack-response-hint {
+    margin: 0;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.stack-resolve-btn {
+    padding: 8px 20px;
+    font-family: 'Cinzel', serif;
+    font-weight: 600;
+    color: rgba(0, 7, 36, 1);
+    background: #4a9eff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.stack-resolve-btn:hover {
+    background: #6bb3ff;
 }
 
 /* Creature avversarie selezionabili come bersaglio removal */
