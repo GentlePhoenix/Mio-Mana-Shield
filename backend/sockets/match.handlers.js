@@ -222,6 +222,8 @@ export default function registerMatchHandlers(io, socket) {
    */
   socket.on("reconnectMatch", ({ matchId, userId }) => {
     try {
+      // SECURITY: Do not trust userId from client. Require a session/token and
+      // verify the socket owns that user before allowing reconnection.
       const match = matches.get(matchId);
       if (!match) throw new Error("Match not found");
 
