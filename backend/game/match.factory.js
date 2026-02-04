@@ -1,7 +1,7 @@
 import { uuid } from "../utils/uuid.js";
 import { shuffle } from "../utils/shuffle.js";
 
-const INITIAL_LIFE = 20;
+const INITIAL_LIFE = 1;
 const INITIAL_HAND_SIZE = 7;
 const SHIELDS_COUNT = 5;
 

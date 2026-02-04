@@ -166,8 +166,9 @@ function renderMatchState(state) {
 
     const nextPhaseBtn = document.getElementById("next-phase-btn");
     const hasStack = (state.stack || []).length > 0;
+    const blockEndPhase = state.you?.blockEndPhase === true;
     if (nextPhaseBtn) {
-        if (isMyTurn && !hasStack) {
+        if (isMyTurn && !hasStack && !blockEndPhase) {
             nextPhaseBtn.classList.remove("hidden");
             nextPhaseBtn.onclick = () => {
                 if (!matchId) return;
@@ -264,7 +265,8 @@ function renderMatchState(state) {
     });
 
     if (playerDeckCounter) playerDeckCounter.textContent = state.you.deckCount;
-    if (playerHealthEl) playerHealthEl.textContent = state.you.life;
+    // Vita non mostrata (1 per giocatore, vittoria per attacco diretto)
+    if (playerHealthEl) { playerHealthEl.textContent = ""; playerHealthEl.classList.add("hidden"); }
 
     // =======================
     // OPPONENT
@@ -290,7 +292,7 @@ function renderMatchState(state) {
     setupCombatPhase(state);
 
     if (opponentDeckCounter) opponentDeckCounter.textContent = state.enemy.deckCount;
-    if (opponentHealthEl) opponentHealthEl.textContent = state.enemy.life;
+    if (opponentHealthEl) { opponentHealthEl.textContent = ""; opponentHealthEl.classList.add("hidden"); }
 
     // Carte in mano avversario: coperte con dorso Mana Shield
     opponentHand.innerHTML = '';
@@ -418,11 +420,18 @@ function setupCombatPhase(state) {
     if (!inCombat) {
         playerBattlefield.querySelectorAll(".card-attacker-selected").forEach(el => el.classList.remove("card-attacker-selected"));
         opponentShieldsArea.querySelectorAll(".opponent-shield-targetable").forEach(el => el.classList.remove("opponent-shield-targetable"));
+        const oppProfile = document.getElementById("opponent-profile");
+        if (oppProfile) {
+            oppProfile.classList.remove("opponent-direct-attack-target");
+            oppProfile.style.cursor = "";
+            oppProfile.onclick = null;
+        }
         return;
     }
 
     const myFieldCards = playerBattlefield.querySelectorAll(".card[data-instance-id]");
     const opponentShields = opponentShieldsArea.querySelectorAll(".shield-card");
+    const opponentProfileEl = document.getElementById("opponent-profile");
     const updateShieldsTargetable = () => {
         opponentShields.forEach(shieldEl => {
             if (selectedAttackerInstanceId) {
@@ -433,6 +442,25 @@ function setupCombatPhase(state) {
                 shieldEl.style.cursor = "";
             }
         });
+        // Bersaglio attacco diretto alla vita (avversario)
+        if (opponentProfileEl) {
+            if (selectedAttackerInstanceId) {
+                opponentProfileEl.classList.add("opponent-direct-attack-target");
+                opponentProfileEl.style.cursor = "pointer";
+                opponentProfileEl.onclick = () => {
+                    if (!matchId || !selectedAttackerInstanceId) return;
+                    attackWithSelected([selectedAttackerInstanceId]);
+                    selectedAttackerInstanceId = null;
+                    playerBattlefield.querySelectorAll(".card-attacker-selected").forEach(c => c.classList.remove("card-attacker-selected"));
+                    updateShieldsTargetable();
+                    hideAttackArrow();
+                };
+            } else {
+                opponentProfileEl.classList.remove("opponent-direct-attack-target");
+                opponentProfileEl.style.cursor = "";
+                opponentProfileEl.onclick = null;
+            }
+        }
     };
     opponentShields.forEach(shieldEl => {
         const targetShieldId = shieldEl.dataset.cardId;
@@ -949,12 +977,6 @@ document.getElementById('close-settings-btn').addEventListener('click', closeSet
 document.getElementById('settings-overlay').addEventListener('click', (e) => {
     if (e.target.id === 'settings-overlay') closeSettingsBanner();
 });
-function attackWithSelected(cardsInstanceIds) {
-    socket.emit("attack", {
-        matchId,
-        attackers: cardsInstanceIds
-    });
-}
 
 const musicVolumeSlider = document.getElementById('music-volume');
 const musicVolumeValue = document.getElementById('music-volume-value');

@@ -854,6 +854,25 @@ footer {
     box-shadow: 0 0 20px rgba(255, 215, 0, 0.9);
 }
 
+/* Profilo avversario come bersaglio attacco diretto alla vita (combat) */
+.opponent-direct-attack-target {
+    outline: 2px solid #e63946;
+    outline-offset: 3px;
+    box-shadow: 0 0 14px rgba(230, 57, 70, 0.7);
+    cursor: pointer;
+}
+
+.opponent-direct-attack-target:hover {
+    outline-color: #ff6b6b;
+    box-shadow: 0 0 22px rgba(230, 57, 70, 0.9);
+}
+
+/* Vita non mostrata (1 per giocatore) */
+#player-health,
+#opponent-health {
+    display: none !important;
+}
+
 /* Carta in campo selezionata come attaccante (combat) */
 .card-attacker-selected {
     outline: 3px solid gold;

@@ -33,6 +33,9 @@ export function getPlayerView(match, playerKey) {
   const canRespond = stack.length > 0 && match.turn !== playerKey;
   const floatingMana = you.floatingMana ?? 0;
 
+  // Il giocatore di turno non può passare fase finché il difensore deve agire (bloccante o scudo rotto)
+  const blockEndPhase = match.turn === playerKey && !!(match.pendingBlockerChoice || match.pendingBrokenShield);
+
   return {
     matchId: match.id,
     you: {
@@ -46,7 +49,8 @@ export function getPlayerView(match, playerKey) {
       pendingBrokenShield,
       pendingBlockerChoice,
       waitingForBlocker,
-      canRespond
+      canRespond,
+      blockEndPhase
     },
     enemy: {
       life: enemy.life,
