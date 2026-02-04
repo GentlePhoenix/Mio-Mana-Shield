@@ -1,6 +1,6 @@
 /**
  * In mana phase: sacrifice a card from hand only to gain +1 Mana-Level.
- * Every card in hand is selectable as mana.
+ * Every card in hand is selectable for mana.
  */
 export function sacrificeCardForMana(match, playerKey, instanceId) {
   const player = match.players[playerKey];
