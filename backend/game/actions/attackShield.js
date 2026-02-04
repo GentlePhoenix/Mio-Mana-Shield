@@ -17,7 +17,9 @@ export function attackShield(match, playerKey, attackerInstanceId, targetShieldI
     throw new Error("You can only attack in combat phase");
   }
 
-  const creature = player.field.find(c => c.instanceId === attackerInstanceId);
+  const aid = String(attackerInstanceId ?? "");
+  const tid = String(targetShieldInstanceId ?? "");
+  const creature = player.field.find((c) => String(c.instanceId) === aid);
   if (!creature) {
     throw new Error("Creature not found on battlefield");
   }
@@ -30,7 +32,7 @@ export function attackShield(match, playerKey, attackerInstanceId, targetShieldI
     throw new Error("Creature is tapped and cannot attack.");
   }
 
-  const shieldIndex = enemy.shields.findIndex(s => s.instanceId === targetShieldInstanceId);
+  const shieldIndex = enemy.shields.findIndex((s) => String(s.instanceId) === tid);
   if (shieldIndex === -1) {
     throw new Error("Shield not found");
   }

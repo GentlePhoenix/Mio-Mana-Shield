@@ -215,6 +215,11 @@ function renderMatchState(state) {
             mainPlaysHintEl.classList.add("hidden");
         }
     }
+    const combatHintEl = document.getElementById("phase-indicator-combat-hint");
+    if (combatHintEl) {
+        if (phaseKey === "combat" && isMyTurn) combatHintEl.classList.remove("hidden");
+        else combatHintEl.classList.add("hidden");
+    }
     if (phaseIndicatorTurn) phaseIndicatorTurn.textContent = isMyTurn ? "Your turn" : "Opponent's turn";
 
     if (playerManaValueEl) playerManaValueEl.textContent = state.you?.mana ?? 0;
@@ -534,8 +539,8 @@ function setupCombatPhase(state) {
             if (!selectedAttackerInstanceId || !matchId || !targetShieldId) return;
             socket.emit("attackShield", {
                 matchId,
-                attackerInstanceId: selectedAttackerInstanceId,
-                targetShieldInstanceId: targetShieldId
+                attackerInstanceId: String(selectedAttackerInstanceId),
+                targetShieldInstanceId: String(targetShieldId)
             });
             selectedAttackerInstanceId = null;
             playerBattlefield.querySelectorAll(".card-attacker-selected").forEach(c => c.classList.remove("card-attacker-selected"));
@@ -930,7 +935,10 @@ setupBattlefieldDropZone();
 // ATTACCO
 // =====================
 function attackWithSelected(attackersInstanceIds) {
-    socket.emit("attack", { matchId, attackers: attackersInstanceIds });
+    if (!matchId || !Array.isArray(attackersInstanceIds) || attackersInstanceIds.length === 0) return;
+    const ids = attackersInstanceIds.map((id) => String(id)).filter(Boolean);
+    if (ids.length === 0) return;
+    socket.emit("attack", { matchId, attackers: ids });
 }
 
 // =====================

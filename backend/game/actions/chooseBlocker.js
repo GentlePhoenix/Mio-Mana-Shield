@@ -11,12 +11,14 @@ export function chooseBlocker(match, defenderKey, blockerInstanceId) {
   }
 
   const attackerKey = pending.attackerKey;
+  const aid = String(pending.attackerInstanceId ?? "");
+  const tid = String(pending.targetShieldInstanceId ?? "");
   const attacker = match.players[attackerKey].field.find(
-    (c) => c.instanceId === pending.attackerInstanceId
+    (c) => String(c.instanceId) === aid
   );
   const defender = match.players[defenderKey];
   const shieldIndex = defender.shields.findIndex(
-    (s) => s.instanceId === pending.targetShieldInstanceId
+    (s) => String(s.instanceId) === tid
   );
 
   if (!attacker || shieldIndex === -1) {
@@ -38,7 +40,8 @@ export function chooseBlocker(match, defenderKey, blockerInstanceId) {
   }
 
   // Blocca: la creatura bloccante deve essere in campo del difensore
-  const blocker = defender.field.find((c) => c.instanceId === blockerInstanceId);
+  const bid = String(blockerInstanceId ?? "");
+  const blocker = defender.field.find((c) => String(c.instanceId) === bid);
   if (!blocker) {
     throw new Error("Blocker creature not found on your battlefield");
   }
