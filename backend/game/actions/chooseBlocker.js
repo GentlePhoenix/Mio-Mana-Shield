@@ -27,7 +27,7 @@ export function chooseBlocker(match, defenderKey, blockerInstanceId) {
   }
 
   // Pass (non bloccare): rompi lo scudo
-  if (blockerInstanceId == null || blockerInstanceId === "") {
+    if (blockerInstanceId == null || blockerInstanceId === "") {
     const [brokenShield] = defender.shields.splice(shieldIndex, 1);
     if (brokenShield) {
       match.pendingBrokenShield = {
@@ -44,6 +44,9 @@ export function chooseBlocker(match, defenderKey, blockerInstanceId) {
   const blocker = defender.field.find((c) => String(c.instanceId) === bid);
   if (!blocker) {
     throw new Error("Blocker creature not found on your battlefield");
+  }
+  if (blocker.tapped) {
+    throw new Error("Blocker creature is tapped and cannot block");
   }
 
   // Combattimento: ognuna infligge danno pari alla sua forza alla vita dell'altra
@@ -69,6 +72,19 @@ export function chooseBlocker(match, defenderKey, blockerInstanceId) {
     );
     attacker.zone = "graveyard";
     attackerPlayer.graveyard.push(attacker);
+  }
+
+  // Dopo lo scontro, le creature sopravvissute tornano alla vita originaria
+  // (azzeriamo il danno accumulato).
+  if (blocker && !defender.graveyard.includes(blocker)) {
+    blocker.damage = 0;
+  }
+  if (attacker) {
+    const attackerPlayer = match.players[attackerKey];
+    const stillOnField = attackerPlayer.field.find((c) => c.instanceId === attacker.instanceId);
+    if (stillOnField) {
+      stillOnField.damage = 0;
+    }
   }
 
   match.pendingBlockerChoice = null;

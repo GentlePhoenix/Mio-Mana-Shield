@@ -570,7 +570,8 @@ function hideBlockerChoiceBanner() {
     const banner = document.getElementById("blocker-choice-banner");
     if (banner) banner.classList.add("hidden");
     if (playerBattlefield) {
-        playerBattlefield.querySelectorAll(".card").forEach(el => {
+        // Only clean up blocker-specific handlers; keep combat attacker selection intact.
+        playerBattlefield.querySelectorAll(".card.blocker-selectable").forEach(el => {
             el.classList.remove("blocker-selectable", "blocker-selected");
             el.onclick = null;
             el.style.cursor = "";
