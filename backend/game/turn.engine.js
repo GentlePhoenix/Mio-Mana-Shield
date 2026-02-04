@@ -13,14 +13,22 @@ export function nextPhase(match) {
       activePlayer.cardsPlayedThisMainPhase = 0;
     }
   } else {
-    match.phase = "draw";
+    // Fine fase "end": passa il turno, pesca automaticamente
+    // e vai direttamente alla mana phase del nuovo giocatore.
     match.turn = match.turn === "p1" ? "p2" : "p1";
     match.turnCount++;
     const activePlayer = match.players[match.turn];
-    // Untap tutte le creature del giocatore di turno (fine summoning sickness del turno precedente)
-    (activePlayer.field ?? []).forEach(c => { c.tapped = false; });
+    // Nuovo turno: STAPpa le creature e rimuove la summoning sickness
+    (activePlayer.field ?? []).forEach(c => {
+      c.tapped = false;
+      c.summoningSickness = false;
+    });
+    // Pesca automatica all'inizio del turno
     if (activePlayer.deck.length > 0) {
       activePlayer.hand.push(activePlayer.deck.shift());
     }
+    // Il nuovo turno inizia già in mana phase (niente fase draw "intermedia")
+    match.phase = "mana";
+    activePlayer.manaSacrificedThisPhase = false;
   }
 }

@@ -20,7 +20,10 @@ export function playCard(match, playerKey, instanceId, targets = []) {
   // CREATURE
   if (card.type === "creatures") {
     card.zone = "field";
-    card.tapped = true; // summoning sickness
+    // Entra STAPpata ma con summoning sickness: non potrà attaccare
+    // finché non passerà un turno (a meno che non abbia Agility).
+    card.tapped = false;
+    card.summoningSickness = true;
     card.damage = 0;
 
     player.field.push(card);
