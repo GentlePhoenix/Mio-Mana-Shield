@@ -96,19 +96,19 @@ socket.on("matchState", (state) => {
 
 socket.on("gameOver", ({ winner }) => {
     const myId = currentUser.userId ?? currentUser.id;
-    alert(winner === myId ? "Hai vinto!" : "Hai perso!");
+    alert(winner === myId ? "You win!" : "You lose!");
     window.location.href = "MainPage.html";
 });
 
 socket.on("opponentDisconnected", () => {
-    alert("Il tuo avversario si è disconnesso!");
+    alert("Your opponent has disconnected!");
     match.winner = playerKey;
     match.status = "finished";
 });
 
 socket.on("error", ({ message }) => {
     console.error("Server error:", message);
-    if (message) alert("Errore: " + message);
+    if (message) alert("Error: " + message);
 });
 
 // =====================
@@ -229,7 +229,7 @@ function renderMatchState(state) {
     }
 
     // Clear attacker selection if card no longer on field
-    if (selectedAttackerInstanceId && !(state.you?.field?.some(c => c.instanceId === selectedAttackerInstanceId))) {
+    if (selectedAttackerInstanceId && !(state.you?.field?.some(c => String(c.instanceId) === String(selectedAttackerInstanceId)))) {
         selectedAttackerInstanceId = null;
     }
     hideAttackArrow();
@@ -283,8 +283,8 @@ function renderMatchState(state) {
         if (canRespond && (state.stack || []).length > 0) {
             stackResponseBanner.classList.remove('hidden');
             const top = state.stack[state.stack.length - 1];
-            if (stackResponseText) stackResponseText.textContent = top?.card?.name ? `Sullo stack: "${top.card.name}"` : 'L\'avversario ha giocato una carta sullo stack.';
-            if (stackResponseHint) stackResponseHint.textContent = `Usa una carta Counter (hai ${floatingMana} mana accumulato) per neutralizzarla, oppure lascia risolvere.`;
+            if (stackResponseText) stackResponseText.textContent = top?.card?.name ? `On stack: "${top.card.name}"` : 'The opponent played a card on the stack.';
+            if (stackResponseHint) stackResponseHint.textContent = `Use a Counter card (you have ${floatingMana} floating mana) to counter it, or let it resolve.`;
             if (stackResolveBtn) {
                 stackResolveBtn.onclick = () => {
                     if (!matchId) return;
@@ -307,7 +307,7 @@ function renderMatchState(state) {
         shieldEl.dataset.cardId = card.instanceId;
         const img = document.createElement('img');
         img.src = CARD_BACK_URL;
-        img.alt = 'Scudo coperto';
+        img.alt = 'Shield (face down)';
         img.className = 'card-back';
         shieldEl.appendChild(img);
         playerShieldsArea.appendChild(shieldEl);
@@ -332,7 +332,7 @@ function renderMatchState(state) {
         shieldEl.dataset.cardId = card.instanceId;
         const img = document.createElement('img');
         img.src = CARD_BACK_URL;
-        img.alt = 'Opponent shield';
+        img.alt = 'Opponent shield (face down)';
         img.className = 'card-back';
         shieldEl.appendChild(img);
         opponentShieldsArea.appendChild(shieldEl);
@@ -350,7 +350,7 @@ function renderMatchState(state) {
         cardEl.className = 'card card-in-hand';
         const img = document.createElement('img');
         img.src = CARD_BACK_URL;
-        img.alt = 'Carta avversario coperta';
+        img.alt = 'Opponent card (face down)';
         img.className = 'card-back';
         cardEl.appendChild(img);
         opponentHand.appendChild(cardEl);
@@ -542,7 +542,7 @@ function setupCombatPhase(state) {
         cardEl.style.cursor = "pointer";
         cardEl.onclick = (e) => {
             e.stopPropagation();
-            if (selectedAttackerInstanceId === instanceId) {
+            if (String(selectedAttackerInstanceId) === String(instanceId)) {
                 selectedAttackerInstanceId = null;
                 cardEl.classList.remove("card-attacker-selected");
                 hideAttackArrow();
@@ -729,7 +729,7 @@ function createCardElement(card, clickable = false, hidden = false, manaPhaseSac
 
     if (hidden) {
         // carte avversario coperte
-        cardEl.innerHTML = `<img src="${CARD_BACK_URL}" alt="Carta avversario" class="card-back">`;
+        cardEl.innerHTML = `<img src="${CARD_BACK_URL}" alt="Opponent card" class="card-back">`;
     } else {
         cardEl.style.backgroundImage = card.background ? `url(${card.background})` : '';
         // SECURITY: Using innerHTML with card fields can enable XSS if card data is not sanitized.
@@ -924,7 +924,7 @@ function attackWithSelected(attackersInstanceIds) {
 // EXIT MATCH
 // =====================
 document.getElementById('exit-match-btn').addEventListener('click', () => {
-    if (confirm('Sei sicuro di voler uscire dalla partita?')) {
+    if (confirm('Are you sure you want to leave the match?')) {
         window.location.href = 'MainPage.html';
     }
 });
@@ -1157,7 +1157,7 @@ function renderShields(shields, isPlayer = true) {
 
         const img = document.createElement('img');
         img.src = CARD_BACK_URL;
-        img.alt = 'Scudo coperto';
+        img.alt = 'Shield (face down)';
         img.className = 'card-back';
         shieldEl.appendChild(img);
 
