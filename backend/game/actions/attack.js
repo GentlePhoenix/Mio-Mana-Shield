@@ -16,16 +16,23 @@ export function attack(match, playerKey, attackers) {
     throw new Error("You can only attack in combat phase");
   }
 
-  // validazione: le creature devono essere in campo
-  const attackingCreatures = player.field.filter(
-    c => attackers.includes(c.instanceId)
+  const attackerIds = Array.isArray(attackers)
+    ? attackers.map((id) => String(id)).filter(Boolean)
+    : [];
+  if (attackerIds.length === 0) {
+    throw new Error("No attackers specified");
+  }
+
+  // validazione: le creature devono essere in campo (confronto normalizzato a stringa)
+  const attackingCreatures = player.field.filter((c) =>
+    attackerIds.includes(String(c.instanceId))
   );
 
-  if (attackingCreatures.length !== attackers.length) {
+  if (attackingCreatures.length !== attackerIds.length) {
     throw new Error("Some attackers are not valid");
   }
 
-  attackingCreatures.forEach(c => {
+  attackingCreatures.forEach((c) => {
     // Summoning sickness: evocata questo turno non può attaccare, a meno che non abbia Agility
     if (c.summoningSickness && !hasAgility(c)) {
       throw new Error("Creature cannot attack the turn it was played (summoning sickness). Agility allows attacking immediately.");
@@ -38,12 +45,12 @@ export function attack(match, playerKey, attackers) {
     c.tapped = true;
   });
 
-  // Calcolo danni
-  attackingCreatures.forEach(c => {
-    // se ci sono blocker, logica futura
-    // per ora tutte vanno al giocatore avversario
-    enemy.life -= c.power;
-  });
+  // Calcolo danni (power può essere undefined → 0)
+  const totalDamage = attackingCreatures.reduce(
+    (sum, c) => sum + (Number(c.power) || 0),
+    0
+  );
+  enemy.life = Math.max(0, (enemy.life ?? 0) - totalDamage);
 
   // check game over
   if (enemy.life <= 0) {

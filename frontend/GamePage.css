@@ -785,6 +785,18 @@ footer {
     display: none;
 }
 
+.phase-indicator-combat-hint {
+    font-size: 0.7rem;
+    font-weight: 500;
+    opacity: 0.9;
+    font-style: italic;
+    display: block;
+}
+
+.phase-indicator-combat-hint.hidden {
+    display: none;
+}
+
 .phase-indicator-turn {
     font-size: 0.8rem;
     font-weight: 500;
