@@ -3,6 +3,16 @@ export function getPlayerView(match, playerKey) {
   const you = match.players[playerKey];
   const enemy = match.players[enemyKey];
 
+  let pendingBrokenShield = null;
+  if (match.pendingBrokenShield && match.pendingBrokenShield.defenderKey === playerKey) {
+    const card = match.pendingBrokenShield.card;
+    const playableTypes = ["single-removals", "double-removals", "board-wipes", "cards-draw"];
+    pendingBrokenShield = {
+      card,
+      canPlayForFree: card && playableTypes.includes(card.type)
+    };
+  }
+
   return {
     matchId: match.id,
     you: {
@@ -10,7 +20,8 @@ export function getPlayerView(match, playerKey) {
       youAre: playerKey,
       deckCount: you.deck.length,
       maxCardsPlayableThisMain: you.maxCardsPlayableThisMain ?? 0,
-      cardsPlayedThisMainPhase: you.cardsPlayedThisMainPhase ?? 0
+      cardsPlayedThisMainPhase: you.cardsPlayedThisMainPhase ?? 0,
+      pendingBrokenShield
     },
     enemy: {
       life: enemy.life,

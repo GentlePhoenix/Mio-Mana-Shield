@@ -143,6 +143,21 @@
         <p class="coin-toss-banner-message" id="coin-toss-banner-message"></p>
         <button type="button" id="coin-toss-banner-close" class="coin-toss-banner-btn">OK</button>
     </div>
+    <!-- Modal scudo rotto: il difensore vede la carta e sceglie Gioca gratis o Aggiungi alla mano -->
+    <div id="broken-shield-overlay" class="discard-overlay broken-shield-overlay hidden" aria-hidden="true"></div>
+    <div id="broken-shield-banner" class="discard-banner broken-shield-banner hidden" aria-live="polite">
+        <p class="discard-title">Scudo rotto!</p>
+        <p class="broken-shield-hint">Una tua carta scudo è stata rotta. Puoi giocarla gratis (rivelandola) o aggiungerla alla mano.</p>
+        <div id="broken-shield-card-container" class="broken-shield-card-container"></div>
+        <div id="broken-shield-targets" class="broken-shield-targets hidden">
+            <p class="broken-shield-target-label">Seleziona creatura/e avversaria/e da colpire:</p>
+            <div id="broken-shield-target-list" class="broken-shield-target-list"></div>
+        </div>
+        <div class="broken-shield-buttons">
+            <button type="button" id="broken-shield-play-btn" class="coin-toss-banner-btn broken-shield-btn">Gioca gratis (rivelala)</button>
+            <button type="button" id="broken-shield-hand-btn" class="coin-toss-banner-btn broken-shield-btn">Aggiungi alla mano</button>
+        </div>
+    </div>
     <div id="settings-overlay" class="settings-overlay hidden"></div>
     <div id="settings-banner" class="settings-banner hidden">
         <div class="settings-content">

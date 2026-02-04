@@ -39,6 +39,11 @@ export function attackShield(match, playerKey, attackerInstanceId, targetShieldI
   creature.tapped = true;
   const [brokenShield] = enemy.shields.splice(shieldIndex, 1);
   if (brokenShield) {
-    enemy.graveyard.push(brokenShield);
+    // La carta scudo rotta va al difensore (enemy): può giocarla gratis se è removal/draw/board-wipe
+    // oppure aggiungerla alla mano senza rivelarla
+    match.pendingBrokenShield = {
+      defenderKey: enemyKey,
+      card: brokenShield
+    };
   }
 }

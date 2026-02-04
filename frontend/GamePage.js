@@ -249,6 +249,13 @@ function renderMatchState(state) {
         cardEl.appendChild(img);
         opponentHand.appendChild(cardEl);
     }
+
+    // Modal scudo rotto: mostrato al difensore quando ha una carta scudo da risolvere
+    if (state.you?.pendingBrokenShield) {
+        showBrokenShieldModal(state.you.pendingBrokenShield, state.enemy?.field ?? []);
+    } else {
+        hideBrokenShieldModal();
+    }
 }
 
 // =====================
@@ -386,6 +393,97 @@ function setupCombatPhase(state) {
         };
         shieldEl.onmouseleave = () => hideAttackArrow();
     });
+}
+
+// =====================
+// MODAL SCUDO ROTTO (difensore: gioca gratis o aggiungi alla mano)
+// =====================
+let brokenShieldSelectedTargets = [];
+
+function showBrokenShieldModal(pending, enemyField) {
+    const overlay = document.getElementById("broken-shield-overlay");
+    const banner = document.getElementById("broken-shield-banner");
+    const cardContainer = document.getElementById("broken-shield-card-container");
+    const targetsWrap = document.getElementById("broken-shield-targets");
+    const targetList = document.getElementById("broken-shield-target-list");
+    const playBtn = document.getElementById("broken-shield-play-btn");
+    const handBtn = document.getElementById("broken-shield-hand-btn");
+
+    if (!overlay || !banner || !cardContainer || !playBtn || !handBtn) return;
+
+    const card = pending?.card;
+    const canPlayForFree = pending?.canPlayForFree === true;
+    const needsTargets = canPlayForFree && card && ["single-removals", "double-removals"].includes(card.type);
+    const requiredTargetCount = card?.type === "double-removals" ? 2 : 1;
+
+    cardContainer.innerHTML = "";
+    if (card) {
+        const cardEl = createCardElement(card, false, false);
+        cardEl.classList.add("broken-shield-preview-card");
+        cardContainer.appendChild(cardEl);
+    }
+
+    brokenShieldSelectedTargets = [];
+    if (targetsWrap) targetsWrap.classList.add("hidden");
+    if (targetList) targetList.innerHTML = "";
+
+    if (needsTargets && enemyField && enemyField.length > 0) {
+        if (targetsWrap) targetsWrap.classList.remove("hidden");
+        const label = document.querySelector(".broken-shield-target-label");
+        if (label) label.textContent = requiredTargetCount === 2
+            ? "Seleziona 2 creature avversarie da colpire:"
+            : "Seleziona 1 creatura avversaria da colpire:";
+        targetList.innerHTML = "";
+        enemyField.forEach(c => {
+            const wrap = document.createElement("div");
+            wrap.className = "broken-shield-target-item";
+            const cardEl = createCardElement(c, false, false);
+            cardEl.dataset.instanceId = c.instanceId;
+            cardEl.classList.add("broken-shield-target-card");
+            cardEl.onclick = () => {
+                const idx = brokenShieldSelectedTargets.indexOf(c.instanceId);
+                if (idx >= 0) {
+                    brokenShieldSelectedTargets.splice(idx, 1);
+                    wrap.classList.remove("selected");
+                } else if (brokenShieldSelectedTargets.length < requiredTargetCount) {
+                    brokenShieldSelectedTargets.push(c.instanceId);
+                    wrap.classList.add("selected");
+                }
+            };
+            wrap.appendChild(cardEl);
+            targetList.appendChild(wrap);
+        });
+    }
+
+    playBtn.style.display = canPlayForFree ? "" : "none";
+    playBtn.onclick = () => {
+        if (!matchId) return;
+        if (canPlayForFree) {
+            if (needsTargets && brokenShieldSelectedTargets.length !== requiredTargetCount) {
+                alert(requiredTargetCount === 2 ? "Seleziona 2 creature avversarie." : "Seleziona 1 creatura avversaria.");
+                return;
+            }
+            const targets = (brokenShieldSelectedTargets || []).map(id => ({ id, instanceId: id }));
+            socket.emit("resolveBrokenShield", { matchId, choice: "play", targets });
+        }
+        hideBrokenShieldModal();
+    };
+
+    handBtn.onclick = () => {
+        if (!matchId) return;
+        socket.emit("resolveBrokenShield", { matchId, choice: "addToHand" });
+        hideBrokenShieldModal();
+    };
+
+    overlay.classList.remove("hidden");
+    banner.classList.remove("hidden");
+}
+
+function hideBrokenShieldModal() {
+    const overlay = document.getElementById("broken-shield-overlay");
+    const banner = document.getElementById("broken-shield-banner");
+    if (overlay) overlay.classList.add("hidden");
+    if (banner) banner.classList.add("hidden");
 }
 
 // =====================

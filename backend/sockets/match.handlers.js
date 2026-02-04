@@ -4,6 +4,7 @@ import { getPlayerView } from "../game/view/playerView.js";
 import { playCard } from "../game/actions/playCard.js";
 import { attack } from "../game/actions/attack.js";
 import { attackShield } from "../game/actions/attackShield.js";
+import { resolveBrokenShield } from "../game/actions/resolveBrokenShield.js";
 import { sacrificeCardForMana } from "../game/actions/sacrificeCardForMana.js";
 import { nextPhase } from "../game/turn.engine.js";
 import { surrender } from "../game/actions/surrender.js";
@@ -86,6 +87,21 @@ export default function registerMatchHandlers(io, socket) {
   });
 
   /**
+   * ▶ RESOLVE BROKEN SHIELD (difensore: gioca gratis o aggiungi alla mano)
+   */
+  socket.on("resolveBrokenShield", ({ matchId, choice, targets }) => {
+    try {
+      const { match, playerKey } = getContext(matchId);
+
+      resolveBrokenShield(match, playerKey, choice, targets || []);
+
+      broadcastState(match);
+    } catch (err) {
+      socket.emit("error", { message: String(err) });
+    }
+  });
+
+  /**
    * ▶ SACRIFICE CARD FOR MANA (mana phase only)
    */
   socket.on("sacrificeCardForMana", ({ matchId, instanceId }) => {
@@ -109,6 +125,10 @@ export default function registerMatchHandlers(io, socket) {
 
       if (match.turn !== playerKey) {
         throw new Error("Not your turn");
+      }
+
+      if (match.pendingBrokenShield) {
+        throw new Error("The defender must resolve the broken shield first (play for free or add to hand).");
       }
 
       nextPhase(match);

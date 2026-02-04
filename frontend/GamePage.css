@@ -1010,6 +1010,90 @@ footer {
     transform: scale(1.03);
 }
 
+/* Modal scudo rotto */
+.broken-shield-overlay.hidden {
+    display: none;
+}
+
+.broken-shield-banner .discard-title {
+    margin-bottom: 4px;
+}
+
+.broken-shield-hint {
+    margin: 0 0 12px;
+    font-size: 0.9rem;
+    opacity: 0.95;
+}
+
+.broken-shield-card-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 12px;
+}
+
+.broken-shield-preview-card {
+    max-height: 200px;
+    max-width: 140px;
+    transform: none !important;
+}
+
+.broken-shield-preview-card:hover {
+    transform: none !important;
+}
+
+.broken-shield-targets {
+    margin-bottom: 12px;
+    text-align: left;
+}
+
+.broken-shield-targets.hidden {
+    display: none;
+}
+
+.broken-shield-target-label {
+    margin: 0 0 8px;
+    font-size: 0.85rem;
+}
+
+.broken-shield-target-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+}
+
+.broken-shield-target-item {
+    cursor: pointer;
+    border-radius: 8px;
+    padding: 2px;
+    transition: box-shadow 0.2s, outline 0.2s;
+}
+
+.broken-shield-target-item.selected {
+    outline: 3px solid gold;
+    outline-offset: 2px;
+    box-shadow: 0 0 12px rgba(255, 215, 0, 0.8);
+}
+
+.broken-shield-target-card {
+    max-height: 120px;
+    max-width: 80px;
+    transform: none !important;
+    pointer-events: none;
+}
+
+.broken-shield-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 8px;
+}
+
+.broken-shield-btn {
+    min-width: 160px;
+}
+
 .discard-empty-text {
     font-size: 0.9rem;
     opacity: 0.85;

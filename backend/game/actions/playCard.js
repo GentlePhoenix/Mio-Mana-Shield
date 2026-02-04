@@ -30,10 +30,9 @@ export function playCard(match, playerKey, instanceId, targets = []) {
     return;
   }
 
-  // SPELL
-  if (card.type === "spells") {
+  // SPELL (inclusi single-removals, double-removals, board-wipes, cards-draw, ecc.)
+  if (card.type !== "creatures") {
     resolveSpell(match, playerKey, card, targets);
-
     card.zone = "graveyard";
     player.graveyard.push(card);
     return;
