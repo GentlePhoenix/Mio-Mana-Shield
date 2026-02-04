@@ -77,13 +77,32 @@ let selectedAttackerInstanceId = null;
 /** Modalità selezione bersaglio per Removal/Double-Removal: { instanceId, type, selectedTargets[] } o null */
 let pendingRemovalTargeting = null;
 
-// Richiesta match al server (invia anche avatar/frame per mostrare l'avversario correttamente)
-const userForMatch = {
-    ...currentUser,
-    avatarUrl: localStorage.getItem('selectedAvatarUrl') || currentUser.avatarUrl || '',
-    frameUrl: localStorage.getItem('selectedFrameUrl') || currentUser.frameUrl || 'assets/frame-images/mana-shield-frame-001.png'
-};
-socket.emit("findMatch", { user: userForMatch });
+// Costruisce il profilo da inviare al server: username, league, rank reali + avatar/frame (entrambi i giocatori vedono i dati dell'avversario)
+function buildUserForMatch() {
+    return {
+        ...currentUser,
+        username: (currentUser && currentUser.username) ? String(currentUser.username) : 'Player',
+        league: (currentUser && currentUser.league) ? String(currentUser.league) : 'Wood',
+        rank: currentUser && currentUser.rank != null ? Number(currentUser.rank) : 0,
+        avatarUrl: localStorage.getItem('selectedAvatarUrl') || (currentUser && currentUser.avatarUrl) || '',
+        frameUrl: localStorage.getItem('selectedFrameUrl') || (currentUser && currentUser.frameUrl) || 'assets/frame-images/mana-shield-frame-001.png'
+    };
+}
+
+// Richiesta match: inviamo dopo il refresh del profilo così league/rank sono aggiornati; entrambi i giocatori inviano il proprio nome/league/rank reali
+(async function enqueueFindMatch() {
+    if (currentUser && currentUser.id) {
+        try {
+            const res = await fetch('http://localhost:3000/api/users/' + encodeURIComponent(currentUser.id));
+            const data = await res.json();
+            if (data && data.success && data.user) {
+                Object.assign(currentUser, data.user);
+                sessionStorage.setItem('manaShieldUser', JSON.stringify(currentUser));
+            }
+        } catch (_) { /* usa sessionStorage */ }
+    }
+    socket.emit("findMatch", { user: buildUserForMatch() });
+})();
 
 // =====================
 // SOCKET LISTENERS
