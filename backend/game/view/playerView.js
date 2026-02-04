@@ -13,6 +13,19 @@ export function getPlayerView(match, playerKey) {
     };
   }
 
+  let pendingBlockerChoice = null;
+  let waitingForBlocker = false;
+  if (match.pendingBlockerChoice) {
+    if (match.pendingBlockerChoice.defenderKey === playerKey) {
+      pendingBlockerChoice = {
+        attackerInstanceId: match.pendingBlockerChoice.attackerInstanceId,
+        targetShieldInstanceId: match.pendingBlockerChoice.targetShieldInstanceId
+      };
+    } else {
+      waitingForBlocker = true;
+    }
+  }
+
   return {
     matchId: match.id,
     you: {
@@ -21,7 +34,9 @@ export function getPlayerView(match, playerKey) {
       deckCount: you.deck.length,
       maxCardsPlayableThisMain: you.maxCardsPlayableThisMain ?? 0,
       cardsPlayedThisMainPhase: you.cardsPlayedThisMainPhase ?? 0,
-      pendingBrokenShield
+      pendingBrokenShield,
+      pendingBlockerChoice,
+      waitingForBlocker
     },
     enemy: {
       life: enemy.life,

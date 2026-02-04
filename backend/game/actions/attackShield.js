@@ -37,10 +37,21 @@ export function attackShield(match, playerKey, attackerInstanceId, targetShieldI
 
   // DICHIARAZIONE ATTACCANTE SU SCUDO: la creatura viene tappata
   creature.tapped = true;
+
+  // Se il difensore ha almeno una creatura, la priorità passa a lui per scegliere un bloccante
+  if (enemy.field && enemy.field.length > 0) {
+    match.pendingBlockerChoice = {
+      attackerInstanceId,
+      targetShieldInstanceId,
+      attackerKey: playerKey,
+      defenderKey: enemyKey
+    };
+    return;
+  }
+
+  // Nessuna creatura in difesa: lo scudo si rompe subito
   const [brokenShield] = enemy.shields.splice(shieldIndex, 1);
   if (brokenShield) {
-    // La carta scudo rotta va al difensore (enemy): può giocarla gratis se è removal/draw/board-wipe
-    // oppure aggiungerla alla mano senza rivelarla
     match.pendingBrokenShield = {
       defenderKey: enemyKey,
       card: brokenShield

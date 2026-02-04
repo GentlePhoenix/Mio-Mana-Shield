@@ -160,9 +160,18 @@
     </div>
     <!-- Banner selezione bersaglio per Removal / Double-Removal -->
     <div id="removal-targeting-banner" class="removal-targeting-banner hidden" aria-live="polite">
-        <p id="removal-targeting-text" class="removal-targeting-text">Seleziona 1 creatura avversaria da bersagliare</p>
-        <button type="button" id="removal-targeting-confirm-btn" class="removal-targeting-confirm-btn hidden">Conferma</button>
-        <button type="button" id="removal-targeting-cancel-btn" class="removal-targeting-cancel-btn">Annulla</button>
+        <p id="removal-targeting-text" class="removal-targeting-text">Select 1 opponent creature to target</p>
+        <button type="button" id="removal-targeting-confirm-btn" class="removal-targeting-confirm-btn hidden">Confirm</button>
+        <button type="button" id="removal-targeting-cancel-btn" class="removal-targeting-cancel-btn">Cancel</button>
+    </div>
+    <!-- Blocker choice banner: defender chooses a creature to block or passes -->
+    <div id="blocker-choice-banner" class="blocker-choice-banner hidden" aria-live="polite">
+        <p id="blocker-choice-text" class="blocker-choice-text">An attacker is targeting one of your shields. Choose a creature to block with, or pass.</p>
+        <button type="button" id="blocker-choice-pass-btn" class="blocker-choice-pass-btn">Don't block</button>
+    </div>
+    <!-- Message for attacker waiting for defender to choose blocker -->
+    <div id="waiting-for-blocker-banner" class="waiting-for-blocker-banner hidden" aria-live="polite">
+        <p>Waiting for the defender to choose a blocker…</p>
     </div>
     <div id="settings-overlay" class="settings-overlay hidden"></div>
     <div id="settings-banner" class="settings-banner hidden">

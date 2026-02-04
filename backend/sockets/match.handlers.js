@@ -4,6 +4,7 @@ import { getPlayerView } from "../game/view/playerView.js";
 import { playCard } from "../game/actions/playCard.js";
 import { attack } from "../game/actions/attack.js";
 import { attackShield } from "../game/actions/attackShield.js";
+import { chooseBlocker } from "../game/actions/chooseBlocker.js";
 import { resolveBrokenShield } from "../game/actions/resolveBrokenShield.js";
 import { sacrificeCardForMana } from "../game/actions/sacrificeCardForMana.js";
 import { nextPhase } from "../game/turn.engine.js";
@@ -87,6 +88,21 @@ export default function registerMatchHandlers(io, socket) {
   });
 
   /**
+   * ▶ CHOOSE BLOCKER (difensore: sceglie una creatura con cui bloccare o passa)
+   */
+  socket.on("chooseBlocker", ({ matchId, blockerInstanceId }) => {
+    try {
+      const { match, playerKey } = getContext(matchId);
+
+      chooseBlocker(match, playerKey, blockerInstanceId ?? null);
+
+      broadcastState(match);
+    } catch (err) {
+      socket.emit("error", { message: String(err) });
+    }
+  });
+
+  /**
    * ▶ RESOLVE BROKEN SHIELD (difensore: gioca gratis o aggiungi alla mano)
    */
   socket.on("resolveBrokenShield", ({ matchId, choice, targets }) => {
@@ -129,6 +145,10 @@ export default function registerMatchHandlers(io, socket) {
 
       if (match.pendingBrokenShield) {
         throw new Error("The defender must resolve the broken shield first (play for free or add to hand).");
+      }
+
+      if (match.pendingBlockerChoice) {
+        throw new Error("The defender must choose a blocker or pass first.");
       }
 
       nextPhase(match);

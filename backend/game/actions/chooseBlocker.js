@@ -1,0 +1,72 @@
+/**
+ * Il difensore sceglie una creatura con cui bloccare l'attaccante, oppure passa (non bloccare).
+ * - Se passa: lo scudo si rompe e va in pendingBrokenShield.
+ * - Se blocca: le due creature combattono (ognuna infligge danno pari alla sua forza alla vita
+ *   dell'altra); chi ha vita <= 0 va in pila degli scarti.
+ */
+export function chooseBlocker(match, defenderKey, blockerInstanceId) {
+  const pending = match.pendingBlockerChoice;
+  if (!pending || pending.defenderKey !== defenderKey) {
+    throw new Error("No pending blocker choice for you");
+  }
+
+  const attackerKey = pending.attackerKey;
+  const attacker = match.players[attackerKey].field.find(
+    (c) => c.instanceId === pending.attackerInstanceId
+  );
+  const defender = match.players[defenderKey];
+  const shieldIndex = defender.shields.findIndex(
+    (s) => s.instanceId === pending.targetShieldInstanceId
+  );
+
+  if (!attacker || shieldIndex === -1) {
+    match.pendingBlockerChoice = null;
+    throw new Error("Attack target no longer valid");
+  }
+
+  // Pass (non bloccare): rompi lo scudo
+  if (blockerInstanceId == null || blockerInstanceId === "") {
+    const [brokenShield] = defender.shields.splice(shieldIndex, 1);
+    if (brokenShield) {
+      match.pendingBrokenShield = {
+        defenderKey,
+        card: brokenShield
+      };
+    }
+    match.pendingBlockerChoice = null;
+    return;
+  }
+
+  // Blocca: la creatura bloccante deve essere in campo del difensore
+  const blocker = defender.field.find((c) => c.instanceId === blockerInstanceId);
+  if (!blocker) {
+    throw new Error("Blocker creature not found on your battlefield");
+  }
+
+  // Combattimento: ognuna infligge danno pari alla sua forza alla vita dell'altra
+  const attackerPower = Number(attacker.power) || 0;
+  const blockerPower = Number(blocker.power) || 0;
+
+  blocker.damage = (blocker.damage || 0) + attackerPower;
+  attacker.damage = (attacker.damage || 0) + blockerPower;
+
+  const attackerLife = Number(attacker.life) || 0;
+  const blockerLife = Number(blocker.life) || 0;
+
+  // Morti: vita <= 0 → pila degli scarti
+  if (blocker.damage >= blockerLife) {
+    defender.field = defender.field.filter((c) => c.instanceId !== blocker.instanceId);
+    blocker.zone = "graveyard";
+    defender.graveyard.push(blocker);
+  }
+  if (attacker.damage >= attackerLife) {
+    const attackerPlayer = match.players[attackerKey];
+    attackerPlayer.field = attackerPlayer.field.filter(
+      (c) => c.instanceId !== attacker.instanceId
+    );
+    attacker.zone = "graveyard";
+    attackerPlayer.graveyard.push(attacker);
+  }
+
+  match.pendingBlockerChoice = null;
+}

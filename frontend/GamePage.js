@@ -278,6 +278,19 @@ function renderMatchState(state) {
     } else {
         hideRemovalTargetingBanner();
     }
+
+    // Scelta bloccante: il difensore deve scegliere una creatura con cui bloccare o passare
+    if (state.you?.pendingBlockerChoice) {
+        showBlockerChoiceBanner();
+        setupPlayerCreaturesForBlockerChoice();
+    } else {
+        hideBlockerChoiceBanner();
+    }
+    if (state.you?.waitingForBlocker) {
+        showWaitingForBlockerBanner();
+    } else {
+        hideWaitingForBlockerBanner();
+    }
 }
 
 // =====================
@@ -415,6 +428,56 @@ function setupCombatPhase(state) {
         };
         shieldEl.onmouseleave = () => hideAttackArrow();
     });
+}
+
+// =====================
+// SCELTA BLOCCANTE (difensore: sceglie una creatura con cui bloccare o passa)
+// =====================
+function showBlockerChoiceBanner() {
+    const banner = document.getElementById("blocker-choice-banner");
+    if (banner) banner.classList.remove("hidden");
+}
+
+function hideBlockerChoiceBanner() {
+    const banner = document.getElementById("blocker-choice-banner");
+    if (banner) banner.classList.add("hidden");
+    if (playerBattlefield) {
+        playerBattlefield.querySelectorAll(".card").forEach(el => {
+            el.classList.remove("blocker-selectable", "blocker-selected");
+            el.onclick = null;
+            el.style.cursor = "";
+        });
+    }
+}
+
+function setupPlayerCreaturesForBlockerChoice() {
+    if (!matchId || !playerBattlefield) return;
+    const myFieldCards = playerBattlefield.querySelectorAll(".card[data-instance-id]");
+    const passBtn = document.getElementById("blocker-choice-pass-btn");
+    if (passBtn) {
+        passBtn.onclick = () => {
+            socket.emit("chooseBlocker", { matchId, blockerInstanceId: null });
+        };
+    }
+    myFieldCards.forEach(cardEl => {
+        const instanceId = cardEl.dataset.instanceId;
+        cardEl.classList.add("blocker-selectable");
+        cardEl.style.cursor = "pointer";
+        cardEl.onclick = (e) => {
+            e.stopPropagation();
+            socket.emit("chooseBlocker", { matchId, blockerInstanceId: instanceId });
+        };
+    });
+}
+
+function showWaitingForBlockerBanner() {
+    const banner = document.getElementById("waiting-for-blocker-banner");
+    if (banner) banner.classList.remove("hidden");
+}
+
+function hideWaitingForBlockerBanner() {
+    const banner = document.getElementById("waiting-for-blocker-banner");
+    if (banner) banner.classList.add("hidden");
 }
 
 // =====================
@@ -603,7 +666,7 @@ function startRemovalTargeting(card) {
     const enemyField = lastMatchState.enemy?.field ?? [];
     const isDoubleRemoval = card.type === 'double-removals';
     if (enemyField.length < 1) {
-        alert("L'avversario non ha creature da bersagliare.");
+        alert("The opponent has no creatures to target.");
         return;
     }
     pendingRemovalTargeting = { instanceId: card.instanceId, type: card.type, selectedTargets: [] };
@@ -643,8 +706,8 @@ function showRemovalTargetingBanner() {
     if (!banner || !textEl) return;
     const isDoubleRemoval = pendingRemovalTargeting?.type === 'double-removals';
     textEl.textContent = isDoubleRemoval
-        ? "Seleziona 1 o 2 creature avversarie da bersagliare (poi Conferma)"
-        : "Seleziona 1 creatura avversaria da bersagliare (poi Conferma)";
+        ? "Select 1 or 2 opponent creatures to target (then Confirm)"
+        : "Select 1 opponent creature to target (then Confirm)";
     banner.classList.remove('hidden');
     if (confirmBtn) {
         confirmBtn.classList.remove('hidden');
@@ -661,8 +724,8 @@ function confirmRemovalTargeting() {
     const maxTargets = isDoubleRemoval ? 2 : 1;
     if (selected.length < minTargets || selected.length > maxTargets) {
         alert(isDoubleRemoval
-            ? "Seleziona 1 o 2 creature avversarie (non puoi giocarla con 0 bersagli)."
-            : "Seleziona 1 creatura avversaria (non puoi giocarla con 0 bersagli).");
+            ? "Select 1 or 2 opponent creatures (you cannot play with 0 targets)."
+            : "Select 1 opponent creature (you cannot play with 0 targets).");
         return;
     }
     const targets = selected.map(id => ({ id, instanceId: id }));

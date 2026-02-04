@@ -1192,8 +1192,86 @@ footer {
 
 .card.removal-target-selected {
     outline: 3px solid gold;
+}
+
+/* Banner scelta bloccante (difensore) */
+.blocker-choice-banner {
+    position: fixed;
+    bottom: 18vh;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5000;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 24px;
+    background: rgba(0, 7, 36, 0.95);
+    border: 2px solid #7c3aed;
+    border-radius: 12px;
+    box-shadow: 0 0 24px rgba(124, 58, 237, 0.4);
+    pointer-events: auto;
+}
+
+.blocker-choice-banner.hidden {
+    display: none;
+}
+
+.blocker-choice-text {
+    margin: 0;
+    font-size: 0.95rem;
+    color: #c4b5fd;
+}
+
+.blocker-choice-pass-btn {
+    padding: 8px 16px;
+    font-family: 'Cinzel', serif;
+    font-weight: 600;
+    color: rgba(0, 7, 36, 1);
+    background: #7c3aed;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.blocker-choice-pass-btn:hover {
+    background: #8b5cf6;
+}
+
+/* Creature del giocatore selezionabili come bloccante */
+.card.blocker-selectable {
+    outline: 2px solid rgba(124, 58, 237, 0.6);
     outline-offset: 2px;
-    box-shadow: 0 0 20px rgba(255, 215, 0, 0.9);
+    transition: outline 0.2s, box-shadow 0.2s;
+}
+
+.card.blocker-selectable:hover {
+    outline-color: #a78bfa;
+    box-shadow: 0 0 16px rgba(124, 58, 237, 0.6);
+}
+
+/* Messaggio "In attesa che il difensore scelga un bloccante" */
+.waiting-for-blocker-banner {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 4500;
+    padding: 16px 24px;
+    background: rgba(0, 7, 36, 0.9);
+    border: 2px solid gold;
+    border-radius: 12px;
+    box-shadow: 0 0 24px rgba(255, 215, 0, 0.3);
+    pointer-events: none;
+}
+
+.waiting-for-blocker-banner p {
+    margin: 0;
+    font-size: 1rem;
+    color: gold;
+}
+
+.waiting-for-blocker-banner.hidden {
+    display: none;
 }
 
 .discard-empty-text {
