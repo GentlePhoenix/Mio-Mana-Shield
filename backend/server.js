@@ -201,6 +201,46 @@ app.get("/decksList", (req, res) => {
     res.json(db.decks);
 });
 
+// Aggiorna progressi utente (avatar, frame, deck, gold, ecc.)
+app.patch("/api/users/:id", (req, res) => {
+    try {
+        const userId = Number(req.params.id);
+        if (!Number.isFinite(userId)) {
+            return res.status(400).json({ success: false, error: "Invalid user id" });
+        }
+
+        const db = JSON.parse(fs.readFileSync(dbPath, "utf-8"));
+        const users = db.users || [];
+        const idx = users.findIndex(u => Number(u.id) === userId);
+        if (idx === -1) {
+            return res.status(404).json({ success: false, error: "User not found" });
+        }
+
+        const user = users[idx];
+        const updatableFields = [
+            "goldCoins",
+            "unlockedAvatars",
+            "unlockedFrames",
+            "unlockedDecks"
+        ];
+
+        updatableFields.forEach((field) => {
+            if (Object.prototype.hasOwnProperty.call(req.body, field)) {
+                user[field] = req.body[field];
+            }
+        });
+
+        db.users[idx] = user;
+        fs.writeFileSync(dbPath, JSON.stringify(db, null, 2));
+
+        const { password, ...userWithoutPassword } = user;
+        res.json({ success: true, user: userWithoutPassword });
+    } catch (err) {
+        console.error("Update user error:", err);
+        res.status(500).json({ success: false, error: "Errore server" });
+    }
+});
+
 // Sessioni attive: un solo accesso per account (username -> sessionId)
 const activeSessions = {};
 

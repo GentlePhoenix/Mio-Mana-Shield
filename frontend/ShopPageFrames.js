@@ -11,6 +11,28 @@ if (!currentUser) {
     if (elLeague) elLeague.textContent = 'League: ' + (currentUser.league || 'Wood');
     if (elRanking) elRanking.textContent = 'Rank: #' + (Number(currentUser.rank != null ? currentUser.rank : 0).toLocaleString('en-US'));
     if (elCoinValue) elCoinValue.textContent = (currentUser.goldCoins != null ? currentUser.goldCoins : 0).toLocaleString('en-US');
+
+    currentUser.unlockedAvatars = Array.isArray(currentUser.unlockedAvatars) ? currentUser.unlockedAvatars : [];
+    currentUser.unlockedFrames = Array.isArray(currentUser.unlockedFrames) ? currentUser.unlockedFrames : [];
+    currentUser.unlockedDecks = Array.isArray(currentUser.unlockedDecks) ? currentUser.unlockedDecks : [];
+}
+
+async function saveUserProgress(partial) {
+    if (!currentUser || currentUser.id == null) return;
+    try {
+        const res = await fetch('http://localhost:3000/api/users/' + encodeURIComponent(currentUser.id), {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(partial)
+        });
+        const data = await res.json();
+        if (data && data.success && data.user) {
+            Object.assign(currentUser, data.user);
+            sessionStorage.setItem('manaShieldUser', JSON.stringify(currentUser));
+        }
+    } catch (e) {
+        console.error('Errore salvataggio progressi utente:', e);
+    }
 }
 
 document.getElementById('player-avatar-slot').addEventListener('click', () => {
@@ -422,6 +444,13 @@ function unlockFrame(frameElement) {
             frameElement.classList.remove('unlocked-glow');
         }, 1200);
     }, 100);
+
+    // Salva nei progressi dell'utente
+    const frameId = frameElement.dataset.frameId || frameElement.id || frameElement.getAttribute('src') || '';
+    if (frameId && !currentUser.unlockedFrames.includes(frameId)) {
+        currentUser.unlockedFrames.push(frameId);
+        saveUserProgress({ unlockedFrames: currentUser.unlockedFrames });
+    }
 }
 
 // Aggiungi lucchetti agli elementi bloccati

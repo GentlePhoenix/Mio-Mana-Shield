@@ -11,6 +11,30 @@ if (!currentUser) {
     if (elLeague) elLeague.textContent = 'League: ' + (currentUser.league || 'Wood');
     if (elRanking) elRanking.textContent = 'Rank: #' + (Number(currentUser.rank != null ? currentUser.rank : 0).toLocaleString('en-US'));
     if (elCoinValue) elCoinValue.textContent = (currentUser.goldCoins != null ? currentUser.goldCoins : 0).toLocaleString('en-US');
+
+    // Inizializza collezioni sbloccate se mancanti
+    currentUser.unlockedAvatars = Array.isArray(currentUser.unlockedAvatars) ? currentUser.unlockedAvatars : [];
+    currentUser.unlockedFrames = Array.isArray(currentUser.unlockedFrames) ? currentUser.unlockedFrames : [];
+    currentUser.unlockedDecks = Array.isArray(currentUser.unlockedDecks) ? currentUser.unlockedDecks : [];
+}
+
+// Salvataggio progressi utente (avatar/frame/deck sbloccati, ecc.)
+async function saveUserProgress(partial) {
+    if (!currentUser || currentUser.id == null) return;
+    try {
+        const res = await fetch('http://localhost:3000/api/users/' + encodeURIComponent(currentUser.id), {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(partial)
+        });
+        const data = await res.json();
+        if (data && data.success && data.user) {
+            Object.assign(currentUser, data.user);
+            sessionStorage.setItem('manaShieldUser', JSON.stringify(currentUser));
+        }
+    } catch (e) {
+        console.error('Errore salvataggio progressi utente:', e);
+    }
 }
 
 document.getElementById('player-avatar-slot').addEventListener('click', () => {
@@ -457,3 +481,32 @@ for (let i = 1; i <= 6; i++) {
         });
     }
 }
+
+// Funzione per sbloccare un deck (skin / iDeck)
+function unlockDeck(deckElement) {
+    if (!deckElement || deckElement.getAttribute('data-unlocked') === 'true') {
+        return;
+    }
+
+    // ID logico del deck: usa data-deck-id se presente, altrimenti id DOM o altro identificatore
+    const deckId = deckElement.dataset.deckId || deckElement.id || deckElement.getAttribute('data-deck-name') || '';
+    if (!deckId) {
+        console.warn('unlockDeck: impossibile determinare l\'ID del deck', deckElement);
+        return;
+    }
+
+    // Effetto visivo di sblocco (se stai usando classi CSS locked/unlocked)
+    deckElement.classList.remove('locked');
+    deckElement.classList.add('unlocked');
+    deckElement.setAttribute('data-unlocked', 'true');
+    deckElement.style.cursor = 'pointer';
+
+    // Aggiorna stato utente solo se non già presente
+    if (!currentUser.unlockedDecks.includes(deckId)) {
+        currentUser.unlockedDecks.push(deckId);
+        saveUserProgress({ unlockedDecks: currentUser.unlockedDecks });
+    }
+}
+
+// Esponi la funzione globalmente per usarla da HTML o da altre logiche (es. acquisto nello shop)
+window.unlockDeck = unlockDeck;
