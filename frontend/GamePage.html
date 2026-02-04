@@ -24,7 +24,7 @@
     <div id="phase-indicator" class="phase-indicator" aria-live="polite">
         <span class="phase-indicator-label">Phase</span>
         <span id="phase-indicator-value" class="phase-indicator-value">—</span>
-        <span id="phase-indicator-mana-hint" class="phase-indicator-mana-hint hidden">Sacrifice 1 card for +1 Mana or skip</span>
+        <span id="phase-indicator-mana-hint" class="phase-indicator-mana-hint hidden">Sacrifice a card in your hand to gain +1 Mana</span>
         <span id="phase-indicator-main-plays" class="phase-indicator-main-plays hidden" aria-live="polite">Cards this main: 0/0</span>
         <span id="phase-indicator-turn" class="phase-indicator-turn">—</span>
         <button type="button" id="next-phase-btn" class="next-phase-btn hidden">Next phase</button>
@@ -157,6 +157,12 @@
             <button type="button" id="broken-shield-play-btn" class="coin-toss-banner-btn broken-shield-btn">Play for free (reveal)</button>
             <button type="button" id="broken-shield-hand-btn" class="coin-toss-banner-btn broken-shield-btn">Add to hand</button>
         </div>
+    </div>
+    <!-- Banner selezione bersaglio per Removal / Double-Removal -->
+    <div id="removal-targeting-banner" class="removal-targeting-banner hidden" aria-live="polite">
+        <p id="removal-targeting-text" class="removal-targeting-text">Seleziona 1 creatura avversaria da bersagliare</p>
+        <button type="button" id="removal-targeting-confirm-btn" class="removal-targeting-confirm-btn hidden">Conferma</button>
+        <button type="button" id="removal-targeting-cancel-btn" class="removal-targeting-cancel-btn">Annulla</button>
     </div>
     <div id="settings-overlay" class="settings-overlay hidden"></div>
     <div id="settings-banner" class="settings-banner hidden">
