@@ -6,8 +6,10 @@
       "password": "$2b$10$CiST06rkWfxicnOKRORMyeIuK/A8/vfur33rWgrz13C2TOiayVHRC",
       "league": "Gold",
       "rank": 1205,
-      "goldCoins": 999998499,
-      "unlockedAvatars": [],
+      "goldCoins": 999999999,
+      "unlockedAvatars": [
+        "3"
+      ],
       "unlockedFrames": [
         "2",
         "4"

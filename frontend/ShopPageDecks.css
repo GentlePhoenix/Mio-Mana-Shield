@@ -713,17 +713,12 @@ header {
     margin: 0 auto;
 }
 
-#shop-decks-container {
-    height: 30vh;
-    width: auto;
-}
-
 /* FOOTER */
 footer {
     display: flex;
     justify-content: center;
     align-items: center;
-    margin-top: 12vh;
+    margin-top: 4vh;
     padding: 20px 0;
     margin-left: 1.5vh;
     /* Sfuma dal trasparente in basso al nero 40% in alto */
@@ -776,28 +771,45 @@ footer {
         font-size: 2.6vh;
     }
 }
-#main {
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-}
 
 #shop-decks-container {
     display: flex;
     flex-direction: row;
     align-items: center;
+    justify-content: flex-start;
     overflow-x: auto;
     overflow-y: hidden;
     white-space: nowrap;
-    width: 38vw;
-    height: 40vh;
-    border: 2vh transparent black;
-    padding: 5vh 5vh 5vh 5vh;
-    border-radius: 5vh;
+    width: 70vw;
+    max-width: 1200px;
+    height: 26vh;
+    margin: 6vh auto 0;
+    border: 1.5vh transparent black;
+    padding: 3vh;
+    border-radius: 4vh;
     background: rgba(0, 0, 0, 0.5);
     scrollbar-width: thin;
-    scrollbar-color: gray gray;
-    gap: 5vh;
+    scrollbar-color: gold rgba(0, 0, 0, 0.3);
+    gap: 3vh;
+}
+
+#shop-decks-container::-webkit-scrollbar {
+    height: 12px;
+}
+
+#shop-decks-container::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+}
+
+#shop-decks-container::-webkit-scrollbar-thumb {
+    background: gold;
+    border-radius: 10px;
+    border: 2px solid rgba(0, 0, 0, 0.3);
+}
+
+#shop-decks-container::-webkit-scrollbar-thumb:hover {
+    background: #ffd700;
 }
 
 .box-scroll-content {
@@ -808,7 +820,7 @@ footer {
 }
 
 .card-back {
-    height: 30vh;
+    height: 20vh;
     border-radius: 10%;
     box-shadow: rgb(0, 60, 255) 0px 0px 15px 10px;
     filter: brightness(1.1);
@@ -822,21 +834,21 @@ footer {
     align-items: center;
     justify-content: flex-start;
     flex-shrink: 0;
-    width: 200px;
+    width: 140px;
 }
 
 /* Nome del mazzo sopra ogni immagine */
 .deck-slot-label {
     display: block;
     font-family: 'Cinzel', serif;
-    font-size: 3vh;
+    font-size: 2.2vh;
     font-weight: 700;
     color: gold;
     text-align: center;
     text-shadow:
         0 0 6px rgba(255, 215, 0, 0.8),
         1px 1px 2px rgba(0, 0, 0, 1);
-    margin-bottom: 0.8vh;
+    margin-bottom: 0.5vh;
     white-space: nowrap;
     pointer-events: none;
 }
@@ -844,8 +856,8 @@ footer {
 /* Contenitore immagine (stesse dimensioni di prima) */
 .deck-slot-image-wrap {
     position: relative;
-    width: 200px;
-    height: 30vh;
+    width: 140px;
+    height: 20vh;
     overflow: hidden;
     border-radius: 10%;
     display: flex;
@@ -883,7 +895,7 @@ footer {
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    font-size: 6vh;
+    font-size: 4vh;
     line-height: 1;
     color: gold;
     text-shadow:
@@ -902,7 +914,7 @@ footer {
 
 /* Stile base dell'immagine */
 .selectable-deck-image {
-    width: 200px;
+    width: 140px;
     border-radius: 10px;
     cursor: pointer;
     transition: all 0.3s ease;

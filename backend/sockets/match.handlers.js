@@ -187,7 +187,7 @@ export default function registerMatchHandlers(io, socket) {
       }
 
       if (match.stack && match.stack.length > 0) {
-        throw new Error("L'avversario deve prima rispondere allo stack (contro o risolvi).");
+        throw new Error("The opponent must respond to the stack first (counter or resolve).");
       }
 
       nextPhase(match);
