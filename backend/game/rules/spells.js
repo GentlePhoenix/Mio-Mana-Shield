@@ -65,7 +65,8 @@ export function resolveSpell(match, playerKey, card, targets = []) {
     }
 
     case "draw_cards": {
-      const n = card.value ?? 2;
+      // La carta draw-cards (tipo cards-draw) fa sempre pescare 2 carte
+      const n = card.type === "cards-draw" ? 2 : (card.value ?? 2);
       for (let i = 0; i < n && player.deck.length > 0; i++) {
         const drawn = player.deck.shift();
         if (drawn) player.hand.push(drawn);
