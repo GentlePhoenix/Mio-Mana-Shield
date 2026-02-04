@@ -128,6 +128,9 @@ export default function registerMatchHandlers(io, socket) {
 
       sacrificeCardForMana(match, playerKey, instanceId);
 
+      // Passaggio automatico alla fase successiva (mana → main)
+      nextPhase(match);
+
       broadcastState(match);
     } catch (err) {
       socket.emit("error", { message: String(err) });
