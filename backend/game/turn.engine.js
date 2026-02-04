@@ -17,6 +17,8 @@ export function nextPhase(match) {
     match.turn = match.turn === "p1" ? "p2" : "p1";
     match.turnCount++;
     const activePlayer = match.players[match.turn];
+    // Untap tutte le creature del giocatore di turno (fine summoning sickness del turno precedente)
+    (activePlayer.field ?? []).forEach(c => { c.tapped = false; });
     if (activePlayer.deck.length > 0) {
       activePlayer.hand.push(activePlayer.deck.shift());
     }

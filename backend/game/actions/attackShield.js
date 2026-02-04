@@ -1,3 +1,5 @@
+import { hasAgility } from "../rules/creatures.js";
+
 /**
  * Attack a specific opponent shield with one creature.
  * Taps the creature and removes (breaks) the target shield.
@@ -19,8 +21,9 @@ export function attackShield(match, playerKey, attackerInstanceId, targetShieldI
   if (!creature) {
     throw new Error("Creature not found on battlefield");
   }
-  if (creature.tapped) {
-    throw new Error("Creature already tapped");
+  // Summoning sickness: non può attaccare il turno in cui è stata evocata, a meno che non abbia Agility
+  if (creature.tapped && !hasAgility(creature)) {
+    throw new Error("Creature cannot attack the turn it was played (summoning sickness). Agility allows attacking immediately.");
   }
 
   const shieldIndex = enemy.shields.findIndex(s => s.instanceId === targetShieldInstanceId);

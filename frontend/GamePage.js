@@ -10,6 +10,13 @@ if (!currentUser) {
     window.location.href = "index.html";
 }
 
+/** True se la carta ha l'abilità Agility (può attaccare il turno in cui è evocata). */
+function hasAgility(card) {
+    if (!card) return false;
+    const effect = ((card.effect ?? "") + " " + (card.description ?? "")).toLowerCase();
+    return effect.includes("agility");
+}
+
 // =====================
 // SELETTORI DOM
 // =====================
@@ -286,7 +293,9 @@ function setupCombatPhase(state) {
     myFieldCards.forEach(cardEl => {
         const instanceId = cardEl.dataset.instanceId;
         const card = state.you?.field?.find(c => c.instanceId === instanceId);
-        if (!card || card.tapped) return;
+        // Summoning sickness: tappata = evocata questo turno; può attaccare solo se ha Agility
+        const canAttack = card && (!card.tapped || hasAgility(card));
+        if (!canAttack) return;
         cardEl.classList.remove("card-attacker-selected");
         cardEl.style.cursor = "pointer";
         cardEl.onclick = (e) => {
