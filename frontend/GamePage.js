@@ -431,8 +431,8 @@ function showBrokenShieldModal(pending, enemyField) {
         if (targetsWrap) targetsWrap.classList.remove("hidden");
         const label = document.querySelector(".broken-shield-target-label");
         if (label) label.textContent = requiredTargetCount === 2
-            ? "Seleziona 2 creature avversarie da colpire:"
-            : "Seleziona 1 creatura avversaria da colpire:";
+            ? "Select 2 opponent creatures to target:"
+            : "Select 1 opponent creature to target:";
         targetList.innerHTML = "";
         enemyField.forEach(c => {
             const wrap = document.createElement("div");
@@ -460,7 +460,7 @@ function showBrokenShieldModal(pending, enemyField) {
         if (!matchId) return;
         if (canPlayForFree) {
             if (needsTargets && brokenShieldSelectedTargets.length !== requiredTargetCount) {
-                alert(requiredTargetCount === 2 ? "Seleziona 2 creature avversarie." : "Seleziona 1 creatura avversaria.");
+                alert(requiredTargetCount === 2 ? "Select 2 opponent creatures." : "Select 1 opponent creature.");
                 return;
             }
             const targets = (brokenShieldSelectedTargets || []).map(id => ({ id, instanceId: id }));
