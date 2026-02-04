@@ -24,9 +24,11 @@
     <div id="phase-indicator" class="phase-indicator" aria-live="polite">
         <span class="phase-indicator-label">Phase</span>
         <span id="phase-indicator-value" class="phase-indicator-value">—</span>
-        <span id="phase-indicator-mana-hint" class="phase-indicator-mana-hint hidden">Sacrifice a card in your hand to gain +1 Mana</span>
-        <span id="phase-indicator-main-plays" class="phase-indicator-main-plays hidden" aria-live="polite">Cards this main: 0/0</span>
-        <span id="phase-indicator-combat-hint" class="phase-indicator-combat-hint hidden" aria-live="polite">Seleziona una creatura, poi clicca su uno scudo avversario o sul profilo per attaccare.</span>
+        <span id="phase-indicator-mana-hint" class="phase-indicator-mana-hint hidden">Sacrifice a card in your hand to
+            gain +1 Mana</span>
+        <span id="phase-indicator-main-plays" class="phase-indicator-main-plays hidden" aria-live="polite">Cards this
+            main: 0/0</span>
+        <span id="phase-indicator-combat-hint" class="phase-indicator-combat-hint hidden" aria-live="polite"></span>
         <span id="phase-indicator-turn" class="phase-indicator-turn">—</span>
         <button type="button" id="next-phase-btn" class="next-phase-btn hidden">Next phase</button>
     </div>
@@ -153,32 +155,38 @@
     <div id="broken-shield-overlay" class="discard-overlay broken-shield-overlay hidden" aria-hidden="true"></div>
     <div id="broken-shield-banner" class="discard-banner broken-shield-banner hidden" aria-live="polite">
         <p class="discard-title">Shield broken!</p>
-        <p class="broken-shield-hint">One of your shield cards was broken. You can play it for free (revealing it) or add it to your hand.</p>
+        <p class="broken-shield-hint">One of your shield cards was broken. You can play it for free (revealing it) or
+            add it to your hand.</p>
         <div id="broken-shield-card-container" class="broken-shield-card-container"></div>
         <div id="broken-shield-targets" class="broken-shield-targets hidden">
             <p class="broken-shield-target-label">Select opponent creature(s) to target:</p>
             <div id="broken-shield-target-list" class="broken-shield-target-list"></div>
         </div>
         <div class="broken-shield-buttons">
-            <button type="button" id="broken-shield-play-btn" class="coin-toss-banner-btn broken-shield-btn">Play for free (reveal)</button>
-            <button type="button" id="broken-shield-hand-btn" class="coin-toss-banner-btn broken-shield-btn">Add to hand</button>
+            <button type="button" id="broken-shield-play-btn" class="coin-toss-banner-btn broken-shield-btn">Play for
+                free (reveal)</button>
+            <button type="button" id="broken-shield-hand-btn" class="coin-toss-banner-btn broken-shield-btn">Add to
+                hand</button>
         </div>
     </div>
     <!-- Banner stack: avversario ha giocato una carta, puoi controbattere o lasciare risolvere -->
     <div id="stack-response-banner" class="stack-response-banner hidden" aria-live="polite">
         <p id="stack-response-text" class="stack-response-text">The opponent played a card on the stack.</p>
-        <p id="stack-response-hint" class="stack-response-hint">Use a Counter card (floating mana) to counter it, or let it resolve.</p>
+        <p id="stack-response-hint" class="stack-response-hint">Use a Counter card (floating mana) to counter it, or let
+            it resolve.</p>
         <button type="button" id="stack-resolve-btn" class="stack-resolve-btn">Resolve</button>
     </div>
     <!-- Banner selezione bersaglio per Removal / Double-Removal -->
     <div id="removal-targeting-banner" class="removal-targeting-banner hidden" aria-live="polite">
         <p id="removal-targeting-text" class="removal-targeting-text">Select 1 opponent creature to target</p>
-        <button type="button" id="removal-targeting-confirm-btn" class="removal-targeting-confirm-btn hidden">Confirm</button>
+        <button type="button" id="removal-targeting-confirm-btn"
+            class="removal-targeting-confirm-btn hidden">Confirm</button>
         <button type="button" id="removal-targeting-cancel-btn" class="removal-targeting-cancel-btn">Cancel</button>
     </div>
     <!-- Blocker choice banner: defender chooses a creature to block or passes -->
     <div id="blocker-choice-banner" class="blocker-choice-banner hidden" aria-live="polite">
-        <p id="blocker-choice-text" class="blocker-choice-text">An attacker is targeting one of your shields. Choose a creature to block with, or pass.</p>
+        <p id="blocker-choice-text" class="blocker-choice-text">An attacker is targeting one of your shields. Choose a
+            creature to block with, or pass.</p>
         <button type="button" id="blocker-choice-pass-btn" class="blocker-choice-pass-btn">Don't block</button>
     </div>
     <!-- Message for attacker waiting for defender to choose blocker -->
