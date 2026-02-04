@@ -372,6 +372,17 @@ footer {
     min-height: 24vh;
 }
 
+/* Zona campo avversario: stesse dimensioni del campo giocatore */
+#opponent-battlefield-area {
+    align-items: center;
+    justify-content: center;
+    padding-top: 2px;
+    overflow: visible;
+    min-height: 24vh;
+    position: relative;
+    z-index: 2;
+}
+
 #player-battlefield-area.drop-target {
     outline: 2px dashed rgba(255, 215, 0, 0.7);
     background: rgba(255, 215, 0, 0.08);
@@ -405,14 +416,21 @@ footer {
     overflow: hidden;
 }
 
-#player-battlefield-area .card:hover,
-#opponent-battlefield-area .card:hover {
+/* Hover carte giocatore in campo: ingrandimento sul posto */
+#player-battlefield-area .card:hover {
     z-index: 100;
-    transform: scale(1.6) translateY(-25%);
+    transform: scale(1.6);
 }
 
-/* Contenuto carte in campo: stesse proporzioni della mano (em e %) */
-#player-battlefield-area .card .cardContent {
+/* Hover carte avversario in campo: ingrandimento sul posto, sopra gli scudi (z-index alto) */
+#opponent-battlefield-area .card:hover {
+    z-index: 10002;
+    transform: scale(1.6);
+}
+
+/* Contenuto carte in campo: stesse proporzioni della mano (em e %) – giocatore e avversario */
+#player-battlefield-area .card .cardContent,
+#opponent-battlefield-area .card .cardContent {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -422,7 +440,8 @@ footer {
     min-height: 0;
 }
 
-#player-battlefield-area .card .cardImage {
+#player-battlefield-area .card .cardImage,
+#opponent-battlefield-area .card .cardImage {
     flex: 1;
     min-height: 0;
     max-height: 48%;
@@ -432,7 +451,8 @@ footer {
     object-position: center;
 }
 
-#player-battlefield-area .card .cardDescription {
+#player-battlefield-area .card .cardDescription,
+#opponent-battlefield-area .card .cardDescription {
     font-size: 0.6em;
     margin: 0;
     line-height: 1.1;
@@ -444,7 +464,8 @@ footer {
     flex-shrink: 0;
 }
 
-#player-battlefield-area .card .cardAttributes {
+#player-battlefield-area .card .cardAttributes,
+#opponent-battlefield-area .card .cardAttributes {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -454,7 +475,8 @@ footer {
     flex-shrink: 0;
 }
 
-#player-battlefield-area .card .cardAttributes p {
+#player-battlefield-area .card .cardAttributes p,
+#opponent-battlefield-area .card .cardAttributes p {
     margin: 0;
     font-size: 1em;
 }
@@ -497,7 +519,8 @@ footer {
 
 /* Titoli: più piccoli, leggibili per intero (wrap se necessario) */
 .card-hand .card .cardTitle,
-#player-battlefield-area .card .cardTitle {
+#player-battlefield-area .card .cardTitle,
+#opponent-battlefield-area .card .cardTitle {
     font-size: 1em;
     line-height: 1.1;
     margin: 0;

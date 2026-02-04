@@ -214,8 +214,9 @@ function renderMatchState(state) {
     // =======================
     // OPPONENT
     // =======================
+    // Campo avversario: carte scoperte (giocate in campo). Scudi e mano restano coperte sotto.
     state.enemy.field.forEach(card => {
-        const cardEl = createCardElement(card, false, true);
+        const cardEl = createCardElement(card, false, false);
         opponentBattlefield.appendChild(cardEl);
     });
 
