@@ -9,12 +9,16 @@ export default function registerMatchmaking(io, socket, options = {}) {
   const { dbPath } = options;
 
   socket.on("findMatch", user => {
+    // SECURITY: Do not trust the client-provided `user` object.
+    // Use an authenticated identity from the socket session/token instead.
     queue.push({ socket, user });
 
     if (queue.length >= 2) {
       const p1 = queue.shift();
       const p2 = queue.shift();
 
+      // SECURITY: Deck selection should be determined/validated server-side
+      // (never accept a client-provided deck list).
       const deckTemplate = loadDefaultDeck(dbPath);
 
       const match = createMatch(p1, p2);
