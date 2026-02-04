@@ -174,6 +174,11 @@ function renderMatchState(state) {
     }
     hideAttackArrow();
 
+    // Quante carte sono state appena pescate (mano attuale vs precedente); al primo render non animare
+    const prevHandLength = lastMatchState ? (lastMatchState.you?.hand?.length ?? 0) : (state.you?.hand?.length ?? 0);
+    const newCardsCount = lastMatchState ? Math.max(0, (state.you?.hand?.length ?? 0) - prevHandLength) : 0;
+    const firstNewCardIndex = (state.you?.hand?.length ?? 0) - newCardsCount;
+
     // Pulizia aree
     playerHand.innerHTML = '';
     playerBattlefield.innerHTML = '';
@@ -186,8 +191,13 @@ function renderMatchState(state) {
     // PLAYER
     // =======================
     const isManaPhaseSacrifice = state.phase === 'mana' && state.turn === state.you?.youAre && !state.you?.manaSacrificedThisPhase;
-    state.you.hand.forEach(card => {
+    (state.you?.hand ?? []).forEach((card, index) => {
         const cardEl = createCardElement(card, true, false, isManaPhaseSacrifice);
+        const isNewlyDrawn = index >= firstNewCardIndex && newCardsCount > 0;
+        if (isNewlyDrawn) {
+            cardEl.classList.add('card-just-drawn');
+            cardEl.addEventListener('animationend', () => cardEl.classList.remove('card-just-drawn'), { once: true });
+        }
         playerHand.appendChild(cardEl);
     });
 
@@ -431,8 +441,8 @@ function showBrokenShieldModal(pending, enemyField) {
         if (targetsWrap) targetsWrap.classList.remove("hidden");
         const label = document.querySelector(".broken-shield-target-label");
         if (label) label.textContent = requiredTargetCount === 2
-            ? "Seleziona 2 creature avversarie da colpire:"
-            : "Seleziona 1 creatura avversaria da colpire:";
+            ? "Select 2 opponent creatures to target:"
+            : "Select 1 opponent creature to target:";
         targetList.innerHTML = "";
         enemyField.forEach(c => {
             const wrap = document.createElement("div");
@@ -460,7 +470,7 @@ function showBrokenShieldModal(pending, enemyField) {
         if (!matchId) return;
         if (canPlayForFree) {
             if (needsTargets && brokenShieldSelectedTargets.length !== requiredTargetCount) {
-                alert(requiredTargetCount === 2 ? "Seleziona 2 creature avversarie." : "Seleziona 1 creatura avversaria.");
+                alert(requiredTargetCount === 2 ? "Select 2 opponent creatures." : "Select 1 opponent creature.");
                 return;
             }
             const targets = (brokenShieldSelectedTargets || []).map(id => ({ id, instanceId: id }));

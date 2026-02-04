@@ -219,6 +219,28 @@ footer {
     transform: scale(3);
 }
 
+/* Animazione pescata: la carta entra dalla zona mazzo (destra) verso la mano */
+#player-hand .card.card-just-drawn {
+    animation: drawCardIn 0.55s cubic-bezier(0.34, 1.2, 0.64, 1) forwards;
+    transform-origin: right bottom;
+}
+
+@keyframes drawCardIn {
+    0% {
+        opacity: 0;
+        transform: translateX(120px) scale(0.4);
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+/* Dopo l'animazione, hover torna a funzionare normalmente (la classe viene rimossa via JS) */
+
 /* REGOLA D'ORO PER LE CARTE: MAI PIÙ ALTE DEL CONTENITORE */
 .card-hand img,
 #player-deck img,
