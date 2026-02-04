@@ -143,10 +143,35 @@
             <button id="close-coin-btn" type="button" class="coin-btn-close">CLOSE</button>
         </div>
     </div>
+
+    <!-- BANNER DI CONFERMA ACQUISTO GOLD COINS -->
+    <div id="purchase-overlay" class="purchase-overlay hidden"></div>
+    <div id="purchase-banner" class="purchase-banner hidden">
+        <div class="purchase-content">
+            <p id="purchase-title">Confirm your purchase</p>
+            <p id="purchase-pack-info">
+                You are buying
+                <span id="purchase-pack-coins">0</span>
+                gold coins for
+                <span id="purchase-pack-price">$0.00</span>
+            </p>
+            <div class="purchase-methods">
+                <button id="purchase-paypal-btn" type="button" class="purchase-btn-primary">
+                    PAY WITH PAYPAL
+                </button>
+                <button id="purchase-card-btn" type="button" class="purchase-btn-secondary">
+                    PAY WITH CREDIT CARD
+                </button>
+            </div>
+            <div id="paypal-buttons-container" class="paypal-buttons hidden"></div>
+            <button id="purchase-close-btn" type="button" class="purchase-btn-close">CANCEL</button>
+        </div>
+    </div>
     <footer>
         <img src="assets/mana-shield-shop-back-to-menu-button.png" id="shop-back-to-menu-btn">
     </footer>
     <audio id="bg-music" src="assets/audio/mana-shield-soundtrack.mpeg" loop></audio>
+    <script src="https://www.paypal.com/sdk/js?client-id=TUO_CLIENT_ID_SANDBOX&currency=USD"></script>
     <script src="avatar-slot.js"></script>
     <script src="ShopPage.js"></script>
 </body>
