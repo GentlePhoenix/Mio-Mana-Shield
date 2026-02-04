@@ -25,6 +25,9 @@ const playerBattlefield = document.getElementById('player-battlefield-area');
 const playerShieldsArea = document.getElementById('player-shields-area');
 const playerDeckCounter = document.querySelector('#player-deck .deck-count');
 
+const playerDiscardPileEl = document.getElementById('player-discard-pile');
+const opponentDiscardPileEl = document.getElementById('opponent-discard-pile');
+
 const opponentBattlefield = document.getElementById('opponent-battlefield-area');
 const opponentHand = document.getElementById('opponent-hand');
 const opponentShieldsArea = document.getElementById('opponent-shields-area');
@@ -148,10 +151,7 @@ function renderMatchState(state) {
     if (playerManaValueEl) playerManaValueEl.textContent = state.you?.mana ?? 0;
     if (opponentManaValueEl) opponentManaValueEl.textContent = state.enemy?.mana ?? 0;
 
-    const playerDiscardCountEl = document.getElementById('player-discard-count');
-    const opponentDiscardCountEl = document.getElementById('opponent-discard-count');
-    if (playerDiscardCountEl) playerDiscardCountEl.textContent = state.you?.graveyard?.length ?? 0;
-    if (opponentDiscardCountEl) opponentDiscardCountEl.textContent = state.enemy?.graveyardCount ?? 0;
+    updateDiscardPiles(state);
 
     lastMatchState = state;
 
@@ -248,6 +248,53 @@ function renderMatchState(state) {
         img.className = 'card-back';
         cardEl.appendChild(img);
         opponentHand.appendChild(cardEl);
+    }
+}
+
+// =====================
+// DISCARD PILES (graveyard): top card + popup
+// =====================
+function updateDiscardPiles(state) {
+    const playerStackEl = document.querySelector('#player-discard-pile .discard-pile-stack');
+    const opponentStackEl = document.querySelector('#opponent-discard-pile .discard-pile-stack');
+    const playerCountEl = document.getElementById('player-discard-count');
+    const opponentCountEl = document.getElementById('opponent-discard-count');
+
+    const playerGraveyard = state.you?.graveyard || [];
+    const enemyGraveyard = state.enemy?.graveyard || null;
+    const enemyCount = state.enemy?.graveyardCount ?? (enemyGraveyard ? enemyGraveyard.length : 0);
+
+    if (playerCountEl) playerCountEl.textContent = playerGraveyard.length;
+    if (opponentCountEl) opponentCountEl.textContent = enemyCount;
+
+    if (playerStackEl) {
+        const existingImg = playerStackEl.querySelector('.discard-pile-top-image');
+        if (existingImg) existingImg.remove();
+        playerStackEl.classList.remove('filled');
+        const topCard = playerGraveyard[playerGraveyard.length - 1];
+        if (topCard) {
+            const img = document.createElement('img');
+            img.src = topCard.image || CARD_BACK_URL;
+            img.alt = topCard.name || 'Top discarded card';
+            img.className = 'discard-pile-top-image';
+            playerStackEl.appendChild(img);
+            playerStackEl.classList.add('filled');
+        }
+    }
+
+    if (opponentStackEl) {
+        const existingImg = opponentStackEl.querySelector('.discard-pile-top-image');
+        if (existingImg) existingImg.remove();
+        opponentStackEl.classList.remove('filled');
+        const topEnemyCard = enemyGraveyard && enemyGraveyard[enemyGraveyard.length - 1];
+        if (topEnemyCard) {
+            const img = document.createElement('img');
+            img.src = topEnemyCard.image || CARD_BACK_URL;
+            img.alt = topEnemyCard.name || 'Top discarded card';
+            img.className = 'discard-pile-top-image';
+            opponentStackEl.appendChild(img);
+            opponentStackEl.classList.add('filled');
+        }
     }
 }
 
@@ -440,6 +487,56 @@ document.getElementById('exit-match-btn').addEventListener('click', () => {
 });
 
 // =====================
+// POPUP VISUALIZZAZIONE DISCARD PILES
+// =====================
+function openDiscardBanner(isPlayer) {
+    if (!lastMatchState) return;
+    const overlay = document.getElementById('discard-overlay');
+    const banner = document.getElementById('discard-banner');
+    const titleEl = document.getElementById('discard-title');
+    const container = document.getElementById('discard-cards-container');
+    if (!overlay || !banner || !titleEl || !container) return;
+
+    container.innerHTML = '';
+
+    const pile = isPlayer
+        ? (lastMatchState.you?.graveyard || [])
+        : (lastMatchState.enemy?.graveyard || []);
+    const enemyCount = lastMatchState.enemy?.graveyardCount ?? (lastMatchState.enemy?.graveyard?.length || 0);
+
+    titleEl.textContent = isPlayer ? 'Your discard pile' : "Opponent's discard pile";
+
+    if (!pile || pile.length === 0) {
+        const msg = document.createElement('p');
+        msg.className = 'discard-empty-text';
+        if (!isPlayer && enemyCount > 0 && !lastMatchState.enemy?.graveyard) {
+            msg.textContent = 'Opponent graveyard details are hidden in this match.';
+        } else {
+            msg.textContent = 'The discard pile is currently empty.';
+        }
+        container.appendChild(msg);
+    } else {
+        // Mostra carte dalla più recente (in cima) alla più vecchia
+        const cardsToRender = [...pile].reverse();
+        cardsToRender.forEach(card => {
+            const cardEl = createCardElement(card, false, false);
+            cardEl.classList.add('discard-banner-card');
+            container.appendChild(cardEl);
+        });
+    }
+
+    overlay.classList.remove('hidden');
+    banner.classList.remove('hidden');
+}
+
+function closeDiscardBanner() {
+    const overlay = document.getElementById('discard-overlay');
+    const banner = document.getElementById('discard-banner');
+    if (overlay) overlay.classList.add('hidden');
+    if (banner) banner.classList.add('hidden');
+}
+
+// =====================
 // START MUSICA
 // =====================
 const music = document.getElementById("bg-music");
@@ -528,6 +625,30 @@ document.getElementById('reset-settings-btn').addEventListener('click', () => {
         alert('Impostazioni ripristinate.');
     }
 });
+
+// Eventi per popup discard
+const discardOverlayEl = document.getElementById('discard-overlay');
+const discardCloseBtn = document.getElementById('discard-close-btn');
+
+if (playerDiscardPileEl) {
+    playerDiscardPileEl.addEventListener('click', () => openDiscardBanner(true));
+}
+
+if (opponentDiscardPileEl) {
+    opponentDiscardPileEl.addEventListener('click', () => openDiscardBanner(false));
+}
+
+if (discardOverlayEl) {
+    discardOverlayEl.addEventListener('click', (e) => {
+        if (e.target.id === 'discard-overlay') {
+            closeDiscardBanner();
+        }
+    });
+}
+
+if (discardCloseBtn) {
+    discardCloseBtn.addEventListener('click', closeDiscardBanner);
+}
 
 document.getElementById('logout-btn').addEventListener('click', async () => {
     const user = JSON.parse(sessionStorage.getItem('manaShieldUser') || 'null');

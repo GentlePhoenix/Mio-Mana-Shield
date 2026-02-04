@@ -820,7 +820,7 @@ footer {
 /* Discard pile (graveyard): avversario in alto a destra, giocatore in basso a destra */
 .discard-pile {
     position: fixed;
-    right: 20px;
+    right: 37.5px;
     z-index: 85;
     display: flex;
     flex-direction: column;
@@ -850,24 +850,153 @@ footer {
     position: relative;
     width: 50px;
     height: 70px;
-    background: url("assets/mana-shield-card-back.png") center/cover no-repeat;
+    background: transparent;
     border-radius: 6px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+    border: 2px dashed rgba(255, 215, 0, 0.35);
+    box-shadow: none;
     display: flex;
     align-items: center;
     justify-content: center;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.discard-pile-stack.filled {
+    background: url("assets/mana-shield-card-back.png") center/cover no-repeat;
+    border-style: solid;
+    border-color: rgba(255, 215, 0, 0.9);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
 }
 
 .discard-pile-count {
-    font-size: 1rem;
+    position: absolute;
+    right: 4px;
+    bottom: 2px;
+    padding: 0 4px;
+    font-size: 0.7rem;
     font-weight: 700;
     color: gold;
+    background: rgba(0, 0, 0, 0.8);
+    border-radius: 4px;
     text-shadow: 0 0 4px rgba(0, 0, 0, 0.9);
+}
+
+.discard-pile-top-image {
+    position: absolute;
+    inset: 4px;
+    width: calc(100% - 8px);
+    height: calc(100% - 8px);
+    object-fit: cover;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.7);
 }
 
 /* GAME PAGE ACTIONS (Settings + Exit match) - centro-sinistra della pagina, uno sopra l'altro */
 .hidden {
     display: none;
+}
+
+/* Overlay popup per visualizzare il contenuto delle discard piles */
+.discard-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: rgba(0, 0, 0, 0.75);
+    pointer-events: auto;
+}
+
+.discard-overlay.hidden {
+    display: none;
+}
+
+.discard-banner {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10001;
+    max-width: 90vw;
+    max-height: 80vh;
+    padding: 24px 32px 20px;
+    background: rgba(0, 7, 36, 0.98);
+    border: 3px solid gold;
+    border-radius: 16px;
+    box-shadow: 0 0 40px rgba(255, 215, 0, 0.5);
+    font-family: 'Cinzel', serif;
+    color: gold;
+    text-align: center;
+    pointer-events: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.discard-banner.hidden {
+    display: none;
+}
+
+.discard-content {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    height: 100%;
+}
+
+.discard-title {
+    margin: 0;
+    font-size: clamp(1rem, 2.6vw, 1.4rem);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    border-bottom: 1px solid rgba(255, 215, 0, 0.5);
+    padding-bottom: 6px;
+}
+
+.discard-cards-container {
+    flex: 1;
+    margin-top: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    align-items: flex-start;
+    overflow-y: auto;
+    padding: 4px;
+}
+
+.discard-banner-card {
+    transform: none !important;
+    height: auto;
+    max-height: 260px;
+    max-width: 180px;
+}
+
+.discard-banner-card:hover {
+    transform: none !important;
+}
+
+.discard-close-btn {
+    align-self: center;
+    margin-top: 8px;
+    padding: 8px 20px;
+    border-radius: 8px;
+    border: 2px solid gold;
+    background: rgba(80, 0, 0, 0.9);
+    color: gold;
+    font-family: 'Cinzel', serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: filter 0.2s, transform 0.1s;
+}
+
+.discard-close-btn:hover {
+    filter: brightness(1.2);
+    transform: scale(1.03);
+}
+
+.discard-empty-text {
+    font-size: 0.9rem;
+    opacity: 0.85;
 }
 
 /* Overlay dietro il banner coin toss (rende il banner ben visibile) */
