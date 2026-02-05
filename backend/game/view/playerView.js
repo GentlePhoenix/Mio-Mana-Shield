@@ -30,6 +30,24 @@ export function getPlayerView(match, playerKey) {
     }
   }
 
+  // Pending discard step when a player ends the turn with more than the hand limit.
+  const HAND_LIMIT = 7;
+  let pendingDiscard = null;
+  let waitingForDiscard = false;
+  if (match.pendingDiscard) {
+    if (match.pendingDiscard.playerKey === playerKey) {
+      const extraCards = Math.max(0, (you.hand?.length ?? 0) - HAND_LIMIT);
+      if (extraCards > 0) {
+        pendingDiscard = {
+          handLimit: HAND_LIMIT,
+          extraCards
+        };
+      }
+    } else {
+      waitingForDiscard = true;
+    }
+  }
+
   // Invia il campo con ogni carta esplicitamente (incluso tapped) per il combat
   const youField = (you.field || []).map((c) => ({ ...c, tapped: !!c.tapped }));
 
@@ -37,8 +55,16 @@ export function getPlayerView(match, playerKey) {
   const canRespond = stack.length > 0 && match.turn !== playerKey;
   const floatingMana = you.floatingMana ?? 0;
 
-  // Il giocatore di turno non può passare fase finché il difensore deve agire (bloccante o scudo rotto)
-  const blockEndPhase = match.turn === playerKey && !!(match.pendingBlockerChoice || match.pendingBrokenShield);
+  // Il giocatore di turno non può passare fase finché:
+  // - il difensore deve agire (bloccante o scudo rotto)
+  // - deve scartare per rientrare nel limite di carte in mano
+  const blockEndPhase =
+    match.turn === playerKey &&
+    !!(
+      match.pendingBlockerChoice ||
+      match.pendingBrokenShield ||
+      (pendingDiscard && (you.hand?.length ?? 0) > HAND_LIMIT)
+    );
 
   return {
     matchId: match.id,
@@ -54,6 +80,8 @@ export function getPlayerView(match, playerKey) {
       pendingBlockerChoice,
       waitingForBlocker,
       waitingForBrokenShield,
+      pendingDiscard,
+      waitingForDiscard,
       canRespond,
       blockEndPhase
     },

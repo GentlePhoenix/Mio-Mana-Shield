@@ -1281,6 +1281,43 @@ footer {
     background: #6bb3ff;
 }
 
+/* Forced hand-size discard banner (active player must discard down to limit) */
+.hand-discard-banner {
+    position: fixed;
+    bottom: 26vh;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 640px;
+    padding: 14px 22px;
+    background: rgba(0, 7, 36, 0.96);
+    border: 2px solid #f97316;
+    border-radius: 12px;
+    box-shadow: 0 0 24px rgba(249, 115, 22, 0.6);
+    pointer-events: auto;
+}
+
+.hand-discard-banner.hidden {
+    display: none;
+}
+
+.hand-discard-text {
+    margin: 0;
+    font-size: 0.95rem;
+    color: #fed7aa;
+    text-align: center;
+}
+
+/* Visual highlight for cards that can be clicked to discard */
+.forced-discard-card {
+    outline: 2px solid #f97316;
+    box-shadow: 0 0 16px rgba(249, 115, 22, 0.9);
+    cursor: pointer !important;
+}
+
 /* Creature avversarie selezionabili come bersaglio removal */
 .card.removal-targetable {
     outline: 2px solid rgba(255, 215, 0, 0.6);
