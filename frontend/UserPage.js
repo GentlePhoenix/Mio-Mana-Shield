@@ -430,6 +430,31 @@ function unlockFrame(frameElement) {
     }, 100);
 }
 
+// Applica allo stato DOM gli avatar e le frame sbloccate salvate per l'utente (db/sessionStorage)
+function applyUnlockedFromUser() {
+    if (!currentUser) return;
+    if (Array.isArray(currentUser.unlockedAvatars)) {
+        const unlockedAv = currentUser.unlockedAvatars.map((id) => String(id));
+        document.querySelectorAll('.avatar').forEach((avatar) => {
+            const id = avatar.getAttribute('data-avatar-id');
+            if (id && unlockedAv.includes(String(id))) {
+                avatar.setAttribute('data-unlocked', 'true');
+                avatar.classList.remove('locked');
+            }
+        });
+    }
+    if (Array.isArray(currentUser.unlockedFrames)) {
+        const unlockedFr = currentUser.unlockedFrames.map((id) => String(id));
+        document.querySelectorAll('.frame:not(#player-avatar-slot)').forEach((frame) => {
+            const id = frame.getAttribute('data-frame-id');
+            if (id && unlockedFr.includes(String(id))) {
+                frame.setAttribute('data-unlocked', 'true');
+                frame.classList.remove('locked');
+            }
+        });
+    }
+}
+
 // Aggiungi lucchetti agli elementi bloccati
 function addLockOverlays() {
     // Seleziona tutti gli avatar e frame prima di wrapparli
@@ -578,9 +603,8 @@ function setupFrameSelection() {
 
 // Inizializza tutto al caricamento della pagina
 document.addEventListener('DOMContentLoaded', () => {
-    // Prima aggiungi i lucchetti
+    applyUnlockedFromUser();
     addLockOverlays();
-    // Poi configura la selezione
     setupAvatarSelection();
     setupFrameSelection();
 });

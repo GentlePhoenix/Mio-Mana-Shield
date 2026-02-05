@@ -480,6 +480,19 @@ function unlockAvatar(avatarElement) {
     }, 100);
 }
 
+// Applica allo stato DOM gli avatar sbloccati salvati per l'utente (db/sessionStorage)
+function applyUnlockedAvatarsFromUser() {
+    if (!currentUser || !Array.isArray(currentUser.unlockedAvatars)) return;
+    const unlocked = currentUser.unlockedAvatars.map((id) => String(id));
+    document.querySelectorAll('.avatar').forEach((avatar) => {
+        const id = avatar.getAttribute('data-avatar-id');
+        if (id && unlocked.includes(String(id))) {
+            avatar.setAttribute('data-unlocked', 'true');
+            avatar.classList.remove('locked');
+        }
+    });
+}
+
 // Aggiungi lucchetti agli elementi bloccati
 function addLockOverlays() {
     // Seleziona tutti gli avatar e frame prima di wrapparli
@@ -572,6 +585,7 @@ function setupAvatarSelection() {
 
 // Inizializza lucchetti e selezione quando il DOM è pronto
 document.addEventListener('DOMContentLoaded', () => {
+    applyUnlockedAvatarsFromUser();
     addLockOverlays();
     setupAvatarSelection();
 });

@@ -482,6 +482,22 @@ for (let i = 1; i <= 6; i++) {
     }
 }
 
+// Applica allo stato DOM i deck sbloccati salvati per l'utente (db/sessionStorage)
+function applyUnlockedDecksFromUser() {
+    if (!currentUser || !Array.isArray(currentUser.unlockedDecks)) return;
+    const unlocked = currentUser.unlockedDecks.map((id) => String(id));
+    document.querySelectorAll('.deck-slot-wrapper[data-deck-id]').forEach((wrapper) => {
+        const id = wrapper.getAttribute('data-deck-id');
+        if (id && unlocked.includes(String(id))) {
+            wrapper.setAttribute('data-unlocked', 'true');
+            wrapper.classList.remove('deck-slot-locked', 'locked');
+            wrapper.classList.add('unlocked');
+            const lockOverlay = wrapper.querySelector('.lock-overlay');
+            if (lockOverlay) lockOverlay.remove();
+        }
+    });
+}
+
 // --------- LOGICA COINS / COSTO SBLOCCO DECK ---------
 const DECK_UNLOCK_COST = 3500;
 
@@ -529,8 +545,10 @@ function unlockDeck(deckElement) {
         return;
     }
 
-    // Effetto visivo di sblocco (se stai usando classi CSS locked/unlocked)
-    deckElement.classList.remove('locked');
+    // Effetto visivo di sblocco: rimuovi lucchetto e classi locked
+    const lockOverlay = deckElement.querySelector('.lock-overlay');
+    if (lockOverlay) lockOverlay.remove();
+    deckElement.classList.remove('locked', 'deck-slot-locked');
     deckElement.classList.add('unlocked');
     deckElement.setAttribute('data-unlocked', 'true');
     deckElement.style.cursor = 'pointer';
@@ -544,3 +562,34 @@ function unlockDeck(deckElement) {
 
 // Esponi la funzione globalmente per usarla da HTML o da altre logiche (es. acquisto nello shop)
 window.unlockDeck = unlockDeck;
+
+// Click su deck: se bloccato -> sblocca con coins; se sbloccato -> seleziona
+function setupDeckClicks() {
+    document.querySelectorAll('.deck-slot-wrapper[data-deck-id]').forEach((wrapper) => {
+        wrapper.addEventListener('click', () => {
+            const isUnlocked = wrapper.getAttribute('data-unlocked') === 'true';
+            if (!isUnlocked) {
+                unlockDeck(wrapper);
+                return;
+            }
+            document.querySelectorAll('.deck-slot-wrapper').forEach((w) => w.classList.remove('selected'));
+            wrapper.classList.add('selected');
+            const deckId = wrapper.getAttribute('data-deck-id');
+            if (deckId) localStorage.setItem('selectedDeckId', deckId);
+        });
+    });
+    const defaultWrapper = document.querySelector('.deck-slot-default');
+    if (defaultWrapper) {
+        defaultWrapper.addEventListener('click', () => {
+            document.querySelectorAll('.deck-slot-wrapper').forEach((w) => w.classList.remove('selected'));
+            defaultWrapper.classList.add('selected');
+            localStorage.setItem('selectedDeckId', '1');
+        });
+    }
+}
+
+// Inizializza lo stato sbloccato dei deck e i click al caricamento (da db/sessionStorage)
+document.addEventListener('DOMContentLoaded', () => {
+    applyUnlockedDecksFromUser();
+    setupDeckClicks();
+});

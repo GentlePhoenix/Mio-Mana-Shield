@@ -478,6 +478,19 @@ function unlockFrame(frameElement) {
     }
 }
 
+// Applica allo stato DOM le frame sbloccate salvate per l'utente (db/sessionStorage)
+function applyUnlockedFramesFromUser() {
+    if (!currentUser || !Array.isArray(currentUser.unlockedFrames)) return;
+    const unlocked = currentUser.unlockedFrames.map((id) => String(id));
+    document.querySelectorAll('.frame:not(#player-avatar-slot)').forEach((frame) => {
+        const id = frame.getAttribute('data-frame-id');
+        if (id && unlocked.includes(String(id))) {
+            frame.setAttribute('data-unlocked', 'true');
+            frame.classList.remove('locked');
+        }
+    });
+}
+
 // Aggiungi lucchetti agli elementi bloccati
 function addLockOverlays() {
     // Seleziona tutti i frame prima di wrapparli
@@ -599,6 +612,8 @@ function setupFrameSelection() {
 
 // Inizializza tutto al caricamento della pagina
 document.addEventListener('DOMContentLoaded', () => {
+    // Applica gli sblocchi salvati per l'utente (db/sessionStorage) prima dei lucchetti
+    applyUnlockedFramesFromUser();
     // Aggiungi un piccolo delay per assicurarsi che tutto sia caricato
     setTimeout(() => {
         // Prima aggiungi i lucchetti

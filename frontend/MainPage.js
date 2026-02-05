@@ -17,6 +17,7 @@ if (!currentUser) {
             coinValueEl.textContent = formatNumber(gold);
         }
     }
+    currentUser.unlockedDecks = Array.isArray(currentUser.unlockedDecks) ? currentUser.unlockedDecks : [];
     updatePlayerProfileUI();
     // Refresh dati utente dal server per league/rank/coins aggiornati (coerenza con GamePage e resto del sito)
     (async function refreshUserProfile() {
@@ -137,27 +138,50 @@ setInterval(() => {
     }, { once: true });
 });
 
-const cards = document.querySelectorAll('.selectable-deck-image');
-
-cards.forEach(card => {
-    card.addEventListener('click', () => {
-        // 1. Rimuovi la classe 'selected' da TUTTE le carte
-        cards.forEach(c => c.classList.remove('selected'));
-
-        // 2. Aggiungila solo a quella cliccata
-        card.classList.add('selected');
-    });
-});
-
-// Deck bloccati: al click mostra messaggio (sbloccabili in futuro con gold coins)
-document.querySelectorAll('.deck-slot-locked').forEach(wrapper => {
-    wrapper.addEventListener('click', () => {
-        const unlocked = wrapper.getAttribute('data-unlocked') === 'true';
-        if (!unlocked) {
-            const deckName = wrapper.getAttribute('data-deck-name') || 'Questo deck';
-            alert(deckName + ' è bloccato. Potrai sbloccarlo in futuro acquistandolo con Gold Coins!');
+// Applica i deck sbloccati dall'utente (db/sessionStorage) e rendili selezionabili
+function applyUnlockedDecksFromUser() {
+    if (!currentUser || !Array.isArray(currentUser.unlockedDecks)) return;
+    const unlocked = currentUser.unlockedDecks.map((id) => String(id));
+    document.querySelectorAll('.deck-slot-wrapper[data-deck-id]').forEach((wrapper) => {
+        const id = wrapper.getAttribute('data-deck-id');
+        if (id && unlocked.includes(String(id))) {
+            wrapper.setAttribute('data-unlocked', 'true');
+            wrapper.classList.remove('deck-slot-locked');
+            const lockOverlay = wrapper.querySelector('.lock-overlay');
+            if (lockOverlay) lockOverlay.remove();
+            const img = wrapper.querySelector('.deck-slot-image');
+            if (img) {
+                img.classList.add('selectable-deck-image');
+                img.id = id;
+            }
         }
     });
+}
+
+function setupDeckSelection() {
+    const cards = document.querySelectorAll('.selectable-deck-image');
+    cards.forEach(card => {
+        card.addEventListener('click', () => {
+            cards.forEach(c => c.classList.remove('selected'));
+            card.classList.add('selected');
+        });
+    });
+    document.querySelectorAll('.deck-slot-locked').forEach(wrapper => {
+        wrapper.addEventListener('click', () => {
+            const unlocked = wrapper.getAttribute('data-unlocked') === 'true';
+            if (!unlocked) {
+                const deckName = wrapper.getAttribute('data-deck-name') || 'Questo deck';
+                alert(deckName + ' è bloccato. Potrai sbloccarlo in futuro acquistandolo con Gold Coins!');
+            }
+        });
+    });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    applyUnlockedDecksFromUser();
+    setupDeckSelection();
+    const defaultDeckImg = document.getElementById('1');
+    if (defaultDeckImg) defaultDeckImg.classList.add('selected');
 });
 
 // DONATE BANNER

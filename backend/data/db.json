@@ -6,15 +6,30 @@
       "password": "$2b$10$CiST06rkWfxicnOKRORMyeIuK/A8/vfur33rWgrz13C2TOiayVHRC",
       "league": "Gold",
       "rank": 1205,
-      "goldCoins": 999999999,
+      "goldCoins": 999968999,
       "unlockedAvatars": [
-        "3"
+        "3",
+        "17"
       ],
       "unlockedFrames": [
         "2",
-        "4"
+        "4",
+        "3",
+        "5",
+        "7",
+        "6",
+        "37"
       ],
-      "unlockedDecks": []
+      "unlockedDecks": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "8",
+        "7",
+        "9"
+      ]
     },
     {
       "id": 2,
