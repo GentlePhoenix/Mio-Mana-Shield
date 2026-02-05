@@ -219,7 +219,7 @@ function renderMatchState(state) {
     const playerFloatingEl = document.getElementById('player-floating-mana');
     if (playerFloatingEl) {
         const fm = state.you?.floatingMana ?? 0;
-        playerFloatingEl.textContent = fm > 0 ? ` (accumulato: ${fm})` : '';
+        playerFloatingEl.textContent = fm > 0 ? ` (floating mana: ${fm})` : '';
         playerFloatingEl.classList.toggle('hidden', fm <= 0);
     }
     if (opponentManaValueEl) opponentManaValueEl.textContent = state.enemy?.mana ?? 0;
