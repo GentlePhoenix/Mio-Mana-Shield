@@ -55,6 +55,10 @@ const registerBanner = document.getElementById('registerBanner');
 const closeRegister = document.getElementById('closeRegister');
 const registerForm = document.getElementById('registerForm');
 
+function isRegisterOpen() {
+    return registerBanner && !registerBanner.classList.contains('hidden');
+}
+
 function openRegisterBanner() {
     registerBanner.classList.remove('hidden');
     registerBanner.setAttribute('aria-hidden', 'false');
@@ -125,3 +129,16 @@ if (registerForm) {
         }
     });
 }
+
+// Login con tasto Invio (solo se il banner registrazione è chiuso)
+document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter') return;
+    if (isRegisterOpen()) return;
+
+    const active = document.activeElement;
+    const isLoginField = active && (active.id === 'username' || active.id === 'password');
+    if (isLoginField) {
+        e.preventDefault();
+        document.getElementById('enterBtn').click();
+    }
+});
