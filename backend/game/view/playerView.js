@@ -23,7 +23,8 @@ export function getPlayerView(match, playerKey) {
     if (match.pendingBlockerChoice.defenderKey === playerKey) {
       pendingBlockerChoice = {
         attackerInstanceId: match.pendingBlockerChoice.attackerInstanceId,
-        targetShieldInstanceId: match.pendingBlockerChoice.targetShieldInstanceId
+        targetShieldInstanceId: match.pendingBlockerChoice.targetShieldInstanceId ?? null,
+        type: match.pendingBlockerChoice.type ?? null
       };
     } else {
       waitingForBlocker = true;

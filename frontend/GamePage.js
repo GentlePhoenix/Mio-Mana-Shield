@@ -413,10 +413,17 @@ function renderMatchState(state) {
         hideRemovalTargetingBanner();
     }
 
-    // Scelta bloccante: il difensore deve scegliere una creatura con cui bloccare o passare
+    // Scelta bloccante: il difensore deve scegliere una creatura stappata con cui bloccare o passare
     if (state.you?.pendingBlockerChoice) {
+        const isDirectAttack = state.you.pendingBlockerChoice.type === "direct";
+        const bannerText = document.getElementById("blocker-choice-text");
+        if (bannerText) {
+            bannerText.textContent = isDirectAttack
+                ? "An attacker is targeting you directly. Choose an untapped creature to block, or pass."
+                : "An attacker is targeting one of your shields. Choose an untapped creature to block, or pass.";
+        }
         showBlockerChoiceBanner();
-        setupPlayerCreaturesForBlockerChoice();
+        setupPlayerCreaturesForBlockerChoice(state);
     } else {
         hideBlockerChoiceBanner();
     }
@@ -660,8 +667,9 @@ function hideBlockerChoiceBanner() {
     }
 }
 
-function setupPlayerCreaturesForBlockerChoice() {
+function setupPlayerCreaturesForBlockerChoice(state) {
     if (!matchId || !playerBattlefield) return;
+    const myField = state?.you?.field ?? [];
     const myFieldCards = playerBattlefield.querySelectorAll(".card[data-instance-id]");
     const passBtn = document.getElementById("blocker-choice-pass-btn");
     if (passBtn) {
@@ -671,6 +679,14 @@ function setupPlayerCreaturesForBlockerChoice() {
     }
     myFieldCards.forEach(cardEl => {
         const instanceId = cardEl.dataset.instanceId;
+        const creature = myField.find((c) => String(c.instanceId) === String(instanceId));
+        // Solo le creature stappate possono bloccare
+        if (!creature || creature.tapped) {
+            cardEl.classList.remove("blocker-selectable", "blocker-selected");
+            cardEl.style.cursor = "";
+            cardEl.onclick = null;
+            return;
+        }
         cardEl.classList.add("blocker-selectable");
         cardEl.style.cursor = "pointer";
         cardEl.onclick = (e) => {

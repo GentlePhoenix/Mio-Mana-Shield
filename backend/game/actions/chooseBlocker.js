@@ -1,8 +1,7 @@
 /**
  * Il difensore sceglie una creatura con cui bloccare l'attaccante, oppure passa (non bloccare).
- * - Se passa: lo scudo si rompe e va in pendingBrokenShield.
- * - Se blocca: le due creature combattono (ognuna infligge danno pari alla sua forza alla vita
- *   dell'altra); chi ha vita <= 0 va in pila degli scarti.
+ * - Attacco su scudo: se passa → scudo si rompe (pendingBrokenShield); se blocca → combattimento.
+ * - Attacco diretto all'avatar: se passa → danno alla vita; se blocca → combattimento, nessun danno all'avatar.
  */
 export function chooseBlocker(match, defenderKey, blockerInstanceId) {
   const pending = match.pendingBlockerChoice;
@@ -13,27 +12,44 @@ export function chooseBlocker(match, defenderKey, blockerInstanceId) {
   const attackerKey = pending.attackerKey;
   const aid = String(pending.attackerInstanceId ?? "");
   const tid = String(pending.targetShieldInstanceId ?? "");
+  const isDirectAttack = pending.type === "direct" || !tid;
   const attacker = match.players[attackerKey].field.find(
     (c) => String(c.instanceId) === aid
   );
   const defender = match.players[defenderKey];
-  const shieldIndex = defender.shields.findIndex(
-    (s) => String(s.instanceId) === tid
-  );
+  const shieldIndex = isDirectAttack
+    ? -1
+    : defender.shields.findIndex((s) => String(s.instanceId) === tid);
 
-  if (!attacker || shieldIndex === -1) {
+  if (!attacker) {
+    match.pendingBlockerChoice = null;
+    throw new Error("Attack target no longer valid");
+  }
+  if (!isDirectAttack && shieldIndex === -1) {
     match.pendingBlockerChoice = null;
     throw new Error("Attack target no longer valid");
   }
 
-  // Pass (non bloccare): rompi lo scudo
-    if (blockerInstanceId == null || blockerInstanceId === "") {
-    const [brokenShield] = defender.shields.splice(shieldIndex, 1);
-    if (brokenShield) {
-      match.pendingBrokenShield = {
-        defenderKey,
-        card: brokenShield
-      };
+  // Pass (non bloccare)
+  if (blockerInstanceId == null || blockerInstanceId === "") {
+    if (isDirectAttack) {
+      // Attacco diretto: il danno va all'avatar del difensore
+      const attackerPower = Number(attacker.power) || 0;
+      defender.life = Math.max(0, (defender.life ?? 0) - attackerPower);
+      if (defender.life <= 0) {
+        defender.life = 0;
+        match.winner = attackerKey;
+        match.status = "finished";
+      }
+    } else {
+      // Attacco su scudo: rompi lo scudo
+      const [brokenShield] = defender.shields.splice(shieldIndex, 1);
+      if (brokenShield) {
+        match.pendingBrokenShield = {
+          defenderKey,
+          card: brokenShield
+        };
+      }
     }
     match.pendingBlockerChoice = null;
     return;
@@ -48,6 +64,9 @@ export function chooseBlocker(match, defenderKey, blockerInstanceId) {
   if (blocker.tapped) {
     throw new Error("Blocker creature is tapped and cannot block");
   }
+
+  // Quando un bloccante blocca, viene tappato
+  blocker.tapped = true;
 
   // Combattimento: ognuna infligge danno pari alla sua forza alla vita dell'altra
   const attackerPower = Number(attacker.power) || 0;

@@ -45,6 +45,20 @@ export function attack(match, playerKey, attackers) {
     c.tapped = true;
   });
 
+  // Attacco diretto all'avatar (nessuno scudo): se il difensore ha almeno una creatura stappata,
+  // la priorità passa a lui per scegliere un bloccante (o passare).
+  const noShields = (enemy.shields?.length ?? 0) === 0;
+  const hasUntappedDefender = (enemy.field ?? []).some((c) => !c.tapped);
+  if (noShields && hasUntappedDefender && attackerIds.length === 1) {
+    match.pendingBlockerChoice = {
+      type: "direct",
+      attackerInstanceId: attackerIds[0],
+      attackerKey: playerKey,
+      defenderKey: enemyKey
+    };
+    return;
+  }
+
   // Calcolo danni (power può essere undefined → 0)
   const totalDamage = attackingCreatures.reduce(
     (sum, c) => sum + (Number(c.power) || 0),

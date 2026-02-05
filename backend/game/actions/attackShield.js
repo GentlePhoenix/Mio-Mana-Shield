@@ -40,8 +40,9 @@ export function attackShield(match, playerKey, attackerInstanceId, targetShieldI
   // DICHIARAZIONE ATTACCANTE SU SCUDO: la creatura viene tappata
   creature.tapped = true;
 
-  // Se il difensore ha almeno una creatura, la priorità passa a lui per scegliere un bloccante
-  if (enemy.field && enemy.field.length > 0) {
+  // Se il difensore ha almeno una creatura stappata, la priorità passa a lui per scegliere un bloccante
+  const hasUntappedDefender = (enemy.field ?? []).some((c) => !c.tapped);
+  if (hasUntappedDefender) {
     match.pendingBlockerChoice = {
       attackerInstanceId,
       targetShieldInstanceId,
