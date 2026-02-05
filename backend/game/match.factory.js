@@ -59,6 +59,8 @@ export function initMatch(match, deckTemplate) {
   match.turn = Math.random() < 0.5 ? "p1" : "p2";
   match.phase = "mana"; /* primo turno: mana-step prima della main (converti una carta in +1 Mana-Level) */
   match.players[match.turn].manaSacrificedThisPhase = false;
+  match.stack = match.stack || [];
+  match.stackPriority = match.stackPriority ?? null;
 }
 
 export function createMatch(p1, p2) {
@@ -72,6 +74,7 @@ export function createMatch(p1, p2) {
     turn: "p1",
     phase: "draw",
     stack: [],
+    stackPriority: null,
     status: "running",
     turnCount: 1,
     winner: null,

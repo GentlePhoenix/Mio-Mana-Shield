@@ -31,8 +31,17 @@ export default function registerMatchmaking(io, socket, options = {}) {
       io.to(match.roomId).emit("matchFound", match.id);
 
       // Invia subito lo stato iniziale a entrambi così la partita parte
-      io.to(match.players.p1.socketId).emit("matchState", getPlayerView(match, "p1"));
-      io.to(match.players.p2.socketId).emit("matchState", getPlayerView(match, "p2"));
+      try {
+        const stateP1 = getPlayerView(match, "p1");
+        const stateP2 = getPlayerView(match, "p2");
+        io.to(match.players.p1.socketId).emit("matchState", stateP1);
+        io.to(match.players.p2.socketId).emit("matchState", stateP2);
+      } catch (err) {
+        console.error("matchmaking: getPlayerView or emit failed", err);
+        io.to(match.players.p1.socketId).emit("error", { message: "Failed to start match." });
+        io.to(match.players.p2.socketId).emit("error", { message: "Failed to start match." });
+        matches.delete(match.id);
+      }
     }
   });
 }

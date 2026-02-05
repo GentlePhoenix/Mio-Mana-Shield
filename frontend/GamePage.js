@@ -297,20 +297,31 @@ function renderMatchState(state) {
         setupHandForForcedDiscard();
     }
 
-    // Banner stack: controbattere o lasciare risolvere (solo se tocca a te rispondere)
+    // Banner stack: priorità su stack multiplo — tocca a te rispondere o in attesa dell'avversario
     const stackResponseBanner = document.getElementById('stack-response-banner');
     const stackResponseText = document.getElementById('stack-response-text');
     const stackResponseHint = document.getElementById('stack-response-hint');
     const stackResolveBtn = document.getElementById('stack-resolve-btn');
+    const stack = state.stack || [];
     if (stackResponseBanner) {
-        if (canRespond && (state.stack || []).length > 0) {
+        if (hasStack) {
             stackResponseBanner.classList.remove('hidden');
-            const top = state.stack[state.stack.length - 1];
-            if (stackResponseText) stackResponseText.textContent = top?.card?.name ? `On stack: "${top.card.name}"` : 'The opponent played a card on the stack.';
-            if (stackResponseHint) stackResponseHint.textContent = `Use a Counter card (you have ${floatingMana} floating mana) to counter it, or let it resolve.`;
+            const top = stack[stack.length - 1];
+            const topLabel = top?.card?.name ? `"${top.card.name}"` : (top?.isCounter ? 'Counter' : 'Spell');
+            if (stackResponseText) {
+                stackResponseText.textContent = canRespond
+                    ? `Your turn to respond. On top of stack: ${topLabel}${stack.length > 1 ? ` (${stack.length} items)` : ''}.`
+                    : `Waiting for opponent to respond. Stack: ${topLabel}${stack.length > 1 ? ` (${stack.length} items)` : ''}.`;
+            }
+            if (stackResponseHint) {
+                stackResponseHint.textContent = canRespond
+                    ? `Play another Counter (you have ${floatingMana} floating mana) to counter it, or pass to resolve.`
+                    : 'Opponent can counter or pass to resolve the stack.';
+            }
             if (stackResolveBtn) {
+                stackResolveBtn.style.display = canRespond ? '' : 'none';
                 stackResolveBtn.onclick = () => {
-                    if (!matchId) return;
+                    if (!matchId || !canRespond) return;
                     socket.emit('resolveStack', { matchId });
                 };
             }
@@ -319,12 +330,12 @@ function renderMatchState(state) {
         }
     }
 
-    state.you.field.forEach(card => {
+    (state.you?.field ?? []).forEach(card => {
         const cardEl = createCardElement(card, false);
         playerBattlefield.appendChild(cardEl);
     });
 
-    state.you.shields.forEach(card => {
+    (state.you?.shields ?? []).forEach(card => {
         const shieldEl = document.createElement('div');
         shieldEl.className = 'shield-card';
         shieldEl.dataset.cardId = card.instanceId;
@@ -344,12 +355,12 @@ function renderMatchState(state) {
     // OPPONENT
     // =======================
     // Campo avversario: carte scoperte (giocate in campo). Scudi e mano restano coperte sotto.
-    state.enemy.field.forEach(card => {
+    (state.enemy?.field ?? []).forEach(card => {
         const cardEl = createCardElement(card, false, false);
         opponentBattlefield.appendChild(cardEl);
     });
 
-    state.enemy.shields.forEach(card => {
+    (state.enemy?.shields ?? []).forEach(card => {
         const shieldEl = document.createElement('div');
         shieldEl.className = 'shield-card';
         shieldEl.dataset.cardId = card.instanceId;
@@ -368,7 +379,7 @@ function renderMatchState(state) {
 
     // Carte in mano avversario: coperte con dorso Mana Shield
     opponentHand.innerHTML = '';
-    for (let i = 0; i < state.enemy.hand.length; i++) {
+    for (let i = 0; i < (state.enemy?.hand?.length ?? 0); i++) {
         const cardEl = document.createElement('div');
         cardEl.className = 'card card-in-hand';
         const img = document.createElement('img');
