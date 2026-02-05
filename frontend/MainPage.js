@@ -58,9 +58,10 @@ const defaultDeckImg = document.getElementById('1');
 if (defaultDeckImg) defaultDeckImg.classList.add('selected');
 
 document.getElementById('play-btn').addEventListener('click', () => {
-    let faction= document.querySelectorAll(".selected");
-    factionId= faction[0].id;
-    localStorage.setItem("factionId", factionId);
+    const selected = document.querySelector(".deck-slot-wrapper .selectable-deck-image.selected") || document.querySelector(".selectable-deck-image.selected");
+    const deckId = selected ? selected.id : (localStorage.getItem('selectedDeckId') || localStorage.getItem('factionId') || '1');
+    localStorage.setItem("selectedDeckId", deckId);
+    localStorage.setItem("factionId", deckId);
     window.location.href = "GamePage.html";
 });
 
@@ -164,6 +165,9 @@ function setupDeckSelection() {
         card.addEventListener('click', () => {
             cards.forEach(c => c.classList.remove('selected'));
             card.classList.add('selected');
+            const deckId = card.id || '1';
+            localStorage.setItem('selectedDeckId', deckId);
+            localStorage.setItem('factionId', deckId);
         });
     });
     document.querySelectorAll('.deck-slot-locked').forEach(wrapper => {
@@ -180,8 +184,16 @@ function setupDeckSelection() {
 document.addEventListener('DOMContentLoaded', () => {
     applyUnlockedDecksFromUser();
     setupDeckSelection();
-    const defaultDeckImg = document.getElementById('1');
-    if (defaultDeckImg) defaultDeckImg.classList.add('selected');
+    // Ripristina la selezione salvata (da MainPage o da ShopPageDecks)
+    const savedDeckId = localStorage.getItem('selectedDeckId') || localStorage.getItem('factionId') || '1';
+    const savedImg = document.getElementById(savedDeckId);
+    document.querySelectorAll('.selectable-deck-image').forEach(c => c.classList.remove('selected'));
+    if (savedImg && savedImg.classList.contains('selectable-deck-image')) {
+        savedImg.classList.add('selected');
+    } else {
+        const defaultDeckImg = document.getElementById('1');
+        if (defaultDeckImg) defaultDeckImg.classList.add('selected');
+    }
 });
 
 // DONATE BANNER

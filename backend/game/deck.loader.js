@@ -8,7 +8,12 @@ const TARGET_DECK_SIZE = 50;
  * Ogni elemento è un oggetto carta (senza instanceId; verrà aggiunto in initMatch).
  * Se il db non è disponibile o il mazzo ha meno di 50 carte, si ripetono carte per arrivare a 50.
  */
-export function loadDefaultDeck(dbPath) {
+/**
+ * Carica un mazzo per ID dal db. Se deckId è null/undefined usa il default "1".
+ * Restituisce un array di 50 carte (ripetute se necessario).
+ */
+export function loadDeckById(dbPath, deckId) {
+  const id = deckId != null && String(deckId).trim() !== "" ? String(deckId) : DEFAULT_DECK_ID;
   if (!dbPath) return buildStubDeck(TARGET_DECK_SIZE);
 
   let db;
@@ -19,7 +24,7 @@ export function loadDefaultDeck(dbPath) {
   }
 
   const deckCards = (db.deckCards || []).filter(
-    (entry) => String(entry.deckId) === DEFAULT_DECK_ID
+    (entry) => String(entry.deckId) === id
   );
   const cards = db.cards || [];
 
@@ -40,6 +45,10 @@ export function loadDefaultDeck(dbPath) {
     result.push({ ...flat[i % flat.length] });
   }
   return result;
+}
+
+export function loadDefaultDeck(dbPath) {
+  return loadDeckById(dbPath, DEFAULT_DECK_ID);
 }
 
 function buildStubDeck(size) {

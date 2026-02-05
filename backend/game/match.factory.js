@@ -40,21 +40,29 @@ function buildDeckFromTemplate(template) {
 
 /**
  * Inizializza il match:
- * - Ogni giocatore ha 50 carte (mazzo default), mescolate
+ * - Ogni giocatore ha il proprio mazzo (50 carte), mescolato
+ * - deckTemplateP1 per p1, deckTemplateP2 per p2 (se uno solo passato, si usa per entrambi)
  * - Coin flip per chi comincia
  * - 5 scudi in zona scudi e 7 carte in mano per ciascuno
  */
-export function initMatch(match, deckTemplate) {
-  if (!deckTemplate || deckTemplate.length === 0) {
-    throw new Error("initMatch: deckTemplate richiesto (50 carte)");
+export function initMatch(match, deckTemplateP1, deckTemplateP2) {
+  const t1 = deckTemplateP1 && deckTemplateP1.length > 0 ? deckTemplateP1 : null;
+  const t2 = deckTemplateP2 && deckTemplateP2.length > 0 ? deckTemplateP2 : t1;
+  const template1 = t1 || t2;
+  const template2 = t2 || t1;
+  if (!template1 || template1.length === 0) {
+    throw new Error("initMatch: almeno un deckTemplate richiesto (50 carte)");
   }
 
-  for (const key of ["p1", "p2"]) {
-    const p = match.players[key];
-    p.deck = shuffle(buildDeckFromTemplate([...deckTemplate]));
-    p.shields = p.deck.splice(0, SHIELDS_COUNT);
-    p.hand = p.deck.splice(0, INITIAL_HAND_SIZE);
-  }
+  const p1 = match.players.p1;
+  p1.deck = shuffle(buildDeckFromTemplate([...template1]));
+  p1.shields = p1.deck.splice(0, SHIELDS_COUNT);
+  p1.hand = p1.deck.splice(0, INITIAL_HAND_SIZE);
+
+  const p2 = match.players.p2;
+  p2.deck = shuffle(buildDeckFromTemplate([...template2]));
+  p2.shields = p2.deck.splice(0, SHIELDS_COUNT);
+  p2.hand = p2.deck.splice(0, INITIAL_HAND_SIZE);
 
   match.turn = Math.random() < 0.5 ? "p1" : "p2";
   match.phase = "mana"; /* primo turno: mana-step prima della main (converti una carta in +1 Mana-Level) */

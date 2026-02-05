@@ -77,8 +77,9 @@ let selectedAttackerInstanceId = null;
 /** Modalità selezione bersaglio per Removal/Double-Removal: { instanceId, type, selectedTargets[] } o null */
 let pendingRemovalTargeting = null;
 
-// Richiesta match al server
-socket.emit("findMatch", { user: currentUser });
+// Richiesta match al server con il deck selezionato in MainPage (o Shop Decks)
+const selectedDeckId = localStorage.getItem("selectedDeckId") || localStorage.getItem("factionId") || "1";
+socket.emit("findMatch", { user: currentUser, deckId: selectedDeckId });
 
 // =====================
 // SOCKET LISTENERS
@@ -1273,10 +1274,21 @@ function renderShields(shields, isPlayer = true) {
 // SECURITY: loading decks client-side allows cheating (deck swaps).
 // This should be fetched and validated server-side per user/match.
 async function loadDeck() {
-  const res = await fetch("http://localhost:3000/decks/1");
+  const deckId = localStorage.getItem("selectedDeckId") || localStorage.getItem("factionId") || "1";
+  const res = await fetch("http://localhost:3000/decks/" + encodeURIComponent(deckId));
   const data = await res.json();
-  deck = shuffle(data.deck);
-  document.getElementById("deckCount").textContent = deck.length;
+  // API può restituire { deck: [...] } o array di { ...card, quantity }
+  let flat = Array.isArray(data) ? data : (data.deck || []);
+  const expanded = [];
+  for (const item of flat) {
+    const q = item.quantity != null ? item.quantity : 1;
+    const card = { ...item };
+    delete card.quantity;
+    for (let i = 0; i < q; i++) expanded.push({ ...card });
+  }
+  deck = expanded.length > 0 ? shuffle(expanded) : [];
+  const deckCountEl = document.getElementById("deckCount");
+  if (deckCountEl) deckCountEl.textContent = deck.length;
 }// Assicurati che il path sia corretto
 
 // Funzione per mischiare un array
