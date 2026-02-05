@@ -263,6 +263,53 @@ app.patch("/api/users/:id", (req, res) => {
     }
 });
 
+// Roulette: assegna coins in base al premio (1-8)
+const ROULETTE_COINS_BY_PRIZE = {
+    1: 100,
+    2: 50,
+    3: 30,
+    4: 20,
+    5: 10,
+    6: 5,
+    7: 3,
+    8: 1
+};
+
+app.post("/api/roulette/reward", (req, res) => {
+    try {
+        const userId = Number(req.body.userId);
+        const prizeNumber = Number(req.body.prizeNumber);
+
+        if (!Number.isFinite(userId)) {
+            return res.status(400).json({ success: false, error: "Invalid user id" });
+        }
+
+        if (!Number.isFinite(prizeNumber) || prizeNumber < 1 || prizeNumber > 8) {
+            return res.status(400).json({ success: false, error: "Invalid prize number" });
+        }
+
+        const coinsAwarded = ROULETTE_COINS_BY_PRIZE[prizeNumber] || 0;
+        const db = JSON.parse(fs.readFileSync(dbPath, "utf-8"));
+        const users = db.users || [];
+        const idx = users.findIndex(u => Number(u.id) === userId);
+        if (idx === -1) {
+            return res.status(404).json({ success: false, error: "User not found" });
+        }
+
+        const user = users[idx];
+        user.goldCoins = (user.goldCoins || 0) + coinsAwarded;
+        users[idx] = user;
+        db.users = users;
+        fs.writeFileSync(dbPath, JSON.stringify(db, null, 2));
+
+        const { password, ...userWithoutPassword } = user;
+        res.json({ success: true, user: userWithoutPassword, coinsAwarded });
+    } catch (err) {
+        console.error("Roulette reward error:", err);
+        res.status(500).json({ success: false, error: "Errore server" });
+    }
+});
+
 // Sessioni attive: un solo accesso per account (username -> sessionId)
 const activeSessions = {};
 
