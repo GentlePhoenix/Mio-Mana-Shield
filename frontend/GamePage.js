@@ -274,6 +274,15 @@ function renderMatchState(state) {
         playerHand.appendChild(cardEl);
     });
 
+    const pendingDiscardState = state.you?.pendingDiscard || null;
+    const waitingForDiscardState = state.you?.waitingForDiscard === true;
+
+    // If the server requires us to discard down to the hand limit,
+    // override hand card interactions so that clicks discard instead of play.
+    if (pendingDiscardState) {
+        setupHandForForcedDiscard();
+    }
+
     // Banner stack: controbattere o lasciare risolvere (solo se tocca a te rispondere)
     const stackResponseBanner = document.getElementById('stack-response-banner');
     const stackResponseText = document.getElementById('stack-response-text');
@@ -393,6 +402,35 @@ function renderMatchState(state) {
             waitingForBrokenShieldBanner.classList.remove("hidden");
         } else {
             waitingForBrokenShieldBanner.classList.add("hidden");
+        }
+    }
+
+    // Forced discard banners (hand size limit at end of turn)
+    const handDiscardBanner = document.getElementById("hand-discard-banner");
+    const handDiscardText = document.getElementById("hand-discard-text");
+    const waitingForDiscardBanner = document.getElementById("waiting-for-discard-banner");
+
+    if (handDiscardBanner && handDiscardText) {
+        if (pendingDiscardState && isMyTurn) {
+            const handLimit = pendingDiscardState.handLimit ?? 7;
+            const extra = pendingDiscardState.extraCards ??
+                Math.max(0, (state.you?.hand?.length ?? 0) - handLimit);
+            const cardsWord = extra === 1 ? "card" : "cards";
+            handDiscardText.textContent =
+                `You have more than ${handLimit} cards in hand. ` +
+                `Discard ${extra} ${cardsWord} to end your turn. ` +
+                `Click cards in your hand to discard them.`;
+            handDiscardBanner.classList.remove("hidden");
+        } else {
+            handDiscardBanner.classList.add("hidden");
+        }
+    }
+
+    if (waitingForDiscardBanner) {
+        if (waitingForDiscardState) {
+            waitingForDiscardBanner.classList.remove("hidden");
+        } else {
+            waitingForDiscardBanner.classList.add("hidden");
         }
     }
 }
@@ -785,6 +823,33 @@ function createCardElement(card, clickable = false, hidden = false, manaPhaseSac
     }
 
     return cardEl;
+}
+
+// =====================
+// FORCED DISCARD (hand size limit at end of turn)
+// =====================
+function discardCardFromHand(instanceId) {
+    if (!instanceId || !matchId) return;
+    socket.emit("discardFromHand", { matchId, instanceId });
+}
+
+function setupHandForForcedDiscard() {
+    if (!playerHand) return;
+    const cards = playerHand.querySelectorAll('.card');
+    cards.forEach((cardEl) => {
+        const instanceId = cardEl.dataset.instanceId;
+        if (!instanceId) return;
+
+        const cloned = cardEl.cloneNode(true);
+        cloned.classList.add('forced-discard-card');
+        cloned.draggable = false;
+        cloned.onclick = (e) => {
+            e.stopPropagation();
+            discardCardFromHand(instanceId);
+        };
+
+        cardEl.replaceWith(cloned);
+    });
 }
 
 function sacrificeCardForManaWithAnimation(cardEl) {

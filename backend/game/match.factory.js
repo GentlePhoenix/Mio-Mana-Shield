@@ -74,6 +74,10 @@ export function createMatch(p1, p2) {
     stack: [],
     status: "running",
     turnCount: 1,
-    winner: null
+    winner: null,
+    // When a player has more than the allowed hand size
+    // at end of turn, we store a small state object here
+    // to force discards down to the limit before passing turn.
+    pendingDiscard: null
   };
 }

@@ -11,6 +11,7 @@ import { playCounter } from "../game/actions/playCounter.js";
 import { resolveStack } from "../game/actions/resolveStack.js";
 import { nextPhase } from "../game/turn.engine.js";
 import { surrender } from "../game/actions/surrender.js";
+import { discardFromHand } from "../game/actions/discardFromHand.js";
 
 export default function registerMatchHandlers(io, socket) {
 
@@ -178,6 +179,15 @@ export default function registerMatchHandlers(io, socket) {
         throw new Error("Not your turn");
       }
 
+      // If there is an active hand-size discard requirement for this player,
+      // they must finish discarding before they can try to end the phase again.
+      if (match.pendingDiscard && match.pendingDiscard.playerKey === playerKey) {
+        const player = match.players[playerKey];
+        if (player && player.hand.length > 7) {
+          throw new Error("You must discard down to 7 cards before ending your turn.");
+        }
+      }
+
       if (match.pendingBrokenShield) {
         throw new Error("The defender must resolve the broken shield first (play for free or add to hand).");
       }
@@ -188,6 +198,22 @@ export default function registerMatchHandlers(io, socket) {
 
       if (match.stack && match.stack.length > 0) {
         throw new Error("The opponent must respond to the stack first (counter or resolve).");
+      }
+
+      const activePlayer = match.players[playerKey];
+      const HAND_LIMIT = 7;
+
+      // At the very end of the turn (phase === "end"), if the active player
+      // has more than HAND_LIMIT cards in hand, start a forced discard step
+      // instead of immediately passing the turn.
+      if (match.phase === "end" && activePlayer.hand.length > HAND_LIMIT) {
+        match.pendingDiscard = {
+          playerKey,
+          handLimit: HAND_LIMIT
+        };
+
+        broadcastState(match);
+        return;
       }
 
       nextPhase(match);
@@ -212,6 +238,21 @@ export default function registerMatchHandlers(io, socket) {
       });
 
       matches.delete(match.id);
+    } catch (err) {
+      socket.emit("error", { message: String(err) });
+    }
+  });
+
+  /**
+   * ▶ DISCARD FROM HAND (forced when above hand-size limit at end of turn)
+   */
+  socket.on("discardFromHand", ({ matchId, instanceId }) => {
+    try {
+      const { match, playerKey } = getContext(matchId);
+
+      discardFromHand(match, playerKey, instanceId);
+
+      broadcastState(match);
     } catch (err) {
       socket.emit("error", { message: String(err) });
     }
