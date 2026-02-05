@@ -103,6 +103,7 @@ export function getPlayerView(match, playerKey) {
       shields: [...enemyShields],
       deckCount: (enemy.deck ?? []).length,
       graveyardCount: (enemy.graveyard ?? []).length,
+      graveyard: [...(enemy.graveyard ?? [])],
       hand: Array(enemyHandLen).fill({ hidden: true })
     },
     phase: match.phase,

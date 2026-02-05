@@ -1002,9 +1002,9 @@ footer {
     left: 50%;
     transform: translate(-50%, -50%);
     z-index: 10001;
-    max-width: 90vw;
-    max-height: 80vh;
-    padding: 24px 32px 20px;
+    width: min(92vw, 720px);
+    max-height: 85vh;
+    padding: 20px 24px 16px;
     background: rgba(0, 7, 36, 0.98);
     border: 3px solid gold;
     border-radius: 16px;
@@ -1024,8 +1024,9 @@ footer {
 .discard-content {
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    height: 100%;
+    gap: 10px;
+    min-height: 0;
+    flex: 1;
 }
 
 .discard-title {
@@ -1036,18 +1037,43 @@ footer {
     letter-spacing: 0.08em;
     border-bottom: 1px solid rgba(255, 215, 0, 0.5);
     padding-bottom: 6px;
+    flex-shrink: 0;
 }
 
 .discard-cards-container {
     flex: 1;
-    margin-top: 8px;
+    min-height: 120px;
+    max-height: min(65vh, 480px);
+    margin-top: 4px;
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 10px;
     justify-content: center;
     align-items: flex-start;
+    align-content: flex-start;
     overflow-y: auto;
-    padding: 4px;
+    overflow-x: hidden;
+    padding: 8px 4px 4px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 215, 0, 0.7) rgba(0, 7, 36, 0.9);
+}
+
+.discard-cards-container::-webkit-scrollbar {
+    width: 10px;
+}
+
+.discard-cards-container::-webkit-scrollbar-track {
+    background: rgba(0, 7, 36, 0.9);
+    border-radius: 6px;
+}
+
+.discard-cards-container::-webkit-scrollbar-thumb {
+    background: rgba(255, 215, 0, 0.7);
+    border-radius: 6px;
+}
+
+.discard-cards-container::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 215, 0, 0.9);
 }
 
 .discard-banner-card {
