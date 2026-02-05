@@ -267,13 +267,16 @@ function renderMatchState(state) {
     // =======================
     const canRespond = state.you?.canRespond === true;
     const floatingMana = state.you?.floatingMana ?? 0;
+    const mana = state.you?.mana ?? 0;
+    // In battaglia di counter: il giocatore di turno paga con mana, l'avversario con floatingMana
+    const manaForCounter = isMyTurn ? mana : floatingMana;
     const isManaPhaseSacrifice = state.phase === 'mana' && state.turn === state.you?.youAre && !state.you?.manaSacrificedThisPhase;
     (state.you?.hand ?? []).forEach((card, index) => {
         let clickable = false;
         let responseCounter = false;
         if (canRespond) {
             const counterCost = card.cost ?? 1;
-            const canPlayCounter = (card.type || '').toLowerCase() === 'counters' && floatingMana >= counterCost;
+            const canPlayCounter = (card.type || '').toLowerCase() === 'counters' && manaForCounter >= counterCost;
             clickable = canPlayCounter;
             responseCounter = true;
         } else {
@@ -316,7 +319,9 @@ function renderMatchState(state) {
             }
             if (stackResponseHint) {
                 stackResponseHint.textContent = canRespond
-                    ? `Play another Counter (you have ${floatingMana} floating mana) to counter it, or pass to resolve.`
+                    ? (isMyTurn
+                        ? `Play another Counter (you have ${mana} mana) to counter it, or pass to resolve.`
+                        : `Play another Counter (you have ${floatingMana} floating mana) to counter it, or pass to resolve.`)
                     : 'Opponent can counter or pass to resolve the stack.';
             }
             if (stackResolveBtn) {

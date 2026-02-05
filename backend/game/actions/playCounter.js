@@ -1,7 +1,8 @@
 /**
  * Gioca una carta Counter sullo stack: la aggiunge in cima e passa la priorità al giocatore
  * la cui carta è ora "sotto" (può confermare la risoluzione o giocare un altro counter).
- * Solo se il giocatore ha la priorità (stackPriority) e floatingMana >= costo del Counter.
+ * - Giocatore di turno (main phase attiva): paga con il mana normale (mana pool).
+ * - Avversario: paga con il mana accumulato (floatingMana, passando dalla main).
  */
 export function playCounter(match, playerKey, instanceId) {
   if (!match.stack || match.stack.length === 0) {
@@ -27,12 +28,22 @@ export function playCounter(match, playerKey, instanceId) {
   }
 
   const cost = card.cost ?? 1;
-  const floating = player.floatingMana ?? 0;
-  if (floating < cost) {
-    throw new Error("Mana disponibile insufficiente per il Counter (serve mana accumulato passando dalla main)");
+  const isActivePlayer = match.turn === playerKey;
+
+  if (isActivePlayer) {
+    const mana = player.mana ?? 0;
+    if (mana < cost) {
+      throw new Error("Mana insufficiente per il Counter");
+    }
+    player.mana = mana - cost;
+  } else {
+    const floating = player.floatingMana ?? 0;
+    if (floating < cost) {
+      throw new Error("Mana disponibile insufficiente per il Counter (serve mana accumulato passando dalla main)");
+    }
+    player.floatingMana = floating - cost;
   }
 
-  player.floatingMana = floating - cost;
   player.hand = player.hand.filter(c => c.instanceId !== instanceId);
 
   // Aggiungi il Counter in cima allo stack (non risolvere subito)
