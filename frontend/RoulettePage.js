@@ -81,29 +81,29 @@ function showAlert(message) {
 const closeBtn = document.getElementById("close-alert-btn");
 if (closeBtn) closeBtn.addEventListener("click", closeAlert);
 
-function showCoinsToast(prizeNumber, coins) {
-    const toast = document.getElementById("coins-toast");
-    const text = document.getElementById("coins-toast-text");
-    const closeBtn = document.getElementById("coins-toast-close");
-    if (!toast || !text) return;
+// function showCoinsToast(prizeNumber, coins) {
+//     const toast = document.getElementById("coins-toast");
+//     const text = document.getElementById("coins-toast-text");
+//     const closeBtn = document.getElementById("coins-toast-close");
+//     if (!toast || !text) return;
 
-    const prizeLabel = Number.isFinite(prizeNumber) ? `PREMIO ${prizeNumber}` : "PREMIO";
-    text.textContent = `${prizeLabel}: +${Number(coins).toLocaleString('en-US')} COINS`;
-    toast.classList.remove("hidden");
-    toast.classList.remove("show");
-    void toast.offsetWidth;
-    toast.classList.add("show");
-}
+//     const prizeLabel = Number.isFinite(prizeNumber) ? `PREMIO ${prizeNumber}` : "PREMIO";
+//     text.textContent = `${prizeLabel}: +${Number(coins).toLocaleString('en-US')} COINS`;
+//     toast.classList.remove("hidden");
+//     toast.classList.remove("show");
+//     void toast.offsetWidth;
+//     toast.classList.add("show");
+// }
 
-const coinsToastCloseBtn = document.getElementById("coins-toast-close");
-if (coinsToastCloseBtn) {
-    coinsToastCloseBtn.addEventListener("click", () => {
-        const toast = document.getElementById("coins-toast");
-        if (!toast) return;
-        toast.classList.add("hidden");
-        toast.classList.remove("show");
-    });
-}
+// const coinsToastCloseBtn = document.getElementById("coins-toast-close");
+// if (coinsToastCloseBtn) {
+//     coinsToastCloseBtn.addEventListener("click", () => {
+//         const toast = document.getElementById("coins-toast");
+//         if (!toast) return;
+//         toast.classList.add("hidden");
+//         toast.classList.remove("show");
+//     });
+// }
 
 function getCoinsByPrize(prizeNumber) {
     return ROULETTE_COINS_BY_PRIZE[prizeNumber] || 0;
@@ -156,15 +156,15 @@ spinBtn.addEventListener("click", () => {
 
     const prizeNumber = winnerIndex + 1;
 
-    animateRotation(0, targetRotation, duration, async () => {
-        const reward = await awardRouletteCoins(prizeNumber);
-        const coinsWon = reward?.coinsAwarded ?? getCoinsByPrize(prizeNumber);
-        showCoinsToast(prizeNumber, coinsWon);
-        showAlert(`CONGRATZ ! YOU WON ${prizes[winnerIndex]} ! +${coinsWon} COINS`);
+     animateRotation(0, targetRotation, duration, async () => {
+            const reward = await awardRouletteCoins(prizeNumber);
+            const coinsWon = reward?.coinsAwarded ?? getCoinsByPrize(prizeNumber);
+         // showCoinsToast(prizeNumber, coinsWon);
+         showAlert(`CONGRATZ ! YOU WON ${coinsWon} COINS`);
 
         spinning = false;
         spinBtn.disabled = false;
-    });
+     });
 
 });
 

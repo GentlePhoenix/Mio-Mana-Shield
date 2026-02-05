@@ -515,7 +515,7 @@ function addLockOverlays() {
             // Aggiungi il lucchetto al wrapper
             const lockOverlay = document.createElement('span');
             lockOverlay.className = 'lock-overlay';
-            lockOverlay.textContent = '🔒';
+            lockOverlay.textContent = '';
             lockOverlay.style.display = 'block';
             lockOverlay.style.visibility = 'visible';
             wrapper.appendChild(lockOverlay);

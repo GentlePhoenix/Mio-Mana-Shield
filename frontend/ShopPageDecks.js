@@ -18,6 +18,22 @@ if (!currentUser) {
     currentUser.unlockedDecks = Array.isArray(currentUser.unlockedDecks) ? currentUser.unlockedDecks : [];
 }
 
+function applyUnlockedDecksFromUser() {
+    if (!currentUser) return;
+    const unlockedDecks = new Set((currentUser.unlockedDecks || []).map(id => String(id)));
+    const deckWrappers = document.querySelectorAll('.deck-slot-wrapper[data-deck-id]');
+    deckWrappers.forEach((wrapper) => {
+        const deckId = String(wrapper.dataset.deckId || '');
+        if (!deckId) return;
+        if (unlockedDecks.has(deckId)) {
+            wrapper.classList.remove('deck-slot-locked');
+            wrapper.dataset.unlocked = 'true';
+            const lockOverlay = wrapper.querySelector('.lock-overlay');
+            if (lockOverlay) lockOverlay.remove();
+        }
+    });
+}
+
 // Salvataggio progressi utente (avatar/frame/deck sbloccati, ecc.)
 async function saveUserProgress(partial) {
     if (!currentUser || currentUser.id == null) return;
@@ -232,7 +248,7 @@ if (logoutBtn) {
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ username: user.username })
                 });
-            } catch (_) {}
+            } catch (_) { }
         }
         sessionStorage.removeItem('manaShieldUser');
         sessionStorage.removeItem('manaShieldSessionId');
