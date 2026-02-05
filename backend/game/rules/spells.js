@@ -47,13 +47,17 @@ export function resolveSpell(match, playerKey, card, targets = []) {
       const value = card.value ?? (isKill ? 9999 : 0); // removal "Kill" = danno letale se value non impostato
       for (const t of toUse) {
         const targetId = t?.id ?? t?.instanceId;
-        const creature = enemy.field.find(c => c.instanceId === targetId);
+        // owner: "self" → bersaglia le proprie creature, altrimenti di default quelle avversarie
+        const isSelfTarget = t?.owner === "self";
+        const ownerPlayer = isSelfTarget ? player : enemy;
+        const ownerField = ownerPlayer.field || [];
+        const creature = ownerField.find(c => c.instanceId === targetId);
         if (!creature) throw new Error("Target creature not found");
         creature.damage = (creature.damage || 0) + value;
         if (creature.damage >= creature.life) {
-          enemy.field = enemy.field.filter(c => c.instanceId !== creature.instanceId);
+          ownerPlayer.field = ownerPlayer.field.filter(c => c.instanceId !== creature.instanceId);
           creature.zone = "graveyard";
-          enemy.graveyard.push(creature);
+          ownerPlayer.graveyard.push(creature);
         }
       }
       break;

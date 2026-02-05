@@ -356,8 +356,9 @@ function renderMatchState(state) {
         opponentHand.appendChild(cardEl);
     }
 
-    // Modal scudo rotto: mostrato al difensore quando ha una carta scudo da risolvere
+    // Broken shield modal: shown to the defender when they must resolve a broken shield
     if (state.you?.pendingBrokenShield) {
+        // Il difensore sceglie i bersagli tra le creature del giocatore attivo (giocatore in attacco).
         showBrokenShieldModal(state.you.pendingBrokenShield, state.enemy?.field ?? []);
     } else {
         hideBrokenShieldModal();
@@ -383,6 +384,16 @@ function renderMatchState(state) {
         showWaitingForBlockerBanner();
     } else {
         hideWaitingForBlockerBanner();
+    }
+
+    // Giocatore attivo in attesa che il difensore risolva uno scudo rotto
+    const waitingForBrokenShieldBanner = document.getElementById("waiting-for-broken-shield-banner");
+    if (waitingForBrokenShieldBanner) {
+        if (state.you?.waitingForBrokenShield) {
+            waitingForBrokenShieldBanner.classList.remove("hidden");
+        } else {
+            waitingForBrokenShieldBanner.classList.add("hidden");
+        }
     }
 }
 
@@ -614,7 +625,7 @@ function hideWaitingForBlockerBanner() {
 // =====================
 let brokenShieldSelectedTargets = [];
 
-function showBrokenShieldModal(pending, enemyField) {
+function showBrokenShieldModal(pending, attackerField) {
     const overlay = document.getElementById("broken-shield-overlay");
     const banner = document.getElementById("broken-shield-banner");
     const cardContainer = document.getElementById("broken-shield-card-container");
@@ -643,20 +654,24 @@ function showBrokenShieldModal(pending, enemyField) {
     if (targetsWrap) targetsWrap.classList.add("hidden");
     if (targetList) targetList.innerHTML = "";
 
-    if (needsTargets && enemyField && enemyField.length > 0) {
+    // Se la carta scudo è un removal, il difensore deve poter scegliere
+    // come bersaglio una o due creature del giocatore attivo (attackerField).
+    if (needsTargets && attackerField && attackerField.length > 0) {
         if (targetsWrap) targetsWrap.classList.remove("hidden");
         const label = document.querySelector(".broken-shield-target-label");
         if (label) label.textContent = isDoubleRemoval
             ? "Select 1 or 2 opponent creatures to target:"
             : "Select 1 opponent creature to target:";
         targetList.innerHTML = "";
-        enemyField.forEach(c => {
+        attackerField.forEach(c => {
             const wrap = document.createElement("div");
             wrap.className = "broken-shield-target-item";
             const cardEl = createCardElement(c, false, false);
             cardEl.dataset.instanceId = c.instanceId;
             cardEl.classList.add("broken-shield-target-card");
-            cardEl.onclick = () => {
+            // Il click deve essere sul contenitore, non sulla carta,
+            // perché la classe .broken-shield-target-card ha pointer-events: none.
+            wrap.onclick = () => {
                 const idx = brokenShieldSelectedTargets.indexOf(c.instanceId);
                 if (idx >= 0) {
                     brokenShieldSelectedTargets.splice(idx, 1);
@@ -686,6 +701,8 @@ function showBrokenShieldModal(pending, enemyField) {
                     return;
                 }
             }
+            // Bersagliamo le creature del giocatore attivo (avversario del difensore).
+            // Senza owner:"self" il backend applicherà il danno alle creature nemiche.
             const targets = (brokenShieldSelectedTargets || []).map(id => ({ id, instanceId: id }));
             socket.emit("resolveBrokenShield", { matchId, choice: "play", targets });
         }

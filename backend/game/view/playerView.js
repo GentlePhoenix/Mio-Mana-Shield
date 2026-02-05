@@ -4,6 +4,7 @@ export function getPlayerView(match, playerKey) {
   const enemy = match.players[enemyKey];
 
   let pendingBrokenShield = null;
+  let waitingForBrokenShield = false;
   if (match.pendingBrokenShield && match.pendingBrokenShield.defenderKey === playerKey) {
     const card = match.pendingBrokenShield.card;
     const playableTypes = ["single-removals", "double-removals", "board-wipes", "cards-draw"];
@@ -11,6 +12,9 @@ export function getPlayerView(match, playerKey) {
       card,
       canPlayForFree: card && playableTypes.includes(card.type)
     };
+  } else if (match.pendingBrokenShield) {
+    // L'altro giocatore sta risolvendo uno scudo rotto: sei in attesa
+    waitingForBrokenShield = true;
   }
 
   let pendingBlockerChoice = null;
@@ -49,6 +53,7 @@ export function getPlayerView(match, playerKey) {
       pendingBrokenShield,
       pendingBlockerChoice,
       waitingForBlocker,
+      waitingForBrokenShield,
       canRespond,
       blockEndPhase
     },

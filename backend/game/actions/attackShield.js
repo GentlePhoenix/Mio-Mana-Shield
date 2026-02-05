@@ -54,7 +54,12 @@ export function attackShield(match, playerKey, attackerInstanceId, targetShieldI
   // Nessuna creatura in difesa: lo scudo si rompe subito
   const [brokenShield] = enemy.shields.splice(shieldIndex, 1);
   if (brokenShield) {
-    // RULE: se lo scudo non viene difeso, la carta viene pescata (aggiunta alla mano) subito.
-    enemy.hand.push(brokenShield);
+    // RULE: quando uno scudo viene rotto, il difensore deve scegliere
+    // se aggiungere la carta alla mano o (se è un removal/board-wipe/draw)
+    // giocarla gratuitamente tramite il banner lato client.
+    match.pendingBrokenShield = {
+      defenderKey: enemyKey,
+      card: brokenShield
+    };
   }
 }
