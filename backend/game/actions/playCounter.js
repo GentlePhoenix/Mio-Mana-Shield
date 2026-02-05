@@ -1,14 +1,15 @@
 /**
- * Gioca una carta Counter nel turno avversario, neutralizzando la carta in cima allo stack.
- * Solo se il giocatore ha floatingMana >= costo del Counter (mana accumulato passando dalla main senza spendere).
+ * Gioca una carta Counter sullo stack: la aggiunge in cima e passa la priorità al giocatore
+ * la cui carta è ora "sotto" (può confermare la risoluzione o giocare un altro counter).
+ * Solo se il giocatore ha la priorità (stackPriority) e floatingMana >= costo del Counter.
  */
 export function playCounter(match, playerKey, instanceId) {
   if (!match.stack || match.stack.length === 0) {
     throw new Error("Non c'è nulla sullo stack da controbattere");
   }
 
-  if (match.turn === playerKey) {
-    throw new Error("Puoi controbattere solo nel turno avversario");
+  if (match.stackPriority !== playerKey) {
+    throw new Error("Non hai la priorità: tocca all'avversario rispondere o passare");
   }
 
   if (match.phase !== "main") {
@@ -31,18 +32,13 @@ export function playCounter(match, playerKey, instanceId) {
     throw new Error("Mana disponibile insufficiente per il Counter (serve mana accumulato passando dalla main)");
   }
 
-  // Paga dal floating mana
   player.floatingMana = floating - cost;
   player.hand = player.hand.filter(c => c.instanceId !== instanceId);
 
-  // La carta controbattuta va al cimitero del giocatore che l'aveva giocata (senza risolvere)
-  const item = match.stack.pop();
-  const casterKey = item.playerKey;
-  const caster = match.players[casterKey];
-  item.card.zone = "graveyard";
-  caster.graveyard.push(item.card);
+  // Aggiungi il Counter in cima allo stack (non risolvere subito)
+  match.stack.push({ card, playerKey, isCounter: true });
 
-  // La carta Counter va al cimitero di chi l'ha giocata
-  card.zone = "graveyard";
-  player.graveyard.push(card);
+  // Priorità passa al giocatore la cui carta è ora "minacciata" (quella sotto in stack)
+  const previousTop = match.stack[match.stack.length - 2];
+  match.stackPriority = previousTop.playerKey;
 }

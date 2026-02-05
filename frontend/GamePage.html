@@ -151,6 +151,13 @@
         <p class="coin-toss-banner-message" id="coin-toss-banner-message"></p>
         <button type="button" id="coin-toss-banner-close" class="coin-toss-banner-btn">OK</button>
     </div>
+    <!-- Match result banner: who won / who lost (after direct attack or surrender) -->
+    <div id="match-result-overlay" class="coin-toss-overlay hidden" aria-hidden="true"></div>
+    <div id="match-result-banner" class="coin-toss-banner match-result-banner hidden" aria-live="polite">
+        <p class="coin-toss-banner-title">Match Over</p>
+        <p id="match-result-message" class="coin-toss-banner-message"></p>
+        <button type="button" id="match-result-close-btn" class="coin-toss-banner-btn">Close</button>
+    </div>
     <!-- Broken shield modal: defender sees the card and chooses Play for free or Add to hand -->
     <div id="broken-shield-overlay" class="discard-overlay broken-shield-overlay hidden" aria-hidden="true"></div>
     <div id="broken-shield-banner" class="discard-banner broken-shield-banner hidden" aria-live="polite">

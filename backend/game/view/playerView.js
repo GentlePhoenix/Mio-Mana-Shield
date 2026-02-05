@@ -52,7 +52,8 @@ export function getPlayerView(match, playerKey) {
   const youField = (you.field || []).map((c) => ({ ...c, tapped: !!c.tapped }));
 
   const stack = match.stack || [];
-  const canRespond = stack.length > 0 && match.turn !== playerKey;
+  const stackPriority = match.stackPriority ?? null;
+  const canRespond = stack.length > 0 && stackPriority === playerKey;
   const floatingMana = you.floatingMana ?? 0;
 
   // Il giocatore di turno non può passare fase finché:
@@ -66,13 +67,17 @@ export function getPlayerView(match, playerKey) {
       (pendingDiscard && (you.hand?.length ?? 0) > HAND_LIMIT)
     );
 
+  const enemyField = enemy.field ?? [];
+  const enemyShields = enemy.shields ?? [];
+  const enemyHandLen = enemy.hand?.length ?? 0;
+
   return {
     matchId: match.id,
     you: {
       ...you,
       field: youField,
       youAre: playerKey,
-      deckCount: you.deck.length,
+      deckCount: (you.deck ?? []).length,
       maxCardsPlayableThisMain: you.maxCardsPlayableThisMain ?? 0,
       cardsPlayedThisMainPhase: you.cardsPlayedThisMainPhase ?? 0,
       floatingMana,
@@ -83,6 +88,7 @@ export function getPlayerView(match, playerKey) {
       pendingDiscard,
       waitingForDiscard,
       canRespond,
+      stackPriority,
       blockEndPhase
     },
     enemy: {
@@ -93,14 +99,18 @@ export function getPlayerView(match, playerKey) {
       frameUrl: enemy.frameUrl,
       life: enemy.life,
       mana: enemy.mana,
-      field: [...enemy.field],
-      shields: [...enemy.shields],
-      deckCount: enemy.deck.length,
-      graveyardCount: enemy.graveyard.length,
-      hand: Array(enemy.hand.length).fill({ hidden: true })
+      field: [...enemyField],
+      shields: [...enemyShields],
+      deckCount: (enemy.deck ?? []).length,
+      graveyardCount: (enemy.graveyard ?? []).length,
+      hand: Array(enemyHandLen).fill({ hidden: true })
     },
     phase: match.phase,
     turn: match.turn,
-    stack: stack.map((item) => ({ card: item.card, playerKey: item.playerKey }))
+    stack: stack.map((item) => ({
+      card: item.card,
+      playerKey: item.playerKey,
+      isCounter: !!item.isCounter
+    }))
   };
 }
