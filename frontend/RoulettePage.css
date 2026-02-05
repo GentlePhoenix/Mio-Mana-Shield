@@ -721,6 +721,54 @@ footer {
     display: none;
 }
 
+/* COINS ADDED TOAST */
+.coins-toast {
+    position: fixed;
+    top: 14vh;
+    right: 3vh;
+    z-index: 10000;
+    padding: 1.4vh 2.6vh;
+    border-radius: 14px;
+    border: 2px solid gold;
+    background: radial-gradient(circle at top left, rgba(255, 215, 0, 0.3), rgba(0, 0, 0, 0.9));
+    color: gold;
+    font-size: 2.4vh;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    box-shadow: 0 0 18px rgba(255, 215, 0, 0.35);
+    pointer-events: auto;
+    opacity: 0;
+    transform: translateY(-10px) scale(0.98);
+    transition: opacity 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    display: flex;
+    align-items: center;
+    gap: 1.2vh;
+}
+
+.coins-toast.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    box-shadow: 0 0 24px rgba(255, 215, 0, 0.45);
+}
+
+.coins-toast-close {
+    padding: 0.6vh 1.6vh;
+    border: 1px solid gold;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.85);
+    color: gold;
+    font-family: 'Cinzel', serif;
+    font-size: 1.8vh;
+    font-weight: 700;
+    cursor: pointer;
+    transition: filter 0.2s ease, transform 0.1s ease;
+}
+
+.coins-toast-close:hover {
+    filter: brightness(1.35);
+    transform: scale(1.04);
+}
+
 #big-footer-box {
     display: flex;
     flex-direction: row;

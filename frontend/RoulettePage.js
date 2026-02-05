@@ -1,16 +1,38 @@
+const API = "http://localhost:3000";
+
 // Dati utente loggato (sessionStorage) - coerenza con login
 const currentUser = JSON.parse(sessionStorage.getItem('manaShieldUser') || 'null');
 if (!currentUser) {
     window.location.href = "index.html";
 } else {
-    const elUsername = document.getElementById('player-username');
-    const elLeague = document.getElementById('player-league');
-    const elRanking = document.getElementById('player-ranking');
-    const elCoinValue = document.getElementById('coin-value');
-    if (elUsername) elUsername.textContent = currentUser.username;
-    if (elLeague) elLeague.textContent = 'League: ' + (currentUser.league || 'Wood');
-    if (elRanking) elRanking.textContent = 'Rank: #' + (Number(currentUser.rank != null ? currentUser.rank : 0).toLocaleString('en-US'));
-    if (elCoinValue) elCoinValue.textContent = (currentUser.goldCoins != null ? currentUser.goldCoins : 0).toLocaleString('en-US');
+    function formatNumber(n) {
+        return Number(n).toLocaleString('en-US');
+    }
+    function updatePlayerProfileUI() {
+        const u = JSON.parse(sessionStorage.getItem('manaShieldUser') || 'null') || currentUser;
+        const elUsername = document.getElementById('player-username');
+        const elLeague = document.getElementById('player-league');
+        const elRanking = document.getElementById('player-ranking');
+        const elCoinValue = document.getElementById('coin-value');
+        if (elUsername) elUsername.textContent = u.username || '';
+        if (elLeague) elLeague.textContent = 'League: ' + (u.league || 'Wood');
+        if (elRanking) elRanking.textContent = 'Rank: #' + formatNumber(u.rank != null ? u.rank : 0);
+        if (elCoinValue) elCoinValue.textContent = formatNumber(u.goldCoins != null ? u.goldCoins : 0);
+    }
+    updatePlayerProfileUI();
+    // Refresh dati utente dal server per coins aggiornate
+    (async function refreshUserProfile() {
+        if (!currentUser.id) return;
+        try {
+            const res = await fetch(`${API}/api/users/${encodeURIComponent(currentUser.id)}`);
+            const data = await res.json();
+            if (data && data.success && data.user) {
+                Object.assign(currentUser, data.user);
+                sessionStorage.setItem('manaShieldUser', JSON.stringify(currentUser));
+                updatePlayerProfileUI();
+            }
+        } catch (_) { /* usa dati da sessionStorage */ }
+    })();
 }
 
 const wheel = document.getElementById("roulette-wheel");
@@ -19,6 +41,16 @@ const resultEl = document.getElementById("result-message");
 
 const SEGMENTS = 8;
 const prizes = Array.from({ length: SEGMENTS }, (_, i) => `PRIZE ${i + 1}`);
+const ROULETTE_COINS_BY_PRIZE = {
+    1: 100,
+    2: 50,
+    3: 30,
+    4: 20,
+    5: 10,
+    6: 5,
+    7: 3,
+    8: 1
+};
 
 // Spicchio 1 a ore 3 + puntatore a ore 3
 const POINTER_ANGLE = 0;
@@ -49,6 +81,59 @@ function showAlert(message) {
 const closeBtn = document.getElementById("close-alert-btn");
 if (closeBtn) closeBtn.addEventListener("click", closeAlert);
 
+function showCoinsToast(prizeNumber, coins) {
+    const toast = document.getElementById("coins-toast");
+    const text = document.getElementById("coins-toast-text");
+    const closeBtn = document.getElementById("coins-toast-close");
+    if (!toast || !text) return;
+
+    const prizeLabel = Number.isFinite(prizeNumber) ? `PREMIO ${prizeNumber}` : "PREMIO";
+    text.textContent = `${prizeLabel}: +${Number(coins).toLocaleString('en-US')} COINS`;
+    toast.classList.remove("hidden");
+    toast.classList.remove("show");
+    void toast.offsetWidth;
+    toast.classList.add("show");
+}
+
+const coinsToastCloseBtn = document.getElementById("coins-toast-close");
+if (coinsToastCloseBtn) {
+    coinsToastCloseBtn.addEventListener("click", () => {
+        const toast = document.getElementById("coins-toast");
+        if (!toast) return;
+        toast.classList.add("hidden");
+        toast.classList.remove("show");
+    });
+}
+
+function getCoinsByPrize(prizeNumber) {
+    return ROULETTE_COINS_BY_PRIZE[prizeNumber] || 0;
+}
+
+async function awardRouletteCoins(prizeNumber) {
+    const user = JSON.parse(sessionStorage.getItem('manaShieldUser') || 'null') || currentUser;
+    if (!user || !user.id) return null;
+    try {
+        const res = await fetch(`${API}/api/roulette/reward`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ userId: user.id, prizeNumber })
+        });
+        const data = await res.json();
+        if (data && data.success && data.user) {
+            Object.assign(currentUser, data.user);
+            sessionStorage.setItem('manaShieldUser', JSON.stringify(currentUser));
+            const elCoinValue = document.getElementById('coin-value');
+            if (elCoinValue) {
+                elCoinValue.textContent = (currentUser.goldCoins != null ? currentUser.goldCoins : 0).toLocaleString('en-US');
+            }
+            return { coinsAwarded: data.coinsAwarded, user: data.user };
+        }
+    } catch (err) {
+        console.error(err);
+    }
+    return null;
+}
+
 spinBtn.addEventListener("click", () => {
     if (spinning) return;
     spinning = true;
@@ -69,8 +154,13 @@ spinBtn.addEventListener("click", () => {
 
     const duration = 4200 + Math.floor(Math.random() * 1200);
 
-    animateRotation(0, targetRotation, duration, () => {
-        showAlert(`CONGRATZ ! YOU WON ${prizes[winnerIndex]} !`);
+    const prizeNumber = winnerIndex + 1;
+
+    animateRotation(0, targetRotation, duration, async () => {
+        const reward = await awardRouletteCoins(prizeNumber);
+        const coinsWon = reward?.coinsAwarded ?? getCoinsByPrize(prizeNumber);
+        showCoinsToast(prizeNumber, coinsWon);
+        showAlert(`CONGRATZ ! YOU WON ${prizes[winnerIndex]} ! +${coinsWon} COINS`);
 
         spinning = false;
         spinBtn.disabled = false;
