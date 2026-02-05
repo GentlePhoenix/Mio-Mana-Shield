@@ -42,9 +42,86 @@ document.getElementById('enterBtn').addEventListener('click', async () => {
 });
 
 document.getElementById('googleBtn').addEventListener('click', () => {
-    alert('Google login – coming soon');
+    alert('Google login - coming soon');
 });
 
 document.getElementById('appleBtn').addEventListener('click', () => {
-    alert('Apple login – coming soon');
+    alert('Apple login - coming soon');
 });
+
+// Registrazione
+const registerBtn = document.getElementById('registerBtn');
+const registerBanner = document.getElementById('registerBanner');
+const closeRegister = document.getElementById('closeRegister');
+const registerForm = document.getElementById('registerForm');
+
+function openRegisterBanner() {
+    registerBanner.classList.remove('hidden');
+    registerBanner.setAttribute('aria-hidden', 'false');
+}
+
+function closeRegisterBanner() {
+    registerBanner.classList.add('hidden');
+    registerBanner.setAttribute('aria-hidden', 'true');
+}
+
+if (registerBtn) {
+    registerBtn.addEventListener('click', openRegisterBanner);
+}
+
+if (closeRegister) {
+    closeRegister.addEventListener('click', closeRegisterBanner);
+}
+
+if (registerBanner) {
+    registerBanner.addEventListener('click', (e) => {
+        if (e.target === registerBanner) closeRegisterBanner();
+    });
+}
+
+if (registerForm) {
+    registerForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const username = document.getElementById('regUsername').value.trim();
+        const email = document.getElementById('regEmail').value.trim();
+        const password = document.getElementById('regPassword').value;
+        const passwordConfirm = document.getElementById('regPasswordConfirm').value;
+
+        if (!username || !password) {
+            alert('Inserisci username e password');
+            return;
+        }
+
+        if (password.length < 6) {
+            alert('La password deve avere almeno 6 caratteri');
+            return;
+        }
+
+        if (password !== passwordConfirm) {
+            alert('Le password non coincidono');
+            return;
+        }
+
+        try {
+            const res = await fetch(`${API}/api/register`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, password, email })
+            });
+
+            const data = await res.json();
+            if (data.success && data.user) {
+                document.getElementById('username').value = username;
+                document.getElementById('password').value = password;
+                registerForm.reset();
+                closeRegisterBanner();
+                alert('Registrazione completata! Ora puoi fare login.');
+            } else {
+                alert(data.error || 'Registrazione fallita');
+            }
+        } catch (err) {
+            console.error(err);
+            alert('Impossibile contattare il server. Verifica che il backend sia avviato (porta 3000).');
+        }
+    });
+}

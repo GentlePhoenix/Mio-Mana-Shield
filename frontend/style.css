@@ -82,6 +82,17 @@ body {
     box-shadow: 0 0 15px rgba(56, 189, 248, 0.3);
 }
 
+.btn-secondary {
+    border-color: rgba(148, 163, 184, 0.55);
+    background: rgba(15, 23, 42, 0.4);
+}
+
+.btn-secondary:hover {
+    background: rgba(14, 116, 144, 0.2);
+    border-color: #0ea5e9;
+    box-shadow: 0 0 15px rgba(14, 165, 233, 0.25);
+}
+
 .terms {
     font-size: 0.7rem;
     opacity: 0.5;
@@ -102,4 +113,83 @@ body {
     color: black;
     border-radius: 10px;
     width: 100%
+}
+
+/* REGISTER BANNER */
+.banner {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    z-index: 10;
+}
+
+.banner.hidden {
+    display: none;
+}
+
+.banner-card {
+    width: 100%;
+    max-width: 460px;
+    background: rgba(2, 6, 23, 0.9);
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    border-radius: 18px;
+    padding: 1.5rem;
+    box-shadow: 0 0 40px rgba(56, 189, 248, 0.2);
+    text-align: left;
+}
+
+.banner-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.banner-header h3 {
+    font-size: 1.2rem;
+}
+
+.icon-btn {
+    border: 1px solid rgba(148, 163, 184, 0.4);
+    background: transparent;
+    color: #e5e7eb;
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    line-height: 1;
+    transition: all 0.2s ease;
+}
+
+.icon-btn:hover {
+    border-color: #38bdf8;
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
+}
+
+.banner-card label {
+    display: block;
+    font-size: 0.85rem;
+    margin: 0.75rem 0 0.3rem;
+    opacity: 0.8;
+}
+
+.input-field {
+    width: 100%;
+    padding: 0.65rem 0.75rem;
+    border-radius: 10px;
+    border: 1px solid rgba(148, 163, 184, 0.4);
+    background: rgba(15, 23, 42, 0.8);
+    color: #e5e7eb;
+    font-size: 0.95rem;
+}
+
+.input-field:focus {
+    outline: none;
+    border-color: #38bdf8;
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.2);
 }
