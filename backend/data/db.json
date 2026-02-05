@@ -26,6 +26,17 @@
       "unlockedAvatars": [],
       "unlockedFrames": [],
       "unlockedDecks": []
+    },
+    {
+      "id": 3,
+      "username": "Player3",
+      "password": "$2b$10$3MgDfx/5colJ2ifymop99etCI6tjHOB4NSG6kSEkxCd8YdnUEATCW",
+      "league": "Bronze",
+      "rank": 0,
+      "goldCoins": 0,
+      "unlockedAvatars": [],
+      "unlockedFrames": [],
+      "unlockedDecks": []
     }
   ],
   "decks": [

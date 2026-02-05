@@ -33,9 +33,35 @@
             <button class="btn" id="enterBtn">Enter</button>
             <button class="btn" id="googleBtn">Continue with Google</button>
             <button class="btn" id="appleBtn">Continue with Apple</button>
+            <button class="btn btn-secondary" id="registerBtn">Registrati</button>
 
             <div class="terms">
                 By continuing you accept <a href="#">Terms of Service and Privacy Policy</a>
+            </div>
+        </div>
+
+        <!-- REGISTER BANNER -->
+        <div id="registerBanner" class="banner hidden" aria-hidden="true">
+            <div class="banner-card" role="dialog" aria-labelledby="registerTitle">
+                <div class="banner-header">
+                    <h3 id="registerTitle">Crea il tuo account</h3>
+                    <button class="icon-btn" id="closeRegister" aria-label="Chiudi">×</button>
+                </div>
+                <form id="registerForm">
+                    <label for="regUsername">Username</label>
+                    <input id="regUsername" class="input-field" placeholder=" Username..." type="text" required>
+
+                    <label for="regEmail">Email (opzionale)</label>
+                    <input id="regEmail" class="input-field" placeholder=" Email..." type="email">
+
+                    <label for="regPassword">Password</label>
+                    <input id="regPassword" class="input-field" placeholder=" Password..." type="password" required>
+
+                    <label for="regPasswordConfirm">Conferma password</label>
+                    <input id="regPasswordConfirm" class="input-field" placeholder=" Conferma..." type="password" required>
+
+                    <button class="btn" id="registerSubmit" type="submit">Crea account</button>
+                </form>
             </div>
         </div>
     </div>

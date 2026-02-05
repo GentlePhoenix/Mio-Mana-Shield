@@ -270,6 +270,62 @@ function generateSessionId() {
     return 's_' + Date.now() + '_' + Math.random().toString(36).slice(2, 12);
 }
 
+// Registrazione: crea un nuovo utente nel db
+app.post("/api/register", (req, res) => {
+    try {
+        const username = req.body.username != null ? String(req.body.username).trim() : "";
+        const password = req.body.password != null ? String(req.body.password) : "";
+        const email = req.body.email != null ? String(req.body.email).trim() : "";
+
+        if (!username || !password) {
+            return res.status(400).json({ success: false, error: "Username e password richiesti" });
+        }
+
+        if (password.length < 6) {
+            return res.status(400).json({ success: false, error: "Password troppo corta" });
+        }
+
+        const db = JSON.parse(fs.readFileSync(dbPath, "utf-8"));
+        const users = db.users || [];
+        const exists = users.find(
+            (u) => String(u.username).toLowerCase() === String(username).toLowerCase()
+        );
+        if (exists) {
+            return res.status(409).json({ success: false, error: "Username già esistente" });
+        }
+
+        const nextId = users.length
+            ? Math.max(...users.map(u => Number(u.id) || 0)) + 1
+            : 1;
+
+        const newUser = {
+            id: nextId,
+            username,
+            password: bcrypt.hashSync(password, 10),
+            league: "Bronze",
+            rank: 0,
+            goldCoins: 0,
+            unlockedAvatars: [],
+            unlockedFrames: [],
+            unlockedDecks: []
+        };
+
+        if (email) {
+            newUser.email = email;
+        }
+
+        users.push(newUser);
+        db.users = users;
+        fs.writeFileSync(dbPath, JSON.stringify(db, null, 2));
+
+        const { password: _, ...userWithoutPassword } = newUser;
+        res.json({ success: true, user: userWithoutPassword });
+    } catch (err) {
+        console.error("Register error:", err);
+        res.status(500).json({ success: false, error: "Errore server" });
+    }
+});
+
 // Login: verifica username/password (le password nel db sono salvate come hash bcrypt).
 // Se lo stesso account si logga di nuovo, la nuova sessione sostituisce la precedente
 // (rimane comunque UNA sola sessione attiva per account).
