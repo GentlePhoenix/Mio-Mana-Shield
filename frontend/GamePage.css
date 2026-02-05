@@ -558,7 +558,9 @@ footer {
 /* Titoli: più piccoli, leggibili per intero (wrap se necessario) */
 .card-hand .card .cardTitle,
 #player-battlefield-area .card .cardTitle,
-#opponent-battlefield-area .card .cardTitle {
+#opponent-battlefield-area .card .cardTitle,
+.broken-shield-preview-card .cardTitle,
+.broken-shield-target-card .cardTitle {
     font-size: 1em;
     line-height: 1.1;
     margin: 0;
@@ -589,8 +591,10 @@ footer {
     margin: 25px 20px 0px 20px;
 }
 
-/* Contenuto carta in mano: tutto in proporzione (em e %) alla dimensione della carta */
-.card-hand .card .cardContent {
+/* Contenuto carta in mano / banner scudo: tutto in proporzione (em e %) alla dimensione della carta */
+.card-hand .card .cardContent,
+.broken-shield-preview-card .cardContent,
+.broken-shield-target-card .cardContent {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -600,7 +604,9 @@ footer {
     min-height: 0;
 }
 
-.card-hand .card .cardImage {
+.card-hand .card .cardImage,
+.broken-shield-preview-card .cardImage,
+.broken-shield-target-card .cardImage {
     flex: 1;
     min-height: 0;
     max-height: 48%;
@@ -610,7 +616,9 @@ footer {
     object-position: center;
 }
 
-.card-hand .card .cardDescription {
+.card-hand .card .cardDescription,
+.broken-shield-preview-card .cardDescription,
+.broken-shield-target-card .cardDescription {
     font-size: 0.6em;
     margin: 0;
     line-height: 1.1;
@@ -622,7 +630,9 @@ footer {
     flex-shrink: 0;
 }
 
-.card-hand .card .cardAttributes {
+.card-hand .card .cardAttributes,
+.broken-shield-preview-card .cardAttributes,
+.broken-shield-target-card .cardAttributes {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -632,7 +642,9 @@ footer {
     flex-shrink: 0;
 }
 
-.card-hand .card .cardAttributes p {
+.card-hand .card .cardAttributes p,
+.broken-shield-preview-card .cardAttributes p,
+.broken-shield-target-card .cardAttributes p {
     margin: 0;
     font-size: 1em;
 }
@@ -1093,11 +1105,13 @@ footer {
 .broken-shield-preview-card {
     max-height: 200px;
     max-width: 140px;
-    transform: none !important;
+    aspect-ratio: 2 / 3;
+    width: auto;
+    transform: none;
 }
 
 .broken-shield-preview-card:hover {
-    transform: none !important;
+    transform: none;
 }
 
 .broken-shield-targets {
@@ -1137,7 +1151,9 @@ footer {
 .broken-shield-target-card {
     max-height: 120px;
     max-width: 80px;
-    transform: none !important;
+    aspect-ratio: 2 / 3;
+    width: auto;
+    transform: none;
     pointer-events: none;
 }
 
