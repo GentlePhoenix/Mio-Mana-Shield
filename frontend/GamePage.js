@@ -95,9 +95,23 @@ socket.on("matchState", (state) => {
 });
 
 socket.on("gameOver", ({ winner }) => {
-    const myId = currentUser.userId ?? currentUser.id;
-    alert(winner === myId ? "You win!" : "You lose!");
-    window.location.href = "MainPage.html";
+    const youAre = lastMatchState?.you?.youAre;
+    const iWon = youAre && winner === youAre;
+    const message = youAre != null ? (iWon ? "You won!" : "You lost!") : "The match has ended.";
+    const overlayEl = document.getElementById("match-result-overlay");
+    const bannerEl = document.getElementById("match-result-banner");
+    const messageEl = document.getElementById("match-result-message");
+    const closeBtn = document.getElementById("match-result-close-btn");
+    if (messageEl) messageEl.textContent = message;
+    if (overlayEl) overlayEl.classList.remove("hidden");
+    if (bannerEl) bannerEl.classList.remove("hidden");
+    if (closeBtn) {
+        closeBtn.onclick = () => {
+            if (bannerEl) bannerEl.classList.add("hidden");
+            if (overlayEl) overlayEl.classList.add("hidden");
+            window.location.href = "MainPage.html";
+        };
+    }
 });
 
 socket.on("opponentDisconnected", () => {
@@ -540,9 +554,10 @@ function setupCombatPhase(state) {
                 shieldEl.style.cursor = "";
             }
         });
-        // Bersaglio attacco diretto alla vita (avversario)
+        // Direct attack on player (avatar) only when opponent has no shields left
+        const opponentHasNoShields = (state.enemy?.shields?.length ?? 0) === 0;
         if (opponentProfileEl) {
-            if (selectedAttackerInstanceId) {
+            if (selectedAttackerInstanceId && opponentHasNoShields) {
                 opponentProfileEl.classList.add("opponent-direct-attack-target");
                 opponentProfileEl.style.cursor = "pointer";
                 opponentProfileEl.onclick = () => {

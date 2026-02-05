@@ -70,6 +70,11 @@ export default function registerMatchHandlers(io, socket) {
       attack(match, playerKey, attackers);
 
       broadcastState(match);
+
+      if (match.status === "finished") {
+        io.to(match.roomId).emit("gameOver", { winner: match.winner });
+        matches.delete(match.id);
+      }
     } catch (err) {
       socket.emit("error", { message: String(err) });
     }
