@@ -1054,18 +1054,13 @@ function openDiscardBanner(isPlayer) {
     const pile = isPlayer
         ? (lastMatchState.you?.graveyard || [])
         : (lastMatchState.enemy?.graveyard || []);
-    const enemyCount = lastMatchState.enemy?.graveyardCount ?? (lastMatchState.enemy?.graveyard?.length || 0);
 
     titleEl.textContent = isPlayer ? 'Your discard pile' : "Opponent's discard pile";
 
     if (!pile || pile.length === 0) {
         const msg = document.createElement('p');
         msg.className = 'discard-empty-text';
-        if (!isPlayer && enemyCount > 0 && !lastMatchState.enemy?.graveyard) {
-            msg.textContent = 'Opponent graveyard details are hidden in this match.';
-        } else {
-            msg.textContent = 'The discard pile is currently empty.';
-        }
+        msg.textContent = 'The discard pile is currently empty.';
         container.appendChild(msg);
     } else {
         // Mostra carte dalla più recente (in cima) alla più vecchia
