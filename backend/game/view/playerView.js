@@ -55,7 +55,7 @@ export function getPlayerView(match, playerKey) {
   const stack = match.stack || [];
   const stackPriority = match.stackPriority ?? null;
   const canRespond = stack.length > 0 && stackPriority === playerKey;
-  const floatingMana = you.floatingMana ?? 0;
+
 
   // Il giocatore di turno non può passare fase finché:
   // - il difensore deve agire (bloccante o scudo rotto)
@@ -81,7 +81,7 @@ export function getPlayerView(match, playerKey) {
       deckCount: (you.deck ?? []).length,
       maxCardsPlayableThisMain: you.maxCardsPlayableThisMain ?? 0,
       cardsPlayedThisMainPhase: you.cardsPlayedThisMainPhase ?? 0,
-      floatingMana,
+      yourMana: you.mana ?? 0,
       pendingBrokenShield,
       pendingBlockerChoice,
       waitingForBlocker,
@@ -99,7 +99,7 @@ export function getPlayerView(match, playerKey) {
       avatarUrl: enemy.avatarUrl,
       frameUrl: enemy.frameUrl,
       life: enemy.life,
-      mana: enemy.mana,
+      enemyMana: enemy.mana,
       field: [...enemyField],
       shields: [...enemyShields],
       deckCount: (enemy.deck ?? []).length,

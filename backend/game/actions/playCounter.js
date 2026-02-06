@@ -31,17 +31,17 @@ export function playCounter(match, playerKey, instanceId) {
   const isActivePlayer = match.turn === playerKey;
 
   if (isActivePlayer) {
-    const mana = player.mana ?? 0;
+    const mana = player.yourMana ?? 0;
     if (mana < cost) {
       throw new Error("Mana insufficiente per il Counter");
     }
-    player.mana = mana - cost;
+    player.yourMana = mana - cost;
   } else {
-    const floating = player.floatingMana ?? 0;
-    if (floating < cost) {
+    const enemyMana = player.enemyMana ?? 0;
+    if (enemyMana < cost) {
       throw new Error("Mana disponibile insufficiente per il Counter (serve mana accumulato passando dalla main)");
     }
-    player.floatingMana = floating - cost;
+    player.enemyMana = enemyMana - cost;
   }
 
   player.hand = player.hand.filter(c => c.instanceId !== instanceId);

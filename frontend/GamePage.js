@@ -215,14 +215,10 @@ function renderMatchState(state) {
     }
     if (phaseIndicatorTurn) phaseIndicatorTurn.textContent = isMyTurn ? "Your turn" : "Opponent's turn";
 
-    if (playerManaValueEl) playerManaValueEl.textContent = state.you?.mana ?? 0;
-    const playerFloatingEl = document.getElementById('player-floating-mana');
-    if (playerFloatingEl) {
-        const fm = state.you?.floatingMana ?? 0;
-        playerFloatingEl.textContent = fm > 0 ? ` (floating mana: ${fm})` : '';
-        playerFloatingEl.classList.toggle('hidden', fm <= 0);
-    }
-    if (opponentManaValueEl) opponentManaValueEl.textContent = state.enemy?.mana ?? 0;
+    if (playerManaValueEl) playerManaValueEl.textContent = state.you?.yourMana ?? 0;
+    
+    
+    if (opponentManaValueEl) opponentManaValueEl.textContent = state.enemy?.enemyMana ?? 0;
 
     updateDiscardPiles(state);
 
@@ -266,8 +262,7 @@ function renderMatchState(state) {
     // PLAYER
     // =======================
     const canRespond = state.you?.canRespond === true;
-    const floatingMana = state.you?.floatingMana ?? 0;
-    const mana = state.you?.mana ?? 0;
+    const mana = state.you?.yourMana ?? 0;
     // In battaglia di counter: il giocatore di turno paga con mana, l'avversario con floatingMana
     const manaForCounter = isMyTurn ? mana : floatingMana;
     const isManaPhaseSacrifice = state.phase === 'mana' && state.turn === state.you?.youAre && !state.you?.manaSacrificedThisPhase;
