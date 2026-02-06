@@ -72,6 +72,9 @@ export function getPlayerView(match, playerKey) {
   const enemyShields = enemy.shields ?? [];
   const enemyHandLen = enemy.hand?.length ?? 0;
 
+  // Quando è il turno dell'avversario, il mana del giocatore in difesa è il mana non usato il turno prima (floatingMana)
+  const yourEffectiveMana = match.turn === playerKey ? (you.mana ?? 0) : (you.floatingMana ?? 0);
+
   return {
     matchId: match.id,
     you: {
