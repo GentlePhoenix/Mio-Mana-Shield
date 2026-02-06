@@ -9,6 +9,7 @@
       "goldCoins": 999969003,
       "selectedAvatar": 1,
       "selectedrame": 1,
+      "selectedDeck": 1,
       "unlockedAvatars": [
         "3",
         "17"
@@ -40,6 +41,9 @@
       "league": "Bronze",
       "rank": 70299,
       "goldCoins": 985999,
+      "selectedAvatar": 1,
+      "selectedrame": 1,
+      "selectedDeck": 1,
       "unlockedAvatars": [],
       "unlockedFrames": [],
       "unlockedDecks": [
@@ -48,17 +52,6 @@
         "5",
         "4"
       ]
-    },
-    {
-      "id": 3,
-      "username": "Player3",
-      "password": "$2b$10$3MgDfx/5colJ2ifymop99etCI6tjHOB4NSG6kSEkxCd8YdnUEATCW",
-      "league": "Bronze",
-      "rank": 0,
-      "goldCoins": 0,
-      "unlockedAvatars": [],
-      "unlockedFrames": [],
-      "unlockedDecks": []
     }
   ],
   "decks": [

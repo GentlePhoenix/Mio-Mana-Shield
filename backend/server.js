@@ -349,9 +349,12 @@ app.post("/api/register", (req, res) => {
             id: nextId,
             username,
             password: bcrypt.hashSync(password, 10),
-            league: "Bronze",
+            league: "Wood",
             rank: 0,
             goldCoins: 0,
+            selectedAvatar: 1,
+            selectedFrame: 1,
+            selectedDeck: 1,
             unlockedAvatars: [],
             unlockedFrames: [],
             unlockedDecks: []
