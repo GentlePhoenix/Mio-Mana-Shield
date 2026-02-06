@@ -77,7 +77,7 @@ export function playCard(match, playerKey, instanceId, targets = []) {
 
   // Se il difensore (avversario) ha mana accumulato 0, salta la priorità e risolvi subito
   const defender = match.players[enemyKey];
-  if ((defender.floatingMana ?? 0) <= 0) {
+  if ((defender.mana ?? 0) <= 0) {
     resolveStackTop(match);
     setStackPriorityAfterResolve(match);
   }

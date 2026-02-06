@@ -6,7 +6,7 @@ export function nextPhase(match) {
     const activePlayer = match.players[match.turn];
     // Passando dalla main senza spendere tutto il mana: accumula come "floating" per controbattere nel turno avversario
     if (match.phase === "main") {
-      activePlayer.floatingMana = activePlayer.mana ?? 0;
+      activePlayer.yourMana = activePlayer.mana ?? 0;
     }
     match.phase = order[idx + 1];
     if (match.phase === "mana") {
@@ -22,8 +22,6 @@ export function nextPhase(match) {
     match.turn = match.turn === "p1" ? "p2" : "p1";
     match.turnCount++;
     const activePlayer = match.players[match.turn];
-    // All'inizio del proprio turno il mana accumulato si azzera
-    activePlayer.floatingMana = 0;
     // Nuovo turno: STAPpa le creature e rimuove la summoning sickness
     (activePlayer.field ?? []).forEach(c => {
       c.tapped = false;
