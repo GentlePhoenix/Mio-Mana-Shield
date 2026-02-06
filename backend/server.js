@@ -582,4 +582,25 @@ app.post("/api/paypal/capture-order", async (req, res) => {
     res.status(500).json({ error: "Server error" });
   }
 });
+
+app.get("/api/avatarFrame", (req, res) => {
+    try {
+        const userId = Number(req.params.id);
+        if (!Number.isFinite(userId)) {
+            return res.status(400).json({ success: false, error: "Invalid user id" });
+        }
+        const db = JSON.parse(fs.readFileSync(dbPath, "utf-8"));
+        user = db.users.find(u => Number(u.id) === userId);
+        if (!user) {
+            return res.status(404).json({ success: false, error: "User not found" });
+        }
+        const avatar = user.selectedAvatar || [];
+        const frame = user.selectedFrame || [];
+        res.json({ success: true, avatar, frame });
+    }catch (err) {
+        console.error("Get avatar/frame error:", err);
+        res.status(500).json({ success: false, error: "Errore server" });
+    }
+});
+
 server.listen(3000, () => console.log("Server running"));
