@@ -87,7 +87,7 @@ socket.emit("findMatch", { user: currentUser, deckId: selectedDeckId });
 socket.on("matchFound", (id) => {
     matchId = id;
     console.log("Match trovato! ID:", matchId);
-    
+
 });
 
 socket.on("matchState", (state) => {
@@ -265,8 +265,7 @@ function renderMatchState(state) {
     const canRespond = state.you?.canRespond === true;
     const mana = state.you?.yourMana ?? 0;
     const enemyMana = state.you?.enemyMana ?? 0;
-    // In battaglia di counter: il giocatore di turno paga con mana, il difensore con il mana non usato il turno prima (già in yourMana)
-    const manaForCounter = mana;
+    const manaForCounter = isMyTurn ? mana : enemyMana;
     const isManaPhaseSacrifice = state.phase === 'mana' && state.turn === state.you?.youAre && !state.you?.manaSacrificedThisPhase;
     const canPlayCardInMain = isMainPhase && isMyTurn && mana >= 1;
     (state.you?.hand ?? []).forEach((card, index) => {
@@ -1226,7 +1225,7 @@ document.getElementById('logout-btn').addEventListener('click', async () => {
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ username: user.username })
             });
-        } catch (_) {}
+        } catch (_) { }
     }
     sessionStorage.removeItem('manaShieldUser');
     sessionStorage.removeItem('manaShieldSessionId');
@@ -1293,32 +1292,32 @@ function renderShields(shields, isPlayer = true) {
 // SECURITY: loading decks client-side allows cheating (deck swaps).
 // This should be fetched and validated server-side per user/match.
 async function loadDeck() {
-  const deckId = localStorage.getItem("selectedDeckId") || localStorage.getItem("factionId") || "1";
-  const res = await fetch("http://localhost:3000/decks/" + encodeURIComponent(deckId));
-  const data = await res.json();
-  // API può restituire { deck: [...] } o array di { ...card, quantity }
-  let flat = Array.isArray(data) ? data : (data.deck || []);
-  const expanded = [];
-  for (const item of flat) {
-    const q = item.quantity != null ? item.quantity : 1;
-    const card = { ...item };
-    delete card.quantity;
-    for (let i = 0; i < q; i++) expanded.push({ ...card });
-  }
-  deck = expanded.length > 0 ? shuffle(expanded) : [];
-  const deckCountEl = document.getElementById("deckCount");
-  if (deckCountEl) deckCountEl.textContent = deck.length;
+    const deckId = localStorage.getItem("selectedDeckId") || localStorage.getItem("factionId") || "1";
+    const res = await fetch("http://localhost:3000/decks/" + encodeURIComponent(deckId));
+    const data = await res.json();
+    // API può restituire { deck: [...] } o array di { ...card, quantity }
+    let flat = Array.isArray(data) ? data : (data.deck || []);
+    const expanded = [];
+    for (const item of flat) {
+        const q = item.quantity != null ? item.quantity : 1;
+        const card = { ...item };
+        delete card.quantity;
+        for (let i = 0; i < q; i++) expanded.push({ ...card });
+    }
+    deck = expanded.length > 0 ? shuffle(expanded) : [];
+    const deckCountEl = document.getElementById("deckCount");
+    if (deckCountEl) deckCountEl.textContent = deck.length;
 }// Assicurati che il path sia corretto
 
 // Funzione per mischiare un array
 // SECURITY: shuffling client-side allows manipulation of draw order.
 function shuffle(array) {
-  const copy = [...array];
-  for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [copy[i], copy[j]] = [copy[j], copy[i]];
-  }
-  return copy;
+    const copy = [...array];
+    for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
 }
 
 // Inizializza il mazzo 1
@@ -1332,24 +1331,24 @@ let shields = [];
 // Funzione per pescare 5 carte
 // SECURITY: drawing cards client-side allows manipulation of starting hand/shields.
 function drawFiveCards() {
-  if (deck.length < 5) {
-    console.log("Non ci sono abbastanza carte nel mazzo!");
-    return;
-  }
+    if (deck.length < 5) {
+        console.log("Non ci sono abbastanza carte nel mazzo!");
+        return;
+    }
 
-  const drawn = deck.slice(0, 5);
-  deck = deck.slice(5);
+    const drawn = deck.slice(0, 5);
+    deck = deck.slice(5);
 
-  hand = drawn;
-  shields = drawn; // Le stesse diventano scudi
+    hand = drawn;
+    shields = drawn; // Le stesse diventano scudi
 
-  console.log("Hai pescato le seguenti carte:");
-  hand.forEach(card => console.log(`- ${card.name}`));
+    console.log("Hai pescato le seguenti carte:");
+    hand.forEach(card => console.log(`- ${card.name}`));
 
-  console.log("Le stesse carte sono diventate scudi:");
-  shields.forEach(card => console.log(`- ${card.name}`));
+    console.log("Le stesse carte sono diventate scudi:");
+    shields.forEach(card => console.log(`- ${card.name}`));
 
-  console.log(`Carte rimanenti nel mazzo: ${deck.length}`);
+    console.log(`Carte rimanenti nel mazzo: ${deck.length}`);
 }
 
 // Esempio di uso

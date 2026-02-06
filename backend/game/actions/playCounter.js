@@ -2,7 +2,7 @@
  * Gioca una carta Counter sullo stack: la aggiunge in cima e passa la priorità al giocatore
  * la cui carta è ora "sotto" (può confermare la risoluzione o giocare un altro counter).
  * - Giocatore di turno (main phase attiva): paga con il mana normale (mana pool).
- * - Avversario: paga con il mana accumulato (floatingMana, passando dalla main).
+ * - Giocatore non di turno (main phase avversaria): paga con il suomana rimanente. 
  */
 export function playCounter(match, playerKey, instanceId) {
   if (!match.stack || match.stack.length === 0) {
@@ -37,11 +37,11 @@ export function playCounter(match, playerKey, instanceId) {
     }
     player.mana = mana - cost;
   } else {
-    const floating = player.floatingMana ?? 0;
-    if (floating < cost) {
+    const enemyMana = player.enemyMana ?? 0;
+    if (enemyMana < cost) {
       throw new Error("Mana disponibile insufficiente per il Counter (serve mana accumulato passando dalla main)");
     }
-    player.floatingMana = floating - cost;
+    player.enemyMana = enemyMana - cost;
   }
 
   player.hand = player.hand.filter(c => c.instanceId !== instanceId);

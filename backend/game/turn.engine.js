@@ -4,10 +4,8 @@ export function nextPhase(match) {
 
   if (idx < order.length - 1) {
     const activePlayer = match.players[match.turn];
-    // Passando dalla main: il mana rimanente diventa "floating" per controbattere nel turno avversario
-    if (match.phase === "main") {
-      activePlayer.floatingMana = activePlayer.mana ?? 0;
-    }
+   
+   
     match.phase = order[idx + 1];
     if (match.phase === "mana") {
       activePlayer.manaSacrificedThisPhase = false;
