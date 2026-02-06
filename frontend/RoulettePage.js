@@ -39,6 +39,69 @@ const wheel = document.getElementById("roulette-wheel");
 const spinBtn = document.getElementById("spin-btn");
 const resultEl = document.getElementById("result-message");
 
+const COOLDOWN_MS = 24 * 60 * 60 * 1000; // 24 ore
+const COOLDOWN_STORAGE_KEY = "manaShield_rouletteNextSpinAt";
+
+function getNextSpinAt() {
+    const raw = localStorage.getItem(COOLDOWN_STORAGE_KEY);
+    if (raw === null) return null;
+    const ts = parseInt(raw, 10);
+    return Number.isFinite(ts) ? ts : null;
+}
+
+function setNextSpinAt(ts) {
+    localStorage.setItem(COOLDOWN_STORAGE_KEY, String(ts));
+}
+
+let cooldownIntervalId = null;
+
+function formatCountdown(msLeft) {
+    if (msLeft <= 0) return "00:00:00";
+    const totalSec = Math.floor(msLeft / 1000);
+    const h = Math.floor(totalSec / 3600);
+    const m = Math.floor((totalSec % 3600) / 60);
+    const s = totalSec % 60;
+    return [h, m, s].map((n) => String(n).padStart(2, "0")).join(":");
+}
+
+function updateCooldownUI() {
+    const timerEl = document.getElementById("roulette-cooldown-timer");
+    const countdownEl = document.getElementById("cooldown-countdown");
+    const nextAt = getNextSpinAt();
+    const now = Date.now();
+
+    if (nextAt !== null && now < nextAt) {
+        spinBtn.disabled = true;
+        if (timerEl) timerEl.classList.remove("hidden");
+        const tick = () => {
+            const left = getNextSpinAt() - Date.now();
+            if (left <= 0) {
+                if (cooldownIntervalId) clearInterval(cooldownIntervalId);
+                cooldownIntervalId = null;
+                setNextSpinAt(0);
+                if (timerEl) timerEl.classList.add("hidden");
+                spinBtn.disabled = false;
+                if (countdownEl) countdownEl.textContent = "00:00:00";
+                return;
+            }
+            if (countdownEl) countdownEl.textContent = formatCountdown(left);
+        };
+        tick();
+        if (cooldownIntervalId) clearInterval(cooldownIntervalId);
+        cooldownIntervalId = setInterval(tick, 1000);
+    } else {
+        if (cooldownIntervalId) {
+            clearInterval(cooldownIntervalId);
+            cooldownIntervalId = null;
+        }
+        if (timerEl) timerEl.classList.add("hidden");
+        spinBtn.disabled = false;
+    }
+}
+
+// All'avvio: applica cooldown se presente
+updateCooldownUI();
+
 const SEGMENTS = 8;
 const prizes = Array.from({ length: SEGMENTS }, (_, i) => `PRIZE ${i + 1}`);
 const ROULETTE_COINS_BY_PRIZE = {
@@ -136,6 +199,8 @@ async function awardRouletteCoins(prizeNumber) {
 
 spinBtn.addEventListener("click", () => {
     if (spinning) return;
+    const nextAt = getNextSpinAt();
+    if (nextAt !== null && Date.now() < nextAt) return;
     spinning = true;
     spinBtn.disabled = true;
     resultEl.textContent = "";
@@ -156,16 +221,15 @@ spinBtn.addEventListener("click", () => {
 
     const prizeNumber = winnerIndex + 1;
 
-     animateRotation(0, targetRotation, duration, async () => {
-            const reward = await awardRouletteCoins(prizeNumber);
-            const coinsWon = reward?.coinsAwarded ?? getCoinsByPrize(prizeNumber);
-         // showCoinsToast(prizeNumber, coinsWon);
-         showAlert(`CONGRATZ ! YOU WON ${coinsWon} COINS`);
+    animateRotation(0, targetRotation, duration, async () => {
+        const reward = await awardRouletteCoins(prizeNumber);
+        const coinsWon = reward?.coinsAwarded ?? getCoinsByPrize(prizeNumber);
+        showAlert(`CONGRATZ ! YOU WON ${coinsWon} COINS`);
 
         spinning = false;
-        spinBtn.disabled = false;
-     });
-
+        setNextSpinAt(Date.now() + COOLDOWN_MS);
+        updateCooldownUI();
+    });
 });
 
 function easeOutCubic(t) {

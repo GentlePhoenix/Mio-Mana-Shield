@@ -11,6 +11,33 @@ body {
     backdrop-filter: blur(3px) brightness(0.6);
 }
 
+/* ROULETTE COOLDOWN TIMER - center-left */
+.cooldown-timer {
+    position: fixed;
+    left: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 12px 20px;
+    background: rgba(0, 0, 0, 0.75);
+    border: 2px solid gold;
+    border-radius: 12px;
+    box-shadow: 0 0 12px rgba(255, 215, 0, 0.4);
+}
+.cooldown-timer #cooldown-label {
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+.cooldown-timer #cooldown-countdown {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+}
+
 /* HEADER */
 header {
     display: flex;
