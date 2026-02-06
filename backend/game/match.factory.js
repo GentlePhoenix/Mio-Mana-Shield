@@ -16,14 +16,13 @@ function createPlayer({ socket, user }) {
     frameUrl: user?.frameUrl ?? null,
     life: INITIAL_LIFE,
     mana: 0,
+    maxMana: 0,
     hand: [],
     field: [],
     graveyard: [],
     shields: [],
     deck: [],
     manaSacrificedThisPhase: false,
-    maxCardsPlayableThisMain: 0,
-    cardsPlayedThisMainPhase: 0,
     floatingMana: 0
   };
 }

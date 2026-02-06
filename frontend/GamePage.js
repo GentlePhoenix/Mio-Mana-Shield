@@ -200,9 +200,9 @@ function renderMatchState(state) {
     const isMainPhase = (state.phase ?? "") === "main";
     if (mainPlaysHintEl) {
         if (isMainPhase && isMyTurn) {
-            const max = state.you?.maxCardsPlayableThisMain ?? 0;
-            const played = state.you?.cardsPlayedThisMainPhase ?? 0;
-            mainPlaysHintEl.textContent = `Cards this main: ${played}/${max}`;
+            const current = state.you?.yourMana ?? 0;
+            const max = state.you?.maxMana ?? 0;
+            mainPlaysHintEl.textContent = `Mana: ${current}/${max}`;
             mainPlaysHintEl.classList.remove("hidden");
         } else {
             mainPlaysHintEl.classList.add("hidden");
@@ -215,10 +215,11 @@ function renderMatchState(state) {
     }
     if (phaseIndicatorTurn) phaseIndicatorTurn.textContent = isMyTurn ? "Your turn" : "Opponent's turn";
 
-    if (playerManaValueEl) playerManaValueEl.textContent = state.you?.yourMana ?? 0;
-    
-    
-    if (opponentManaValueEl) opponentManaValueEl.textContent = state.enemy?.enemyMana ?? 0;
+    const playerMana = state.you?.yourMana ?? 0;
+    const playerMaxMana = state.you?.maxMana ?? 0;
+    if (playerManaValueEl) playerManaValueEl.textContent = playerMaxMana > 0 ? `${playerMana}/${playerMaxMana}` : String(playerMana);
+    if (opponentManaValueEl) opponentManaValueEl.textContent = (state.enemy?.enemyMaxMana ?? 0) > 0
+        ? `${state.enemy?.enemyMana ?? 0}/${state.enemy?.enemyMaxMana ?? 0}` : String(state.enemy?.enemyMana ?? 0);
 
     updateDiscardPiles(state);
 
@@ -263,19 +264,21 @@ function renderMatchState(state) {
     // =======================
     const canRespond = state.you?.canRespond === true;
     const mana = state.you?.yourMana ?? 0;
+    const floatingMana = state.you?.floatingMana ?? 0;
     // In battaglia di counter: il giocatore di turno paga con mana, l'avversario con floatingMana
     const manaForCounter = isMyTurn ? mana : floatingMana;
     const isManaPhaseSacrifice = state.phase === 'mana' && state.turn === state.you?.youAre && !state.you?.manaSacrificedThisPhase;
+    const canPlayCardInMain = isMainPhase && isMyTurn && mana >= 1;
     (state.you?.hand ?? []).forEach((card, index) => {
         let clickable = false;
         let responseCounter = false;
         if (canRespond) {
-            const counterCost = card.cost ?? 1;
+            const counterCost = 1;
             const canPlayCounter = (card.type || '').toLowerCase() === 'counters' && manaForCounter >= counterCost;
             clickable = canPlayCounter;
             responseCounter = true;
         } else {
-            clickable = true;
+            clickable = canPlayCardInMain || isManaPhaseSacrifice;
             responseCounter = false;
         }
         const cardEl = createCardElement(card, clickable, false, isManaPhaseSacrifice && !canRespond, responseCounter);

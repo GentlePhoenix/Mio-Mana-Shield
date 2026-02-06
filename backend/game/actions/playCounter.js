@@ -27,21 +27,21 @@ export function playCounter(match, playerKey, instanceId) {
     throw new Error("Solo carte Counter possono controbattere");
   }
 
-  const cost = card.cost ?? 1;
+  const cost = 1; // un counter costa 1 mana
   const isActivePlayer = match.turn === playerKey;
 
   if (isActivePlayer) {
-    const mana = player.yourMana ?? 0;
+    const mana = player.mana ?? 0;
     if (mana < cost) {
       throw new Error("Mana insufficiente per il Counter");
     }
-    player.yourMana = mana - cost;
+    player.mana = mana - cost;
   } else {
-    const enemyMana = player.enemyMana ?? 0;
-    if (enemyMana < cost) {
+    const floating = player.floatingMana ?? 0;
+    if (floating < cost) {
       throw new Error("Mana disponibile insufficiente per il Counter (serve mana accumulato passando dalla main)");
     }
-    player.enemyMana = enemyMana - cost;
+    player.floatingMana = floating - cost;
   }
 
   player.hand = player.hand.filter(c => c.instanceId !== instanceId);

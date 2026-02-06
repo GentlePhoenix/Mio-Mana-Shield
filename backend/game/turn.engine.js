@@ -4,17 +4,17 @@ export function nextPhase(match) {
 
   if (idx < order.length - 1) {
     const activePlayer = match.players[match.turn];
-    // Passando dalla main senza spendere tutto il mana: accumula come "floating" per controbattere nel turno avversario
+    // Passando dalla main: il mana rimanente diventa "floating" per controbattere nel turno avversario
     if (match.phase === "main") {
-      activePlayer.yourMana = activePlayer.mana ?? 0;
+      activePlayer.floatingMana = activePlayer.mana ?? 0;
     }
     match.phase = order[idx + 1];
     if (match.phase === "mana") {
       activePlayer.manaSacrificedThisPhase = false;
     }
+    // All'inizio della main il mana del giocatore torna pari a maxMana
     if (match.phase === "main") {
-      activePlayer.maxCardsPlayableThisMain = activePlayer.mana;
-      activePlayer.cardsPlayedThisMainPhase = 0;
+      activePlayer.mana = activePlayer.maxMana ?? 0;
     }
   } else {
     // Fine fase "end": passa il turno, pesca automaticamente

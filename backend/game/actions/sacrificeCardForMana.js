@@ -24,6 +24,6 @@ export function sacrificeCardForMana(match, playerKey, instanceId) {
 
   const [card] = player.hand.splice(index, 1);
   player.graveyard.push(card);
-  player.mana += 1;
+  player.maxMana = (player.maxMana ?? 0) + 1;
   player.manaSacrificedThisPhase = true;
 }
