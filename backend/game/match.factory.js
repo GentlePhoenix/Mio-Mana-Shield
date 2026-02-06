@@ -22,8 +22,7 @@ function createPlayer({ socket, user }) {
     graveyard: [],
     shields: [],
     deck: [],
-    manaSacrificedThisPhase: false,
-    floatingMana: 0
+    manaSacrificedThisPhase: false
   };
 }
 

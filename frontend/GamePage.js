@@ -265,7 +265,6 @@ function renderMatchState(state) {
     const canRespond = state.you?.canRespond === true;
     const mana = state.you?.yourMana ?? 0;
     const enemyMana = state.you?.enemyMana ?? 0;
-    // In battaglia di counter: il giocatore di turno paga con mana, l'avversario con floatingMana
     const manaForCounter = isMyTurn ? mana : enemyMana;
     const isManaPhaseSacrifice = state.phase === 'mana' && state.turn === state.you?.youAre && !state.you?.manaSacrificedThisPhase;
     const canPlayCardInMain = isMainPhase && isMyTurn && mana >= 1;

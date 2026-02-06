@@ -81,7 +81,6 @@ export function getPlayerView(match, playerKey) {
       deckCount: (you.deck ?? []).length,
       maxMana: you.maxMana ?? 0,
       yourMana: you.mana ?? 0,
-      floatingMana: you.floatingMana ?? 0,
       pendingBrokenShield,
       pendingBlockerChoice,
       waitingForBlocker,
