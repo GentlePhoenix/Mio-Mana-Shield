@@ -1,4 +1,4 @@
-export function validatePlayCard(match, playerKey, instanceId) {
+﻿export function validatePlayCard(match, playerKey, instanceId) {
   const player = match.players[playerKey];
 
   if (match.status !== "running") {
@@ -25,3 +25,4 @@ export function validatePlayCard(match, playerKey, instanceId) {
 
   return card;
 }
+

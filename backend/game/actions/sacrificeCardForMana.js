@@ -1,4 +1,4 @@
-/**
+﻿/**
  * In mana phase: sacrifice a card from hand only to gain +1 Mana-Level.
  * Every card in hand is selectable for mana.
  */
@@ -27,3 +27,4 @@ export function sacrificeCardForMana(match, playerKey, instanceId) {
   player.maxMana = (player.maxMana ?? 0) + 1;
   player.manaSacrificedThisPhase = true;
 }
+

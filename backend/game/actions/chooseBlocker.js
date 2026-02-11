@@ -1,7 +1,7 @@
-/**
+﻿/**
  * Il difensore sceglie una creatura con cui bloccare l'attaccante, oppure passa (non bloccare).
- * - Attacco su scudo: se passa → scudo si rompe (pendingBrokenShield); se blocca → combattimento.
- * - Attacco diretto all'avatar: se passa → danno alla vita; se blocca → combattimento, nessun danno all'avatar.
+ * - Attacco su scudo: se passa â†’ scudo si rompe (pendingBrokenShield); se blocca â†’ combattimento.
+ * - Attacco diretto all'avatar: se passa â†’ danno alla vita; se blocca â†’ combattimento, nessun danno all'avatar.
  */
 export function chooseBlocker(match, defenderKey, blockerInstanceId) {
   const pending = match.pendingBlockerChoice;
@@ -78,7 +78,7 @@ export function chooseBlocker(match, defenderKey, blockerInstanceId) {
   const attackerLife = Number(attacker.life) || 0;
   const blockerLife = Number(blocker.life) || 0;
 
-  // Morti: vita <= 0 → pila degli scarti
+  // Morti: vita <= 0 â†’ pila degli scarti
   if (blocker.damage >= blockerLife) {
     defender.field = defender.field.filter((c) => c.instanceId !== blocker.instanceId);
     blocker.zone = "graveyard";
@@ -108,3 +108,4 @@ export function chooseBlocker(match, defenderKey, blockerInstanceId) {
 
   match.pendingBlockerChoice = null;
 }
+

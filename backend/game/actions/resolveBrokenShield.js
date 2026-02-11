@@ -1,4 +1,4 @@
-import { resolveSpell, getSpellEffect } from "../rules/spells.js";
+﻿import { resolveSpell, getSpellEffect } from "../rules/spells.js";
 
 const PLAYABLE_BROKEN_SHIELD_TYPES = [
   "single-removals",
@@ -12,7 +12,7 @@ function canPlayBrokenShieldForFree(card) {
 }
 
 /**
- * Risolve la carta scudo rotta: il difensore può "Gioca gratis" (rivelando) se è removal/draw/board-wipe,
+ * Risolve la carta scudo rotta: il difensore puÃ² "Gioca gratis" (rivelando) se Ã¨ removal/draw/board-wipe,
  * oppure "Aggiungi alla mano" senza rivelarla.
  * @param {object} match
  * @param {string} playerKey - deve essere il difensore (chi ha perso lo scudo)
@@ -49,3 +49,4 @@ export function resolveBrokenShield(match, playerKey, choice, targets = []) {
 }
 
 export { canPlayBrokenShieldForFree };
+

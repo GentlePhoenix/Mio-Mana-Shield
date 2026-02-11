@@ -1,4 +1,4 @@
-// =====================
+﻿// =====================
 // CONFIGURAZIONE
 // =====================
 const DECK_SIZE = 50;
@@ -35,7 +35,7 @@ if (!currentUser) {
     })();
 }
 
-/** True se la carta ha l'abilità Agility (può attaccare il turno in cui è evocata). */
+/** True se la carta ha l'abilitÃ  Agility (puÃ² attaccare il turno in cui Ã¨ evocata). */
 function hasAgility(card) {
     if (!card) return false;
     const effect = ((card.effect ?? "") + " " + (card.description ?? "")).toLowerCase();
@@ -74,7 +74,7 @@ let coinTossBannerShown = false;
 let lastMatchState = null;
 let selectedAttackerInstanceId = null;
 
-/** Modalità selezione bersaglio per Removal/Double-Removal: { instanceId, type, selectedTargets[] } o null */
+/** ModalitÃ  selezione bersaglio per Removal/Double-Removal: { instanceId, type, selectedTargets[] } o null */
 let pendingRemovalTargeting = null;
 
 // Richiesta match al server con il deck selezionato in MainPage (o Shop Decks)
@@ -185,7 +185,7 @@ function updateOpponentProfile(enemy) {
 function renderMatchState(state) {
     updateOpponentProfile(state.enemy);
 
-    // Indicatore fase: "main-phase" quando phase è main (giocatore di turno), altrimenti fase reale
+    // Indicatore fase: "main-phase" quando phase Ã¨ main (giocatore di turno), altrimenti fase reale
     const phaseKey = state.phase ?? "main";
     const phaseLabel = PHASE_LABELS[phaseKey] ?? phaseKey;
     const isMyTurn = state.turn === state.you?.youAre;
@@ -298,7 +298,7 @@ function renderMatchState(state) {
         setupHandForForcedDiscard();
     }
 
-    // Banner stack: priorità su stack multiplo — tocca a te rispondere o in attesa dell'avversario
+    // Banner stack: prioritÃ  su stack multiplo â€” tocca a te rispondere o in attesa dell'avversario
     const stackResponseBanner = document.getElementById('stack-response-banner');
     const stackResponseText = document.getElementById('stack-response-text');
     const stackResponseHint = document.getElementById('stack-response-hint');
@@ -401,7 +401,7 @@ function renderMatchState(state) {
         hideBrokenShieldModal();
     }
 
-    // Removal targeting: annulla se non è il nostro turno; altrimenti riattacca listener alle creature avversarie
+    // Removal targeting: annulla se non Ã¨ il nostro turno; altrimenti riattacca listener alle creature avversarie
     if (!isMyTurn && pendingRemovalTargeting) cancelRemovalTargeting();
     if (pendingRemovalTargeting) {
         setupOpponentCreaturesForRemovalTargeting();
@@ -620,7 +620,7 @@ function setupCombatPhase(state) {
     myFieldCards.forEach(cardEl => {
         const instanceId = cardEl.getAttribute("data-instance-id") || cardEl.dataset.instanceId;
         const card = state.you?.field?.find(c => String(c.instanceId) === String(instanceId));
-        // Può attaccare solo se NON è tappata e non ha summoning sickness (a meno che non abbia Agility)
+        // PuÃ² attaccare solo se NON Ã¨ tappata e non ha summoning sickness (a meno che non abbia Agility)
         const canAttack = card && !card.tapped && (!card.summoningSickness || hasAgility(card));
         if (!canAttack) return;
         cardEl.classList.remove("card-attacker-selected");
@@ -723,7 +723,7 @@ function showBrokenShieldModal(pending, attackerField) {
     const canPlayForFree = pending?.canPlayForFree === true;
     const needsTargets = canPlayForFree && card && ["single-removals", "double-removals"].includes(card.type);
     const isDoubleRemoval = card?.type === "double-removals";
-    const requiredTargetCount = isDoubleRemoval ? 2 : 1; // double = "up to 2" (0–2), single = exactly 1
+    const requiredTargetCount = isDoubleRemoval ? 2 : 1; // double = "up to 2" (0â€“2), single = exactly 1
     const maxTargetCount = isDoubleRemoval ? 2 : 1;
 
     cardContainer.innerHTML = "";
@@ -737,7 +737,7 @@ function showBrokenShieldModal(pending, attackerField) {
     if (targetsWrap) targetsWrap.classList.add("hidden");
     if (targetList) targetList.innerHTML = "";
 
-    // Se la carta scudo è un removal, il difensore deve poter scegliere
+    // Se la carta scudo Ã¨ un removal, il difensore deve poter scegliere
     // come bersaglio una o due creature del giocatore attivo (attackerField).
     if (needsTargets && attackerField && attackerField.length > 0) {
         if (targetsWrap) targetsWrap.classList.remove("hidden");
@@ -753,7 +753,7 @@ function showBrokenShieldModal(pending, attackerField) {
             cardEl.dataset.instanceId = c.instanceId;
             cardEl.classList.add("broken-shield-target-card");
             // Il click deve essere sul contenitore, non sulla carta,
-            // perché la classe .broken-shield-target-card ha pointer-events: none.
+            // perchÃ© la classe .broken-shield-target-card ha pointer-events: none.
             wrap.onclick = () => {
                 const idx = brokenShieldSelectedTargets.indexOf(c.instanceId);
                 if (idx >= 0) {
@@ -785,7 +785,7 @@ function showBrokenShieldModal(pending, attackerField) {
                 }
             }
             // Bersagliamo le creature del giocatore attivo (avversario del difensore).
-            // Senza owner:"self" il backend applicherà il danno alle creature nemiche.
+            // Senza owner:"self" il backend applicherÃ  il danno alle creature nemiche.
             const targets = (brokenShieldSelectedTargets || []).map(id => ({ id, instanceId: id }));
             socket.emit("resolveBrokenShield", { matchId, choice: "play", targets });
         }
@@ -820,8 +820,8 @@ function createCardElement(card, clickable = false, hidden = false, manaPhaseSac
         baseClass += ' clickable card-in-hand';
     }
     cardEl.className = baseClass;
-    // Se la carta è tappata (stato fornito dal server), aggiungi una classe
-    // che la farà ruotare di 90° sul campo di battaglia.
+    // Se la carta Ã¨ tappata (stato fornito dal server), aggiungi una classe
+    // che la farÃ  ruotare di 90Â° sul campo di battaglia.
     if (!clickable && card.tapped) {
         cardEl.classList.add('card-tapped');
     }
@@ -963,7 +963,7 @@ function setupOpponentCreaturesForRemovalTargeting() {
                 pendingRemovalTargeting.selectedTargets.push(instanceId);
                 el.classList.add('removal-target-selected');
             }
-            // Entrambe removal e double-removal richiedono Conferma (non si può giocare con 0 bersagli)
+            // Entrambe removal e double-removal richiedono Conferma (non si puÃ² giocare con 0 bersagli)
         };
     });
 }
@@ -1082,7 +1082,7 @@ function openDiscardBanner(isPlayer) {
         msg.textContent = 'The discard pile is currently empty.';
         container.appendChild(msg);
     } else {
-        // Mostra carte dalla più recente (in cima) alla più vecchia
+        // Mostra carte dalla piÃ¹ recente (in cima) alla piÃ¹ vecchia
         const cardsToRender = [...pile].reverse();
         cardsToRender.forEach(card => {
             const cardEl = createCardElement(card, false, false);
@@ -1113,7 +1113,7 @@ music.play();
 // =====================
 // SETTINGS / VOLUME
 // =====================
-// Qui puoi riusare il codice già presente in GamePage.js originaleconst music = document.getElementById("bg-music");
+// Qui puoi riusare il codice giÃ  presente in GamePage.js originaleconst music = document.getElementById("bg-music");
 
 
 
@@ -1257,14 +1257,9 @@ function animateShuffleDeck() {
 // CHIEDI AL SERVER DI INIZIARE IL MATCH
 // =====================
 async function startMatch() {
+    // Client-side startMatch is disabled: server initializes match state.
     if (!matchId) return;
-    // SECURITY: deck load/shuffle/draw should be server-side to prevent client tampering.
-    loadDeck(); // Carica il mazzo (puoi anche farlo prima se vuoi)
-    // Shuffle visivo prima di ricevere la mano
-    await animateShuffleDeck();
-    drawFiveCards();
-    // Il server invia mano iniziale e scudi
-    socket.emit("startMatch", { matchId, userId: currentUser.userId });
+    console.warn("startMatch is disabled on client; match starts server-side.");
 }
 
 // =====================
@@ -1292,64 +1287,27 @@ function renderShields(shields, isPlayer = true) {
 // SECURITY: loading decks client-side allows cheating (deck swaps).
 // This should be fetched and validated server-side per user/match.
 async function loadDeck() {
-    const deckId = localStorage.getItem("selectedDeckId") || localStorage.getItem("factionId") || "1";
-    const res = await fetch("http://localhost:3000/decks/" + encodeURIComponent(deckId));
-    const data = await res.json();
-    // API può restituire { deck: [...] } o array di { ...card, quantity }
-    let flat = Array.isArray(data) ? data : (data.deck || []);
-    const expanded = [];
-    for (const item of flat) {
-        const q = item.quantity != null ? item.quantity : 1;
-        const card = { ...item };
-        delete card.quantity;
-        for (let i = 0; i < q; i++) expanded.push({ ...card });
-    }
-    deck = expanded.length > 0 ? shuffle(expanded) : [];
-    const deckCountEl = document.getElementById("deckCount");
-    if (deckCountEl) deckCountEl.textContent = deck.length;
+    // Disabled on client: deck loading must be server-side to prevent cheating.
+    console.warn("loadDeck is disabled on client; deck is managed server-side.");
+    return [];
 }// Assicurati che il path sia corretto
 
 // Funzione per mischiare un array
 // SECURITY: shuffling client-side allows manipulation of draw order.
 function shuffle(array) {
-    const copy = [...array];
-    for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-    }
-    return copy;
+    // Disabled on client: shuffle must be server-side.
+    return Array.isArray(array) ? array : [];
 }
 
 // Inizializza il mazzo 1
 
 
 
-// Stato del gioco
-let hand = [];
-let shields = [];
-
-// Funzione per pescare 5 carte
-// SECURITY: drawing cards client-side allows manipulation of starting hand/shields.
 function drawFiveCards() {
-    if (deck.length < 5) {
-        console.log("Non ci sono abbastanza carte nel mazzo!");
-        return;
-    }
-
-    const drawn = deck.slice(0, 5);
-    deck = deck.slice(5);
-
-    hand = drawn;
-    shields = drawn; // Le stesse diventano scudi
-
-    console.log("Hai pescato le seguenti carte:");
-    hand.forEach(card => console.log(`- ${card.name}`));
-
-    console.log("Le stesse carte sono diventate scudi:");
-    shields.forEach(card => console.log(`- ${card.name}`));
-
-    console.log(`Carte rimanenti nel mazzo: ${deck.length}`);
+    // Disabled on client: draw must be server-side.
+    console.warn("drawFiveCards is disabled on client; draw is managed server-side.");
 }
 
 // Esempio di uso
+
 

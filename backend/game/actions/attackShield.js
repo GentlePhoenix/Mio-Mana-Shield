@@ -1,4 +1,4 @@
-import { hasAgility } from "../rules/creatures.js";
+﻿import { hasAgility } from "../rules/creatures.js";
 
 /**
  * Attack a specific opponent shield with one creature.
@@ -23,11 +23,11 @@ export function attackShield(match, playerKey, attackerInstanceId, targetShieldI
   if (!creature) {
     throw new Error("Creature not found on battlefield");
   }
-  // Summoning sickness: non può attaccare il turno in cui è stata evocata, a meno che non abbia Agility
+  // Summoning sickness: non puÃ² attaccare il turno in cui Ã¨ stata evocata, a meno che non abbia Agility
   if (creature.summoningSickness && !hasAgility(creature)) {
     throw new Error("Creature cannot attack the turn it was played (summoning sickness). Agility allows attacking immediately.");
   }
-  // Una creatura già tappata non può essere dichiarata nuovamente come attaccante
+  // Una creatura giÃ  tappata non puÃ² essere dichiarata nuovamente come attaccante
   if (creature.tapped) {
     throw new Error("Creature is tapped and cannot attack.");
   }
@@ -40,7 +40,7 @@ export function attackShield(match, playerKey, attackerInstanceId, targetShieldI
   // DICHIARAZIONE ATTACCANTE SU SCUDO: la creatura viene tappata
   creature.tapped = true;
 
-  // Se il difensore ha almeno una creatura stappata, la priorità passa a lui per scegliere un bloccante
+  // Se il difensore ha almeno una creatura stappata, la prioritÃ  passa a lui per scegliere un bloccante
   const hasUntappedDefender = (enemy.field ?? []).some((c) => !c.tapped);
   if (hasUntappedDefender) {
     match.pendingBlockerChoice = {
@@ -56,7 +56,7 @@ export function attackShield(match, playerKey, attackerInstanceId, targetShieldI
   const [brokenShield] = enemy.shields.splice(shieldIndex, 1);
   if (brokenShield) {
     // RULE: quando uno scudo viene rotto, il difensore deve scegliere
-    // se aggiungere la carta alla mano o (se è un removal/board-wipe/draw)
+    // se aggiungere la carta alla mano o (se Ã¨ un removal/board-wipe/draw)
     // giocarla gratuitamente tramite il banner lato client.
     match.pendingBrokenShield = {
       defenderKey: enemyKey,
@@ -64,3 +64,4 @@ export function attackShield(match, playerKey, attackerInstanceId, targetShieldI
     };
   }
 }
+

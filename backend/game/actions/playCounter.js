@@ -1,20 +1,20 @@
-/**
- * Gioca una carta Counter sullo stack: la aggiunge in cima e passa la priorità al giocatore
- * la cui carta è ora "sotto" (può confermare la risoluzione o giocare un altro counter).
+﻿/**
+ * Gioca una carta Counter sullo stack: la aggiunge in cima e passa la prioritÃ  al giocatore
+ * la cui carta Ã¨ ora "sotto" (puÃ² confermare la risoluzione o giocare un altro counter).
  * - Giocatore di turno (main phase attiva): paga con il mana normale (mana pool).
  * - Giocatore non di turno (main phase avversaria): paga con il suomana rimanente. 
  */
 export function playCounter(match, playerKey, instanceId) {
   if (!match.stack || match.stack.length === 0) {
-    throw new Error("Non c'è nulla sullo stack da controbattere");
+    throw new Error("Non c'Ã¨ nulla sullo stack da controbattere");
   }
 
   if (match.stackPriority !== playerKey) {
-    throw new Error("Non hai la priorità: tocca all'avversario rispondere o passare");
+    throw new Error("Non hai la prioritÃ : tocca all'avversario rispondere o passare");
   }
 
   if (match.phase !== "main") {
-    throw new Error("Si può controbattere solo durante la main phase");
+    throw new Error("Si puÃ² controbattere solo durante la main phase");
   }
 
   const player = match.players[playerKey];
@@ -49,7 +49,8 @@ export function playCounter(match, playerKey, instanceId) {
   // Aggiungi il Counter in cima allo stack (non risolvere subito)
   match.stack.push({ card, playerKey, isCounter: true });
 
-  // Priorità passa al giocatore la cui carta è ora "minacciata" (quella sotto in stack)
+  // PrioritÃ  passa al giocatore la cui carta Ã¨ ora "minacciata" (quella sotto in stack)
   const previousTop = match.stack[match.stack.length - 2];
   match.stackPriority = previousTop.playerKey;
 }
+

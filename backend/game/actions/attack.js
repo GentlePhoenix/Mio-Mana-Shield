@@ -1,4 +1,4 @@
-import { hasAgility } from "../rules/creatures.js";
+﻿import { hasAgility } from "../rules/creatures.js";
 
 /**
  * attackers: array di instanceId delle creature che attaccano
@@ -33,11 +33,11 @@ export function attack(match, playerKey, attackers) {
   }
 
   attackingCreatures.forEach((c) => {
-    // Summoning sickness: evocata questo turno non può attaccare, a meno che non abbia Agility
+    // Summoning sickness: evocata questo turno non puÃ² attaccare, a meno che non abbia Agility
     if (c.summoningSickness && !hasAgility(c)) {
       throw new Error("Creature cannot attack the turn it was played (summoning sickness). Agility allows attacking immediately.");
     }
-    // Una creatura già tappata non può essere dichiarata nuovamente come attaccante
+    // Una creatura giÃ  tappata non puÃ² essere dichiarata nuovamente come attaccante
     if (c.tapped) {
       throw new Error("Creature is tapped and cannot attack.");
     }
@@ -46,7 +46,7 @@ export function attack(match, playerKey, attackers) {
   });
 
   // Attacco diretto all'avatar (nessuno scudo): se il difensore ha almeno una creatura stappata,
-  // la priorità passa a lui per scegliere un bloccante (o passare).
+  // la prioritÃ  passa a lui per scegliere un bloccante (o passare).
   const noShields = (enemy.shields?.length ?? 0) === 0;
   const hasUntappedDefender = (enemy.field ?? []).some((c) => !c.tapped);
   if (noShields && hasUntappedDefender && attackerIds.length === 1) {
@@ -59,7 +59,7 @@ export function attack(match, playerKey, attackers) {
     return;
   }
 
-  // Calcolo danni (power può essere undefined → 0)
+  // Calcolo danni (power puÃ² essere undefined â†’ 0)
   const totalDamage = attackingCreatures.reduce(
     (sum, c) => sum + (Number(c.power) || 0),
     0
@@ -73,3 +73,4 @@ export function attack(match, playerKey, attackers) {
     match.status = "finished";
   }
 }
+
