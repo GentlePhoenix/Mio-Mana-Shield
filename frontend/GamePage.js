@@ -1252,16 +1252,6 @@ function animateShuffleDeck() {
         }, 300);
     });
 }
-
-// =====================
-// CHIEDI AL SERVER DI INIZIARE IL MATCH
-// =====================
-async function startMatch() {
-    // Client-side startMatch is disabled: server initializes match state.
-    if (!matchId) return;
-    console.warn("startMatch is disabled on client; match starts server-side.");
-}
-
 // =====================
 // RENDER CARTE SCUDI
 // =====================
@@ -1283,31 +1273,5 @@ function renderShields(shields, isPlayer = true) {
     });
 }
 
-// Import dei dati (JSON che mi hai fornito)
-// SECURITY: loading decks client-side allows cheating (deck swaps).
-// This should be fetched and validated server-side per user/match.
-async function loadDeck() {
-    // Disabled on client: deck loading must be server-side to prevent cheating.
-    console.warn("loadDeck is disabled on client; deck is managed server-side.");
-    return [];
-}// Assicurati che il path sia corretto
-
-// Funzione per mischiare un array
-// SECURITY: shuffling client-side allows manipulation of draw order.
-function shuffle(array) {
-    // Disabled on client: shuffle must be server-side.
-    return Array.isArray(array) ? array : [];
-}
-
-// Inizializza il mazzo 1
-
-
-
-function drawFiveCards() {
-    // Disabled on client: draw must be server-side.
-    console.warn("drawFiveCards is disabled on client; draw is managed server-side.");
-}
-
-// Esempio di uso
 
 

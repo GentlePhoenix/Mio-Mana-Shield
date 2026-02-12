@@ -18,6 +18,10 @@
     throw new Error("Card not in hand");
   }
 
+  if ((card.type || "").toLowerCase() === "counters") {
+    throw new Error("Counter cards can only be played as a response (use counter action)");
+  }
+
   const cost = 1; // giocare una carta costa 1 mana
   if ((player.mana ?? 0) < cost) {
     throw new Error("Mana insufficiente (giocare una carta costa 1 mana)");
