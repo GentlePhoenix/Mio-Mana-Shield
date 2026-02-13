@@ -35,6 +35,28 @@ const dbPath = path.join(__dirname, "data", "db.json");
 
 initSockets(server, { dbPath });
 
+function readDb() {
+    return JSON.parse(fs.readFileSync(dbPath, "utf-8"));
+}
+
+function writeDb(db) {
+    fs.writeFileSync(dbPath, JSON.stringify(db, null, 2));
+}
+
+function getUserIndexById(db, userId) {
+    return (db.users || []).findIndex((u) => Number(u.id) === Number(userId));
+}
+
+function toAvatarUrl(avatarId) {
+    const padded = String(Math.max(1, Number(avatarId) || 1)).padStart(3, "0");
+    return `assets/avatar-images/mana-shield-avatar-${padded}.jpg`;
+}
+
+function toFrameUrl(frameId) {
+    const padded = String(Math.max(1, Number(frameId) || 1)).padStart(3, "0");
+    return `assets/frame-images/mana-shield-frame-${padded}.png`;
+}
+
 // cartella uploads reale
 const uploadsPath = path.join(__dirname, "../backend/uploads");
 
@@ -241,6 +263,9 @@ app.patch("/api/users/:id", (req, res) => {
         const user = users[idx];
         const updatableFields = [
             "goldCoins",
+            "selectedAvatar",
+            "selectedFrame",
+            "selectedDeck",
             "unlockedAvatars",
             "unlockedFrames",
             "unlockedDecks"
@@ -583,22 +608,96 @@ app.post("/api/paypal/capture-order", async (req, res) => {
   }
 });
 
-app.get("/api/avatarFrame", (req, res) => {
+app.get("/api/avatarFrame/:id", (req, res) => {
     try {
         const userId = Number(req.params.id);
         if (!Number.isFinite(userId)) {
             return res.status(400).json({ success: false, error: "Invalid user id" });
         }
-        const db = JSON.parse(fs.readFileSync(dbPath, "utf-8"));
-        user = db.users.find(u => Number(u.id) === userId);
+        const db = readDb();
+        const user = (db.users || []).find(u => Number(u.id) === userId);
         if (!user) {
             return res.status(404).json({ success: false, error: "User not found" });
         }
-        const avatar = user.selectedAvatar || [];
-        const frame = user.selectedFrame || [];
-        res.json({ success: true, avatar, frame });
+        const selectedAvatar = Number(user.selectedAvatar) || 1;
+        const selectedFrame = Number(user.selectedFrame) || 1;
+        res.json({
+            success: true,
+            selectedAvatar,
+            selectedFrame,
+            avatar: toAvatarUrl(selectedAvatar),
+            frame: toFrameUrl(selectedFrame)
+        });
     }catch (err) {
         console.error("Get avatar/frame error:", err);
+        res.status(500).json({ success: false, error: "Errore server" });
+    }
+});
+
+app.patch("/api/avatarFrame/:id/avatar", (req, res) => {
+    try {
+        const userId = Number(req.params.id);
+        const avatarId = Number(req.body.avatarId);
+        if (!Number.isFinite(userId) || userId <= 0) {
+            return res.status(400).json({ success: false, error: "Invalid user id" });
+        }
+        if (!Number.isFinite(avatarId) || avatarId <= 0) {
+            return res.status(400).json({ success: false, error: "Invalid avatar id" });
+        }
+
+        const db = readDb();
+        const idx = getUserIndexById(db, userId);
+        if (idx === -1) {
+            return res.status(404).json({ success: false, error: "User not found" });
+        }
+
+        db.users[idx].selectedAvatar = avatarId;
+        writeDb(db);
+
+        const user = db.users[idx];
+        const { password, ...userWithoutPassword } = user;
+        res.json({
+            success: true,
+            user: userWithoutPassword,
+            selectedAvatar: avatarId,
+            avatar: toAvatarUrl(avatarId)
+        });
+    } catch (err) {
+        console.error("Update avatar error:", err);
+        res.status(500).json({ success: false, error: "Errore server" });
+    }
+});
+
+app.patch("/api/avatarFrame/:id/frame", (req, res) => {
+    try {
+        const userId = Number(req.params.id);
+        const frameId = Number(req.body.frameId);
+        if (!Number.isFinite(userId) || userId <= 0) {
+            return res.status(400).json({ success: false, error: "Invalid user id" });
+        }
+        if (!Number.isFinite(frameId) || frameId <= 0) {
+            return res.status(400).json({ success: false, error: "Invalid frame id" });
+        }
+
+        const db = readDb();
+        const idx = getUserIndexById(db, userId);
+        if (idx === -1) {
+            return res.status(404).json({ success: false, error: "User not found" });
+        }
+
+        db.users[idx].selectedFrame = frameId;
+        writeDb(db);
+
+        const user = db.users[idx];
+        const { password, ...userWithoutPassword } = user;
+        res.json({
+            success: true,
+            user: userWithoutPassword,
+            selectedFrame: frameId,
+            frame: toFrameUrl(frameId)
+        });
+    } catch (err) {
+        console.error("Update frame error:", err);
         res.status(500).json({ success: false, error: "Errore server" });
     }
 });

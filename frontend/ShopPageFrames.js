@@ -590,23 +590,35 @@ function setupFrameSelection() {
             const frameSrc = frame.getAttribute('src') || frame.src;
             const frameOverlay = document.getElementById('player-avatar-frame');
             if (frameOverlay) frameOverlay.src = frameSrc;
-            localStorage.setItem('selectedFrameUrl', frameSrc);
+
+            const frameId = Number(frame.getAttribute('data-frame-id'));
+            if (Number.isFinite(frameId) && frameId > 0) {
+                currentUser.selectedFrame = frameId;
+                sessionStorage.setItem('manaShieldUser', JSON.stringify(currentUser));
+                if (typeof window.setSelectedFrameInDb === 'function') {
+                    window.setSelectedFrameInDb(frameId).catch((e) => {
+                        console.error('Errore salvataggio frame:', e);
+                    });
+                }
+            }
         });
     });
 
-    // Seleziona sempre la prima frame sbloccata di default
-    const firstUnlockedFrame = Array.from(frames).find(frame =>
-        frame.getAttribute('data-unlocked') === 'true'
-    );
+    // Seleziona la frame del profilo utente, altrimenti la prima sbloccata
+    const selectedFrameId = String(currentUser && currentUser.selectedFrame != null ? currentUser.selectedFrame : '');
+    const savedFrame = selectedFrameId
+        ? Array.from(frames).find(frame => String(frame.getAttribute('data-frame-id')) === selectedFrameId)
+        : null;
+    const firstUnlockedFrame = Array.from(frames).find(frame => frame.getAttribute('data-unlocked') === 'true');
+    const frameToSelect = (savedFrame && savedFrame.getAttribute('data-unlocked') === 'true') ? savedFrame : firstUnlockedFrame;
 
-    if (firstUnlockedFrame) {
-        firstUnlockedFrame.classList.add('selected');
-        selectedFrame = firstUnlockedFrame;
+    if (frameToSelect) {
+        frameToSelect.classList.add('selected');
+        selectedFrame = frameToSelect;
 
-        const frameSrc = firstUnlockedFrame.getAttribute('src') || firstUnlockedFrame.src;
+        const frameSrc = frameToSelect.getAttribute('src') || frameToSelect.src;
         const frameOverlay = document.getElementById('player-avatar-frame');
         if (frameOverlay) frameOverlay.src = frameSrc;
-        localStorage.setItem('selectedFrameUrl', frameSrc);
     }
 }
 

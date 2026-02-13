@@ -566,20 +566,32 @@ function setupAvatarSelection() {
             if (avatarImg) {
                 const src = avatar.getAttribute('src') || avatar.src;
                 avatarImg.src = src;
-                localStorage.setItem('selectedAvatarUrl', src);
+            }
+
+            const avatarId = Number(avatar.getAttribute('data-avatar-id'));
+            if (Number.isFinite(avatarId) && avatarId > 0) {
+                currentUser.selectedAvatar = avatarId;
+                sessionStorage.setItem('manaShieldUser', JSON.stringify(currentUser));
+                if (typeof window.setSelectedAvatarInDb === 'function') {
+                    window.setSelectedAvatarInDb(avatarId).catch((e) => {
+                        console.error('Errore salvataggio avatar:', e);
+                    });
+                }
             }
         });
     });
 
-    // Evidenzia l'avatar salvato in localStorage, altrimenti il primo sbloccato (coerente con UserPage)
-    const savedUrl = localStorage.getItem('selectedAvatarUrl');
-    const savedAvatar = savedUrl ? Array.from(avatars).find(a => (a.getAttribute('src') || a.src) === savedUrl) : null;
-    if (savedAvatar && savedAvatar.getAttribute('data-unlocked') === 'true') {
-        savedAvatar.classList.add('selected');
-        selectedAvatar = savedAvatar;
-    } else if (avatars.length > 0 && avatars[0].getAttribute('data-unlocked') === 'true') {
-        avatars[0].classList.add('selected');
-        selectedAvatar = avatars[0];
+    // Evidenzia l'avatar salvato nel profilo utente, altrimenti il primo sbloccato
+    const selectedAvatarId = String(currentUser && currentUser.selectedAvatar != null ? currentUser.selectedAvatar : '');
+    const savedAvatar = selectedAvatarId
+        ? Array.from(avatars).find(a => String(a.getAttribute('data-avatar-id')) === selectedAvatarId)
+        : null;
+    const fallbackAvatar = Array.from(avatars).find(a => a.getAttribute('data-unlocked') === 'true');
+    const avatarToSelect = (savedAvatar && savedAvatar.getAttribute('data-unlocked') === 'true') ? savedAvatar : fallbackAvatar;
+
+    if (avatarToSelect) {
+        avatarToSelect.classList.add('selected');
+        selectedAvatar = avatarToSelect;
     }
 }
 
