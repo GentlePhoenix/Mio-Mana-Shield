@@ -35,7 +35,7 @@ if (!currentUser) {
     })();
 }
 
-/** True se la carta ha l'abilitÃ  Agility (puÃ² attaccare il turno in cui Ã¨ evocata). */
+/** True se la carta ha l'abilità Agility (può attaccare il turno in cui è evocata). */
 function hasAgility(card) {
     if (!card) return false;
     const effect = ((card.effect ?? "") + " " + (card.description ?? "")).toLowerCase();
@@ -74,7 +74,7 @@ let coinTossBannerShown = false;
 let lastMatchState = null;
 let selectedAttackerInstanceId = null;
 
-/** ModalitÃ  selezione bersaglio per Removal/Double-Removal: { instanceId, type, selectedTargets[] } o null */
+/** Modalità selezione bersaglio per Removal/Double-Removal: { instanceId, type, selectedTargets[] } o null */
 let pendingRemovalTargeting = null;
 
 // Richiesta match al server con il deck selezionato in MainPage (o Shop Decks)
@@ -185,7 +185,7 @@ function updateOpponentProfile(enemy) {
 function renderMatchState(state) {
     updateOpponentProfile(state.enemy);
 
-    // Indicatore fase: "main-phase" quando phase Ã¨ main (giocatore di turno), altrimenti fase reale
+    // Indicatore fase: "main-phase" quando phase è main (giocatore di turno), altrimenti fase reale
     const phaseKey = state.phase ?? "main";
     const phaseLabel = PHASE_LABELS[phaseKey] ?? phaseKey;
     const isMyTurn = state.turn === state.you?.youAre;
@@ -264,8 +264,7 @@ function renderMatchState(state) {
     // =======================
     const canRespond = state.you?.canRespond === true;
     const mana = state.you?.yourMana ?? 0;
-    const enemyMana = state.you?.enemyMana ?? 0;
-    const manaForCounter = isMyTurn ? mana : enemyMana;
+    const manaForCounter = mana;
     const isManaPhaseSacrifice = state.phase === 'mana' && state.turn === state.you?.youAre && !state.you?.manaSacrificedThisPhase;
     const canPlayCardInMain = isMainPhase && isMyTurn && mana >= 1;
     (state.you?.hand ?? []).forEach((card, index) => {
@@ -298,7 +297,7 @@ function renderMatchState(state) {
         setupHandForForcedDiscard();
     }
 
-    // Banner stack: prioritÃ  su stack multiplo â€” tocca a te rispondere o in attesa dell'avversario
+    // Banner stack: priorità su stack multiplo — tocca a te rispondere o in attesa dell'avversario
     const stackResponseBanner = document.getElementById('stack-response-banner');
     const stackResponseText = document.getElementById('stack-response-text');
     const stackResponseHint = document.getElementById('stack-response-hint');
@@ -401,7 +400,7 @@ function renderMatchState(state) {
         hideBrokenShieldModal();
     }
 
-    // Removal targeting: annulla se non Ã¨ il nostro turno; altrimenti riattacca listener alle creature avversarie
+    // Removal targeting: annulla se non è il nostro turno; altrimenti riattacca listener alle creature avversarie
     if (!isMyTurn && pendingRemovalTargeting) cancelRemovalTargeting();
     if (pendingRemovalTargeting) {
         setupOpponentCreaturesForRemovalTargeting();
@@ -620,7 +619,7 @@ function setupCombatPhase(state) {
     myFieldCards.forEach(cardEl => {
         const instanceId = cardEl.getAttribute("data-instance-id") || cardEl.dataset.instanceId;
         const card = state.you?.field?.find(c => String(c.instanceId) === String(instanceId));
-        // PuÃ² attaccare solo se NON Ã¨ tappata e non ha summoning sickness (a meno che non abbia Agility)
+        // Può attaccare solo se NON è tappata e non ha summoning sickness (a meno che non abbia Agility)
         const canAttack = card && !card.tapped && (!card.summoningSickness || hasAgility(card));
         if (!canAttack) return;
         cardEl.classList.remove("card-attacker-selected");
@@ -723,7 +722,7 @@ function showBrokenShieldModal(pending, attackerField) {
     const canPlayForFree = pending?.canPlayForFree === true;
     const needsTargets = canPlayForFree && card && ["single-removals", "double-removals"].includes(card.type);
     const isDoubleRemoval = card?.type === "double-removals";
-    const requiredTargetCount = isDoubleRemoval ? 2 : 1; // double = "up to 2" (0â€“2), single = exactly 1
+    const requiredTargetCount = isDoubleRemoval ? 2 : 1; // double = "up to 2" (0–2), single = exactly 1
     const maxTargetCount = isDoubleRemoval ? 2 : 1;
 
     cardContainer.innerHTML = "";
@@ -737,7 +736,7 @@ function showBrokenShieldModal(pending, attackerField) {
     if (targetsWrap) targetsWrap.classList.add("hidden");
     if (targetList) targetList.innerHTML = "";
 
-    // Se la carta scudo Ã¨ un removal, il difensore deve poter scegliere
+    // Se la carta scudo è un removal, il difensore deve poter scegliere
     // come bersaglio una o due creature del giocatore attivo (attackerField).
     if (needsTargets && attackerField && attackerField.length > 0) {
         if (targetsWrap) targetsWrap.classList.remove("hidden");
@@ -753,7 +752,7 @@ function showBrokenShieldModal(pending, attackerField) {
             cardEl.dataset.instanceId = c.instanceId;
             cardEl.classList.add("broken-shield-target-card");
             // Il click deve essere sul contenitore, non sulla carta,
-            // perchÃ© la classe .broken-shield-target-card ha pointer-events: none.
+            // perché la classe .broken-shield-target-card ha pointer-events: none.
             wrap.onclick = () => {
                 const idx = brokenShieldSelectedTargets.indexOf(c.instanceId);
                 if (idx >= 0) {
@@ -785,7 +784,7 @@ function showBrokenShieldModal(pending, attackerField) {
                 }
             }
             // Bersagliamo le creature del giocatore attivo (avversario del difensore).
-            // Senza owner:"self" il backend applicherÃ  il danno alle creature nemiche.
+            // Senza owner:"self" il backend applicherà il danno alle creature nemiche.
             const targets = (brokenShieldSelectedTargets || []).map(id => ({ id, instanceId: id }));
             socket.emit("resolveBrokenShield", { matchId, choice: "play", targets });
         }
@@ -820,8 +819,8 @@ function createCardElement(card, clickable = false, hidden = false, manaPhaseSac
         baseClass += ' clickable card-in-hand';
     }
     cardEl.className = baseClass;
-    // Se la carta Ã¨ tappata (stato fornito dal server), aggiungi una classe
-    // che la farÃ  ruotare di 90Â° sul campo di battaglia.
+    // Se la carta è tappata (stato fornito dal server), aggiungi una classe
+    // che la farà ruotare di 90° sul campo di battaglia.
     if (!clickable && card.tapped) {
         cardEl.classList.add('card-tapped');
     }
@@ -963,7 +962,7 @@ function setupOpponentCreaturesForRemovalTargeting() {
                 pendingRemovalTargeting.selectedTargets.push(instanceId);
                 el.classList.add('removal-target-selected');
             }
-            // Entrambe removal e double-removal richiedono Conferma (non si puÃ² giocare con 0 bersagli)
+            // Entrambe removal e double-removal richiedono Conferma (non si può giocare con 0 bersagli)
         };
     });
 }
@@ -1082,7 +1081,7 @@ function openDiscardBanner(isPlayer) {
         msg.textContent = 'The discard pile is currently empty.';
         container.appendChild(msg);
     } else {
-        // Mostra carte dalla piÃ¹ recente (in cima) alla piÃ¹ vecchia
+        // Mostra carte dalla più recente (in cima) alla più vecchia
         const cardsToRender = [...pile].reverse();
         cardsToRender.forEach(card => {
             const cardEl = createCardElement(card, false, false);
@@ -1113,7 +1112,7 @@ music.play();
 // =====================
 // SETTINGS / VOLUME
 // =====================
-// Qui puoi riusare il codice giÃ  presente in GamePage.js originaleconst music = document.getElementById("bg-music");
+// Qui puoi riusare il codice già presente in GamePage.js originaleconst music = document.getElementById("bg-music");
 
 
 

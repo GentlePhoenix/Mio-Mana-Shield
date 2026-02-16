@@ -1,24 +1,19 @@
-﻿/**
- * Gioca una carta Counter sullo stack: la aggiunge in cima e passa la prioritÃ  al giocatore
- * la cui carta Ã¨ ora "sotto" (puÃ² confermare la risoluzione o giocare un altro counter).
- * - Giocatore di turno (main phase attiva): paga con il mana normale (mana pool).
- * - Giocatore non di turno (main phase avversaria): paga con il suomana rimanente. 
+/**
+ * Play a Counter card on top of the stack and pass priority
+ * to the player whose spell/counter is now underneath.
+ * Both players can respond while they have stack priority.
  */
 export function playCounter(match, playerKey, instanceId) {
   if (!match.stack || match.stack.length === 0) {
-    throw new Error("Non c'Ã¨ nulla sullo stack da controbattere");
+    throw new Error("Non c'e nulla sullo stack da controbattere");
   }
 
   if (match.stackPriority !== playerKey) {
-    throw new Error("Non hai la prioritÃ : tocca all'avversario rispondere o passare");
-  }
-
-  if (match.turn === playerKey) {
-    throw new Error("Puoi usare un Counter solo nel turno dell'avversario");
+    throw new Error("Non hai la priorita: tocca all'avversario rispondere o passare");
   }
 
   if (match.phase !== "main") {
-    throw new Error("Si puÃ² controbattere solo durante la main phase");
+    throw new Error("Si puo controbattere solo durante la main phase");
   }
 
   const player = match.players[playerKey];
@@ -36,30 +31,19 @@ export function playCounter(match, playerKey, instanceId) {
     throw new Error("Puoi controbattere solo una carta giocata dall'avversario");
   }
 
-  const cost = 1; // un counter costa 1 mana
-  const isActivePlayer = match.turn === playerKey;
-
-  if (isActivePlayer) {
-    const mana = player.mana ?? 0;
-    if (mana < cost) {
-      throw new Error("Mana insufficiente per il Counter");
-    }
-    player.mana = mana - cost;
-  } else {
-    const enemyMana = player.enemyMana ?? 0;
-    if (enemyMana < cost) {
-      throw new Error("Mana disponibile insufficiente per il Counter (serve mana accumulato passando dalla main)");
-    }
-    player.enemyMana = enemyMana - cost;
+  const cost = 1;
+  const mana = player.mana ?? 0;
+  if (mana < cost) {
+    throw new Error("Mana insufficiente per il Counter");
   }
+  player.mana = mana - cost;
 
   player.hand = player.hand.filter(c => c.instanceId !== instanceId);
 
-  // Aggiungi il Counter in cima allo stack (non risolvere subito)
+  // Push counter on stack without resolving immediately.
   match.stack.push({ card, playerKey, isCounter: true });
 
-  // PrioritÃ  passa al giocatore la cui carta Ã¨ ora "minacciata" (quella sotto in stack)
+  // Priority goes to the owner of the item now under top.
   const previousTop = match.stack[match.stack.length - 2];
   match.stackPriority = previousTop.playerKey;
 }
-
