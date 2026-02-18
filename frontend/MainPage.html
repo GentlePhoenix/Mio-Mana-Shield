@@ -186,6 +186,20 @@
             <button id="close-settings-btn" type="button" class="settings-btn-close">CLOSE</button>
         </div>
     </div>
+    <div id="lobby-overlay" class="lobby-overlay hidden"></div>
+    <div id="lobby-banner" class="lobby-banner hidden">
+        <div class="lobby-content">
+            <p id="lobby-title">Choose or Create Lobby</p>
+            <div class="lobby-create-actions">
+                <button id="create-public-lobby-btn" type="button" class="lobby-btn-primary">Create Public Lobby</button>
+                <button id="create-private-lobby-btn" type="button" class="lobby-btn-secondary">Create Private Lobby</button>
+            </div>
+            <p id="lobby-status-message">Create a lobby or join one from the list.</p>
+            <input id="lobby-search-input" type="text" placeholder="Search lobby by host name">
+            <div id="lobby-list" class="lobby-list"></div>
+            <button id="close-lobby-btn" type="button" class="lobby-btn-close">CLOSE</button>
+        </div>
+    </div>
     <footer>
         <div id="shop-btn-container">
             <img id="shop-btn" src="assets/mana-shield-shop-button.png">
@@ -198,6 +212,7 @@
         <img id="roulette-btn" src="assets/mana-shield-roulette.png">
     </footer>
     <audio id="bg-music" src="assets/audio/mana-shield-soundtrack.mpeg" loop></audio>
+    <script src="http://localhost:3000/socket.io/socket.io.js"></script>
     <script src="avatar-slot.js"></script>
     <script src="MainPage.js"></script>
 </body>

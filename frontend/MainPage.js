@@ -57,16 +57,195 @@ document.getElementById('shop-btn').addEventListener('click', () => {
 const defaultDeckImg = document.getElementById('1');
 if (defaultDeckImg) defaultDeckImg.classList.add('selected');
 
-document.getElementById('play-btn').addEventListener('click', () => {
-    const selected = document.querySelector(".deck-slot-wrapper .selectable-deck-image.selected") || document.querySelector(".selectable-deck-image.selected");
+function getSelectedDeckId() {
+    const selected = document.querySelector(".deck-slot-wrapper .selectable-deck-image.selected")
+        || document.querySelector(".selectable-deck-image.selected");
     const deckId = selected ? selected.id : (localStorage.getItem('selectedDeckId') || localStorage.getItem('factionId') || '1');
     localStorage.setItem("selectedDeckId", deckId);
     localStorage.setItem("factionId", deckId);
-    window.location.href = "GamePage.html";
+    return deckId;
+}
+
+const lobbyState = {
+    socket: null,
+    lobbies: [],
+    myLobbyId: null,
+    searchTerm: '',
+    connected: false
+};
+
+function setLobbyStatus(message) {
+    const statusEl = document.getElementById('lobby-status-message');
+    if (statusEl) statusEl.textContent = message;
+}
+
+function renderLobbyList() {
+    const container = document.getElementById('lobby-list');
+    if (!container) return;
+    container.innerHTML = '';
+
+    const search = lobbyState.searchTerm.trim().toLowerCase();
+    const filtered = lobbyState.lobbies.filter((lobby) => {
+        if (!search) return true;
+        const host = (lobby.hostUsername || '').toLowerCase();
+        return host.includes(search);
+    });
+
+    if (filtered.length === 0) {
+        const emptyEl = document.createElement('div');
+        emptyEl.className = 'lobby-empty';
+        emptyEl.textContent = 'No available lobbies';
+        container.appendChild(emptyEl);
+        return;
+    }
+
+    filtered.forEach((lobby) => {
+        const isMine = String(lobby.hostUserId) === String(currentUser?.id);
+        const item = document.createElement('div');
+        item.className = 'lobby-item';
+
+        const info = document.createElement('div');
+        info.className = 'lobby-item-main';
+        const hostEl = document.createElement('span');
+        hostEl.className = 'lobby-item-name';
+        hostEl.textContent = `${lobby.hostUsername || 'Unknown'}'s Lobby`;
+        const metaEl = document.createElement('span');
+        metaEl.className = 'lobby-item-meta';
+        metaEl.textContent = `${String(lobby.visibility || 'public').toUpperCase()} - OPEN`;
+        info.appendChild(hostEl);
+        info.appendChild(metaEl);
+
+        const joinBtn = document.createElement('button');
+        joinBtn.className = 'lobby-btn-join';
+        joinBtn.textContent = isMine ? 'Your Lobby' : 'Join';
+        joinBtn.disabled = isMine;
+        joinBtn.addEventListener('click', () => {
+            if (!lobbyState.socket || !lobbyState.connected) return;
+            const deckId = getSelectedDeckId();
+            setLobbyStatus(`Joining ${lobby.hostUsername}'s lobby...`);
+            lobbyState.socket.emit('joinLobby', {
+                lobbyId: lobby.id,
+                user: currentUser,
+                deckId
+            });
+        });
+
+        item.appendChild(info);
+        item.appendChild(joinBtn);
+        container.appendChild(item);
+    });
+}
+
+function ensureLobbySocket() {
+    if (lobbyState.socket || typeof io !== 'function') return;
+    lobbyState.socket = io("http://localhost:3000");
+
+    lobbyState.socket.on('connect', () => {
+        lobbyState.connected = true;
+        lobbyState.socket.emit('requestLobbies');
+    });
+
+    lobbyState.socket.on('disconnect', () => {
+        lobbyState.connected = false;
+    });
+
+    lobbyState.socket.on('lobbyCreated', (lobby) => {
+        lobbyState.myLobbyId = lobby?.id || null;
+        const visibility = String(lobby?.visibility || 'public');
+        setLobbyStatus(`Lobby ${visibility.toUpperCase()} created. Waiting for another player...`);
+    });
+
+    lobbyState.socket.on('lobbiesUpdated', (lobbies) => {
+        lobbyState.lobbies = Array.isArray(lobbies) ? lobbies : [];
+        renderLobbyList();
+    });
+
+    lobbyState.socket.on('matchFound', (matchId) => {
+        if (!matchId) return;
+        localStorage.setItem('pendingMatchId', String(matchId));
+        window.location.href = "GamePage.html";
+    });
+
+    lobbyState.socket.on('error', ({ message }) => {
+        if (message) setLobbyStatus(message);
+    });
+}
+
+function openLobbyBanner() {
+    ensureLobbySocket();
+    getSelectedDeckId();
+    const overlay = document.getElementById('lobby-overlay');
+    const banner = document.getElementById('lobby-banner');
+    if (overlay) overlay.classList.remove('hidden');
+    if (banner) banner.classList.remove('hidden');
+    if (lobbyState.socket && lobbyState.connected) {
+        lobbyState.socket.emit('requestLobbies');
+    }
+    setLobbyStatus('Create a lobby or join one from the list.');
+}
+
+function closeLobbyBanner() {
+    const overlay = document.getElementById('lobby-overlay');
+    const banner = document.getElementById('lobby-banner');
+    if (overlay) overlay.classList.add('hidden');
+    if (banner) banner.classList.add('hidden');
+}
+
+document.getElementById('play-btn').addEventListener('click', () => {
+    openLobbyBanner();
 });
 
 document.getElementById('roulette-btn').addEventListener('click', () => {
     window.location.href = "RoulettePage.html";
+});
+
+document.getElementById('create-public-lobby-btn').addEventListener('click', () => {
+    if (!lobbyState.socket || !lobbyState.connected) {
+        setLobbyStatus('Lobby server not connected.');
+        return;
+    }
+    const deckId = getSelectedDeckId();
+    lobbyState.socket.emit('createLobby', {
+        user: currentUser,
+        deckId,
+        visibility: 'public'
+    });
+});
+
+document.getElementById('create-private-lobby-btn').addEventListener('click', () => {
+    if (!lobbyState.socket || !lobbyState.connected) {
+        setLobbyStatus('Lobby server not connected.');
+        return;
+    }
+    const deckId = getSelectedDeckId();
+    lobbyState.socket.emit('createLobby', {
+        user: currentUser,
+        deckId,
+        visibility: 'private'
+    });
+});
+
+document.getElementById('lobby-search-input').addEventListener('input', (event) => {
+    lobbyState.searchTerm = String(event.target?.value || '');
+    renderLobbyList();
+});
+
+document.getElementById('close-lobby-btn').addEventListener('click', () => {
+    if (lobbyState.socket && lobbyState.myLobbyId) {
+        lobbyState.socket.emit('cancelLobby');
+        lobbyState.myLobbyId = null;
+    }
+    closeLobbyBanner();
+});
+
+document.getElementById('lobby-overlay').addEventListener('click', (event) => {
+    if (event.target.id === 'lobby-overlay') {
+        if (lobbyState.socket && lobbyState.myLobbyId) {
+            lobbyState.socket.emit('cancelLobby');
+            lobbyState.myLobbyId = null;
+        }
+        closeLobbyBanner();
+    }
 });
 
 /*
@@ -103,6 +282,10 @@ function startOrContinueMusic() {
 
 // Salva il tempo corrente della musica prima di navigare
 window.addEventListener('beforeunload', () => {
+    if (lobbyState.socket && lobbyState.myLobbyId) {
+        lobbyState.socket.emit('cancelLobby');
+        lobbyState.myLobbyId = null;
+    }
     if (music && !music.paused) {
         sessionStorage.setItem('musicCurrentTime', music.currentTime.toString());
         sessionStorage.setItem('musicWasPlaying', 'true');

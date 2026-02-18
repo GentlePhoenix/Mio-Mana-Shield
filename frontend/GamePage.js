@@ -77,9 +77,19 @@ let selectedAttackerInstanceId = null;
 /** Modalità selezione bersaglio per Removal/Double-Removal: { instanceId, type, selectedTargets[] } o null */
 let pendingRemovalTargeting = null;
 
-// Richiesta match al server con il deck selezionato in MainPage (o Shop Decks)
+// Se arrivo da una lobby uso il match giÃ  creato, altrimenti fallback al matchmaking classico.
 const selectedDeckId = localStorage.getItem("selectedDeckId") || localStorage.getItem("factionId") || "1";
-socket.emit("findMatch", { user: currentUser, deckId: selectedDeckId });
+const pendingMatchId = localStorage.getItem("pendingMatchId");
+if (pendingMatchId) {
+    matchId = pendingMatchId;
+    socket.emit("reconnectMatch", {
+        matchId: pendingMatchId,
+        userId: currentUser?.id
+    });
+    localStorage.removeItem("pendingMatchId");
+} else {
+    socket.emit("findMatch", { user: currentUser, deckId: selectedDeckId });
+}
 
 // =====================
 // SOCKET LISTENERS
