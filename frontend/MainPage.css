@@ -394,6 +394,19 @@ header {
     font-size: 14px;
 }
 
+#lobby-code-input {
+    width: 100%;
+    box-sizing: border-box;
+    border-radius: 8px;
+    border: 2px solid rgba(255, 215, 0, 0.8);
+    background: rgba(0, 0, 0, 0.85);
+    color: gold;
+    padding: 10px;
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+    text-transform: uppercase;
+}
+
 .lobby-list {
     max-height: 36vh;
     overflow-y: auto;

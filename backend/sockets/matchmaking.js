@@ -30,6 +30,15 @@ function createLobbyId() {
   return `l_${Date.now().toString(36)}_${id.toString(36)}`;
 }
 
+function createLobbyCode() {
+  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  let out = "";
+  for (let i = 0; i < 6; i++) {
+    out += chars[Math.floor(Math.random() * chars.length)];
+  }
+  return out;
+}
+
 function toLobbyView(lobby) {
   return {
     id: lobby.id,
@@ -125,11 +134,15 @@ export default function registerMatchmaking(io, socket, options = {}) {
       hostUser: user,
       hostDeckId: deckId,
       visibility,
+      accessCode: visibility === "private" ? createLobbyCode() : null,
       createdAt: Date.now()
     };
 
     lobbies.set(lobby.id, lobby);
-    socket.emit("lobbyCreated", toLobbyView(lobby));
+    socket.emit("lobbyCreated", {
+      ...toLobbyView(lobby),
+      accessCode: lobby.accessCode
+    });
     emitLobbies(io);
   });
 
@@ -142,6 +155,7 @@ export default function registerMatchmaking(io, socket, options = {}) {
     const lobbyId = String(payload?.lobbyId || "");
     const joinUser = payload?.user || {};
     const joinDeckId = payload?.deckId;
+    const providedCode = String(payload?.accessCode || "").trim().toUpperCase();
     if (!lobbyId) {
       socket.emit("error", { message: "Lobby id missing." });
       return;
@@ -157,6 +171,17 @@ export default function registerMatchmaking(io, socket, options = {}) {
     if (lobby.hostSocketId === socket.id) {
       socket.emit("error", { message: "Cannot join your own lobby." });
       return;
+    }
+
+    if (lobby.visibility === "private") {
+      if (!providedCode) {
+        socket.emit("error", { message: "Private lobby code required." });
+        return;
+      }
+      if (providedCode !== String(lobby.accessCode || "").toUpperCase()) {
+        socket.emit("error", { message: "Invalid private lobby code." });
+        return;
+      }
     }
 
     const hostSocket = io.sockets.sockets.get(lobby.hostSocketId);

@@ -111,7 +111,8 @@ function renderLobbyList() {
         hostEl.textContent = `${lobby.hostUsername || 'Unknown'}'s Lobby`;
         const metaEl = document.createElement('span');
         metaEl.className = 'lobby-item-meta';
-        metaEl.textContent = `${String(lobby.visibility || 'public').toUpperCase()} - OPEN`;
+        const isPrivate = String(lobby.visibility || 'public') === 'private';
+        metaEl.textContent = isPrivate ? 'PRIVATE - CODE REQUIRED' : 'PUBLIC - OPEN';
         info.appendChild(hostEl);
         info.appendChild(metaEl);
 
@@ -122,11 +123,14 @@ function renderLobbyList() {
         joinBtn.addEventListener('click', () => {
             if (!lobbyState.socket || !lobbyState.connected) return;
             const deckId = getSelectedDeckId();
+            const codeInput = document.getElementById('lobby-code-input');
+            const accessCode = String(codeInput?.value || '').trim().toUpperCase();
             setLobbyStatus(`Joining ${lobby.hostUsername}'s lobby...`);
             lobbyState.socket.emit('joinLobby', {
                 lobbyId: lobby.id,
                 user: currentUser,
-                deckId
+                deckId,
+                accessCode
             });
         });
 
@@ -152,7 +156,11 @@ function ensureLobbySocket() {
     lobbyState.socket.on('lobbyCreated', (lobby) => {
         lobbyState.myLobbyId = lobby?.id || null;
         const visibility = String(lobby?.visibility || 'public');
-        setLobbyStatus(`Lobby ${visibility.toUpperCase()} created. Waiting for another player...`);
+        if (visibility === 'private' && lobby?.accessCode) {
+            setLobbyStatus(`Private lobby created. Code: ${lobby.accessCode}. Share it to let another player join.`);
+        } else {
+            setLobbyStatus(`Lobby ${visibility.toUpperCase()} created. Waiting for another player...`);
+        }
     });
 
     lobbyState.socket.on('lobbiesUpdated', (lobbies) => {
@@ -228,6 +236,11 @@ document.getElementById('create-private-lobby-btn').addEventListener('click', ()
 document.getElementById('lobby-search-input').addEventListener('input', (event) => {
     lobbyState.searchTerm = String(event.target?.value || '');
     renderLobbyList();
+});
+
+document.getElementById('lobby-code-input').addEventListener('input', (event) => {
+    const value = String(event.target?.value || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+    event.target.value = value;
 });
 
 document.getElementById('close-lobby-btn').addEventListener('click', () => {
